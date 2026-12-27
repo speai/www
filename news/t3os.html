@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Theo 开源 t3os：面向 Agent 的无头 Ubuntu 系统 · Specul</title>
+<meta content="Theo（pingdotgg）12-25/26 开源 t3os（MIT）：不是新发行版，而是把 Ubuntu 26.04 Server、Claude Code、Codex、T3 Code、驱动与登录配置打包成“给 agent 用的无头系统”。作者称在测试的半打机器上，top 4 编程模型每 100 " name="description"/>
+<link href="https://specul.com/news/t3os.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/t3os.html" property="og:url"/>
+<meta content="Theo 开源 t3os：给 AI Agent 用的无头 Ubuntu 系统，工具调用错误减少约 70%" property="og:title"/>
+<meta content="Theo（pingdotgg）12-25/26 开源 t3os（MIT）：不是新发行版，而是把 Ubuntu 26.04 Server、Claude Code、Codex、T3 Code、驱动与登录配置打包成“给 agent 用的无头系统”。作者称在测试的半打机器上，top 4 编程模型每 100 次运行中机器导致的重复错误从 33 次降到约 10 次（约 -70%）；装机即抹盘、纯 SSH、免密 sudo、自动重启与防休眠，数日内约 1.3k stars / 96 forks，但作者强调仍是早期 alpha。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=ea3164fe3b50" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Theo 开源 t3os：面向 Agent 的无头 Ubuntu 系统 · Specul", "description": "Theo（pingdotgg）12-25/26 开源 t3os（MIT）：不是新发行版，而是把 Ubuntu 26.04 Server、Claude Code、Codex、T3 Code、驱动与登录配置打包成“给 agent 用的无头系统”。作者称在测试的半打机器上，top 4 编程模型每 100 ", "url": "https://specul.com/news/t3os.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-26</span><span>·</span><span data-zh="开源">开源</span><span data-en="OSS">OSS</span></p>
+<h1><span data-zh="">Theo 开源 t3os：给 AI Agent 用的无头 Ubuntu 系统，工具调用错误减少约 70%</span><span data-en="">Theo open-sources t3os: a headless Ubuntu system for agents, cutting machine-caused tool errors by about 70%</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="t3os">
+<div class="u26-meta"><span class="u26-badge">2026-12-26</span><span class="u26-tag"><span data-zh="">开源</span><span data-en="">OSS</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Theo（pingdotgg）12-25/26 开源 t3os（MIT）：不是新发行版，而是把 Ubuntu 26.04 Server、Claude Code、Codex、T3 Code、驱动与登录配置打包成“给 agent 用的无头系统”。作者称在测试的半打机器上，top 4 编程模型每 100 次运行中机器导致的重复错误从 33 次降到约 10 次（约 -70%）；装机即抹盘、纯 SSH、免密 sudo、自动重启与防休眠，数日内约 1.3k stars / 96 forks，但作者强调仍是早期 alpha。</span><span data-en="">Theo (pingdotgg) open-sourced t3os (MIT) on 25–26 December: not a new distro, but Ubuntu 26.04 Server with Claude Code, Codex, T3 Code, drivers and login settings bundled as a headless system for agents. He reports machine-caused repeat errors on the top four coding models falling from 33 to about 10 per 100 runs across half a dozen test machines; installation erases the disk, uses SSH-key-only login, passwordless sudo, auto-restart and no sleep. It reached about 1.3k stars / 96 forks within days, though he stresses it is early alpha.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">定位 / positioning</span><span data-en="">Positioning</span></dt><dd><span data-zh="">不是新内核或发行版，而是在 Ubuntu 26.04 Server 上预装 Claude Code、Codex、T3 Code 与作者调整的默认设置，专做长期在线、无人值守的 agent 工作机。</span><span data-en="">Not a new kernel or distro: Ubuntu 26.04 Server preloaded with Claude Code, Codex, T3 Code and author-tuned defaults, built as an always-on unattended agent work machine.</span></dd><dt><span data-zh="">错误率 / error rate</span><span data-en="">Error rate</span></dt><dd><span data-zh="">作者在约 6 台机器上测试：top 4 编程模型每 100 次运行中机器导致的重复错误，Mac 上为 33 次，t3os 约 10 次，降幅约 70%；属作者自报、无独立复现。</span><span data-en="">Author test across about six machines: machine-caused repeat errors per 100 runs on the top four coding models fell from 33 on a Mac to about 10 on t3os, roughly 70% lower; self-reported with no independent reproduction.</span></dd><dt><span data-zh="">安装与规格 / install</span><span data-en="">Install and spec</span></dt><dd><span data-zh="">需一台闲置 x86-64 机器、至少 8 GB 内存与 128 GB 磁盘（推荐 256 GB+）；安装器直接抹盘，之后只允许 SSH 密钥登录；免密 sudo、自动重启、保持唤醒，常驻 headless。</span><span data-en="">Needs a spare x86-64 machine, at least 8 GB RAM and 128 GB disk (256 GB+ recommended); the installer wipes the disk, then SSH keys are the only login; passwordless sudo, auto-restart, stay-awake, always headless.</span></dd><dt><span data-zh="">许可与边界 / licence and limits</span><span data-en="">Licence and limits</span></dt><dd><span data-zh="">MIT；约 1.3k stars / 96 forks（12-27），早期 alpha，作者直言较粗糙；无磁盘加密、密码由 agent 掌握；安装时一次匿名 ping；不适合当唯一主力机，也无生产 SLA。</span><span data-en="">MIT; about 1.3k stars / 96 forks on 27 December; early alpha the author calls messy; no disk encryption and the agent holds the password; one anonymous ping at install; not suitable as a sole daily machine and has no production SLA.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把“给 agent 一台专用机”从提示词工程变成可复制的系统镜像，并用约 70% 的错误下降给出一个可检验的假设：headless + 完整权限 + 自动重启，可能比在个人电脑上跑 agent 更稳。</span><span data-en="">It turns “give the agent its own computer” from prompt engineering into a reproducible OS image, and offers a testable hypothesis with the ~70% error drop: headless, full permissions and auto-restart may be more reliable than running agents on a personal Mac.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">约 70% 为作者自报，未给出完整测试集与统计口径；仍是非常早期的 alpha，安装会清空整块磁盘，磁盘未加密且 agent 拥有免密 sudo；面向闲置 x86 设备，不适合主力机或生产环境；不含价格数字。</span><span data-en="">The ~70% figure is author-reported with no full test set or statistical protocol; it is very early alpha, the installer wipes the whole disk, disk encryption is absent and the agent has passwordless sudo; aimed at spare x86 hardware, not a primary machine or production; no pricing numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://t3os.dev/" rel="noopener" target="_blank"><span data-zh="">t3os 官网（12-26 核验）</span><span data-en="">t3os official site (checked 26 December)</span></a><span aria-hidden="true"> · </span><a href="https://oss.specul.com/2026.html#t3os" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
