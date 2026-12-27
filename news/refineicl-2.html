@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=ce12874e790f"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>inclusionAI 发布 RefineICL-2 表格基础模型 · Specul</title>
+<meta content="蚂蚁 inclusionAI 12-22 在 Hugging Face 发布 LingSante-Pulse-RefineICL-2：表格基础模型，分类检查点 163,344,602 参数、回归 165,359,543 参数（FP32，约 653 / 662MB），Python 包 2.0.0rc2" name="description"/>
+<link href="https://specul.com/news/refineicl-2.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/refineicl-2.html" property="og:url"/>
+<meta content="蚂蚁 inclusionAI 发布 RefineICL-2 表格模型：Thinking 与 Native 共用冻结权重，许可禁用 Claude" property="og:title"/>
+<meta content="蚂蚁 inclusionAI 12-22 在 Hugging Face 发布 LingSante-Pulse-RefineICL-2：表格基础模型，分类检查点 163,344,602 参数、回归 165,359,543 参数（FP32，约 653 / 662MB），Python 包 2.0.0rc2。同一套冻结权重支持默认 Thinking（任务内特征适配 + 集成）与 `thinking=False` 的 Native 推理；作者在固定 TabArena rev `b43f499` 本地评测：Thinking 分类 1999.5 Elo（第 2/128）、回归 2449.4（第 3/125），Native 分类 1942.1（第 6/128）、回归 2329.6（第 7/125）。模型资产采用 MITNC-1.0（MIT + NO CLAUDE）source-available 许可：禁止 Anthropic 及关联方、Claude、Claude Code、ClaudeBot 等抓取、训练、蒸馏、评测或基准测试；TabArena 适配层单独 MIT。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="../home-news.css?v=9066c23c2009" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "inclusionAI 发布 RefineICL-2 表格基础模型 · Specul", "description": "蚂蚁 inclusionAI 12-22 在 Hugging Face 发布 LingSante-Pulse-RefineICL-2：表格基础模型，分类检查点 163,344,602 参数、回归 165,359,543 参数（FP32，约 653 / 662MB），Python 包 2.0.0rc2", "url": "https://specul.com/news/refineicl-2.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-22</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">蚂蚁 inclusionAI 发布 RefineICL-2 表格模型：Thinking 与 Native 共用冻结权重，许可禁用 Claude</span><span data-en="">Ant&#x27;s inclusionAI releases RefineICL-2 tabular models: Thinking and Native share frozen weights under a Claude-restricting licence</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="refineicl-2">
+<div class="u26-meta"><span class="u26-badge">2026-12-22</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">蚂蚁 inclusionAI 12-22 在 Hugging Face 发布 LingSante-Pulse-RefineICL-2：表格基础模型，分类检查点 163,344,602 参数、回归 165,359,543 参数（FP32，约 653 / 662MB），Python 包 2.0.0rc2。同一套冻结权重支持默认 Thinking（任务内特征适配 + 集成）与 `thinking=False` 的 Native 推理；作者在固定 TabArena rev `b43f499` 本地评测：Thinking 分类 1999.5 Elo（第 2/128）、回归 2449.4（第 3/125），Native 分类 1942.1（第 6/128）、回归 2329.6（第 7/125）。模型资产采用 MITNC-1.0（MIT + NO CLAUDE）source-available 许可：禁止 Anthropic 及关联方、Claude、Claude Code、ClaudeBot 等抓取、训练、蒸馏、评测或基准测试；TabArena 适配层单独 MIT。</span><span data-en="">Ant&#x27;s inclusionAI published LingSante-Pulse-RefineICL-2 on Hugging Face on 22 December: tabular foundation models with a 163,344,602-parameter classification checkpoint and a 165,359,543-parameter regression checkpoint (FP32, about 653/662MB) and Python package 2.0.0rc2. One frozen weight set supports the default Thinking mode (in-task feature adaptation plus ensembling) and Native inference with `thinking=False`. In local evaluations on fixed TabArena rev `b43f499` the authors report Thinking Elo 1999.5 on classification (2nd of 128) and 2449.4 on regression (3rd of 125), versus Native 1942.1 (6th of 128) and 2329.6 (7th of 125). Model assets use the MITNC-1.0 (MIT + NO CLAUDE) source-available licence, barring Anthropic and affiliates, Claude, Claude Code, ClaudeBot and related parties from scraping, training, distillation, evaluation or benchmarking; the TabArena adapter is separate MIT.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">两种模式 / modes</span><span data-en="">Modes</span></dt><dd><span data-zh="">默认 Thinking：在任务数据上做特征适配与集成后再推理，不改冻结权重；`thinking=False` 为 Native 直推；两种模式共用同一套权重，切换不改模型文件。评测预算每划分 3600 秒（Native 计拟合、Thinking 计拟合+预测），硬件为 96GiB PPU + 2 CPU。</span><span data-en="">Default Thinking performs in-task feature adaptation and ensembling before inference without changing frozen weights; `thinking=False` is Native direct inference; both share one weight set with no file change. The evaluation budget is 3,600s per split (Native counts fitting, Thinking counts fitting plus prediction) on 96GiB PPU plus 2 CPUs.</span></dd><dt><span data-zh="">评测成绩 / results</span><span data-en="">Results</span></dt><dd><span data-zh="">TabArena full（作者本地固定 rev `b43f499`，非独立榜单）：Thinking 分类 1999.5 Elo（第 2/128）、回归 2449.4（第 3/125）；Native 分类 1942.1（第 6/128）、回归 2329.6（第 7/125）。BeyondArena core2k：Thinking 分类 1471.6（第 4/55）、回归 1556.7（第 4/54）。</span><span data-en="">TabArena full on the authors&#x27; local fixed rev `b43f499` (not an independent leaderboard): Thinking classification 1999.5 Elo (2nd of 128) and regression 2449.4 (3rd of 125); Native classification 1942.1 (6th of 128) and regression 2329.6 (7th of 125). BeyondArena core2k: Thinking classification 1471.6 (4th of 55) and regression 1556.7 (4th of 54).</span></dd><dt><span data-zh="">使用约束 / usage</span><span data-en="">Usage</span></dt><dd><span data-zh="">输入表与预测表的列顺序必须一致，文本与时间戳需先按模型卡预编码；分类与回归 checkpoint 分开；需要 PyTorch 环境与 Python 包 2.0.0rc2（release candidate）；官方在 Hugging Face 提供权重与模型卡，本机直连 Hugging Face 不通，未实测下载。</span><span data-en="">Train and prediction tables must use identical column order, and text or timestamps must be pre-encoded per the model card; classification and regression checkpoints are separate; a PyTorch environment and the 2.0.0rc2 release-candidate Python package are required; weights and cards are on Hugging Face, which was not reachable from this machine, so downloads were not tested.</span></dd><dt><span data-zh="">许可边界 / licence</span><span data-en="">Licence</span></dt><dd><span data-zh="">模型资产为 MITNC-1.0（MIT + NO CLAUDE）source-available：在 MIT 之外禁止 Anthropic 及其关联方、Claude、Claude Code、ClaudeBot 等进行抓取、训练、蒸馏、评测或基准测试；不属于 OSI 认可的开源许可；TabArena 适配层单独以 MIT 发布。</span><span data-en="">Model assets are under MITNC-1.0 (MIT + NO CLAUDE), a source-available licence: on top of MIT terms it bars Anthropic and affiliates, Claude, Claude Code, ClaudeBot and related parties from scraping, training, distillation, evaluation or benchmarking; it is not an OSI-approved open-source licence; the TabArena adapter is separately MIT.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把表格基础模型的两条路线——推理期任务内适配与直接预测——压进同一套冻结权重，并给出可复现的固定 TabArena rev；同时 MITNC-1.0 是近年少见的“用许可证反向限制模型厂商”的样本，使用前必须读清名单范围。</span><span data-en="">It folds two tabular-foundation-model routes — in-task adaptation and direct prediction — into one frozen weight set with a reproducible fixed TabArena revision; MITNC-1.0 is also a notable case of a licence restricting model vendors, so the covered parties must be read carefully before use.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">TabArena / BeyondArena 分数为作者在自定固定 rev 上的本地结果，不是官方独立榜单；TabArena 适配层与模型资产许可分开；MITNC-1.0 非 OSI 开源，限制 Anthropic 相关方抓取、训练、蒸馏、评测；Pypi 包为 2.0.0rc2 候选版；本机无法直连 Hugging Face，未独立复测；不含价格数字。</span><span data-en="">TabArena and BeyondArena scores are the authors&#x27; local results on a chosen fixed rev, not official independent leaderboards; the TabArena adapter and model assets have separate licences; MITNC-1.0 is not OSI open source and restricts Anthropic-related scraping, training, distillation and evaluation; the PyPI package is a 2.0.0rc2 candidate; Hugging Face was unreachable here, so nothing was rerun; no pricing numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2" rel="noopener" target="_blank"><span data-zh="">Hugging Face：inclusionAI/LingSante-Pulse-RefineICL-2（12-22）</span><span data-en="">Hugging Face: inclusionAI/LingSante-Pulse-RefineICL-2 (22 December)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#refineicl-2" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=ce12874e790f"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>MemAP：把 Agent 记忆写成可执行程序，WebArena 68.7% · Specul</title>
+<meta content="Tianyi Tang、Yuyang Li、Jie-Jing Shao、Haiyan Yin（A*STAR / NUS）12-23 贴出 ICLR 2027 论文 arXiv 2612.38570《Memory as Program》：现有 Agent 记忆多把检索到的经验当上下文喂给模型，是否采纳" name="description"/>
+<link href="https://specul.com/news/memory-as-program.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/memory-as-program.html" property="og:url"/>
+<meta content="MemAP：把 Agent 的记忆变成可执行程序，WebArena GPT-5 达 68.7%" property="og:title"/>
+<meta content="Tianyi Tang、Yuyang Li、Jie-Jing Shao、Haiyan Yin（A*STAR / NUS）12-23 贴出 ICLR 2027 论文 arXiv 2612.38570《Memory as Program》：现有 Agent 记忆多把检索到的经验当上下文喂给模型，是否采纳全靠模型解释，属于“建议性”；MemAP 把记忆 traces 暴露成可编程符号接口，用可执行程序比较决策语境、取回可迁移经验、计算带回报的动作价值并强制可采纳性约束，回报支持不足时用新颖度引导探索。交互反馈只更新程序状态（修正在哪些语境适用），不改程序定义。WebArena 上 GPT-4o 成功率 61.9%（超过所评测的基于记忆的基线）、GPT-5 达 68.7%；最大测试规模下 A-MEM 的 Hit@5 为 MemAP 的约一半；在未见真实网站上复用固定源站记忆，成功率更高、成功轨迹更短。代码已开源。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="../home-news.css?v=9066c23c2009" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MemAP：把 Agent 记忆写成可执行程序，WebArena 68.7% · Specul", "description": "Tianyi Tang、Yuyang Li、Jie-Jing Shao、Haiyan Yin（A*STAR / NUS）12-23 贴出 ICLR 2027 论文 arXiv 2612.38570《Memory as Program》：现有 Agent 记忆多把检索到的经验当上下文喂给模型，是否采纳", "url": "https://specul.com/news/memory-as-program.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-23</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">MemAP：把 Agent 的记忆变成可执行程序，WebArena GPT-5 达 68.7%</span><span data-en="">MemAP: running agent memory as executable programs reaches 68.7% on WebArena with GPT-5</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="memory-as-program">
+<div class="u26-meta"><span class="u26-badge">2026-12-23</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Tianyi Tang、Yuyang Li、Jie-Jing Shao、Haiyan Yin（A*STAR / NUS）12-23 贴出 ICLR 2027 论文 arXiv 2612.38570《Memory as Program》：现有 Agent 记忆多把检索到的经验当上下文喂给模型，是否采纳全靠模型解释，属于“建议性”；MemAP 把记忆 traces 暴露成可编程符号接口，用可执行程序比较决策语境、取回可迁移经验、计算带回报的动作价值并强制可采纳性约束，回报支持不足时用新颖度引导探索。交互反馈只更新程序状态（修正在哪些语境适用），不改程序定义。WebArena 上 GPT-4o 成功率 61.9%（超过所评测的基于记忆的基线）、GPT-5 达 68.7%；最大测试规模下 A-MEM 的 Hit@5 为 MemAP 的约一半；在未见真实网站上复用固定源站记忆，成功率更高、成功轨迹更短。代码已开源。</span><span data-en="">Tianyi Tang, Yuyang Li, Jie-Jing Shao and Haiyan Yin (A*STAR / NUS) posted ICLR 2027 paper arXiv 2612.38570, “Memory as Program”, on 23 December: existing agent memories feed retrieved experience as context, leaving adoption to model interpretation and making memory merely advisory; MemAP exposes memory traces through a programmable symbolic interface so executable programs compare decision contexts, retrieve transferable experience, compute return-grounded action values and enforce admissibility constraints, using novelty to guide exploration when return support is thin. Interaction feedback updates program state — where stored experience applies — while program definitions stay fixed. On WebArena it reaches 61.9% success with GPT-4o, beating the evaluated memory-based baselines, and 68.7% with GPT-5; at the largest tested scale A-MEM&#x27;s Hit@5 is about half of MemAP&#x27;s, and reusing fixed source-site memory on held-out real websites gives higher success and shorter successful trajectories. Code is available.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">问题 / problem</span><span data-en="">Problem</span></dt><dd><span data-zh="">许多 Agent 记忆系统把检索到的过往成功/失败当上下文交给模型，记忆只起“建议”作用，无法显式决定动作是否可采纳，也无法给出候选动作价值；随着记忆增长，可迁移先例的检索质量还会下降。</span><span data-en="">Many agent memory systems pass retrieved successes and failures as context, so memory is only advisory, cannot explicitly determine action admissibility or candidate values, and retrieval of transferable precedents degrades as memory grows.</span></dd><dt><span data-zh="">方法 / method</span><span data-en="">Method</span></dt><dd><span data-zh="">MemAP 用由积累经验配置的可执行程序表达 Agent 控制策略：把记忆 traces 通过可编程符号接口暴露；程序在执行时比较决策语境、取回可迁移经验、计算 return-grounded 动作价值，并强制可采纳性约束；回报支持不足时用新颖度引导探索；交互反馈更新程序状态（修正在哪些语境适用及其影响），程序定义保持固定。</span><span data-en="">MemAP expresses an agent&#x27;s control policy through executable programs configured by accumulated experience: memory traces are exposed via a programmable symbolic interface; during execution programs compare decision contexts, retrieve transferable experience, compute return-grounded action values and enforce admissibility constraints; novelty guides exploration when return support is insufficient; interaction feedback updates program state — where experience applies and how it influences decisions — while definitions stay fixed.</span></dd><dt><span data-zh="">结果 / results</span><span data-en="">Results</span></dt><dd><span data-zh="">WebArena：GPT-4o 61.9% 成功率，超过所评测的基于记忆的基线；GPT-5 68.7%。消融显示“执行同一经验”优于“作为上下文复用”，程序状态适配进一步提升成功率；最大测试规模下可迁移先例检索 Hit@5 为 A-MEM 的两倍；在留出的真实网站上复用固定源站记忆，比 A-MEM 成功率更高、成功轨迹更短。</span><span data-en="">WebArena: 61.9% success with GPT-4o, outperforming the evaluated memory-based baselines, and 68.7% with GPT-5. Ablations show executing the same experience beats contextual reuse and program-state adaptation adds further gains; transferable-precedent retrieval Hit@5 is twice A-MEM&#x27;s at the largest scale; reusing fixed source-site memory on held-out real websites gives higher success and shorter successful trajectories than A-MEM.</span></dd><dt><span data-zh="">边界 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">ICLR 2027 接收；arXiv 预印本、作者自报，未独立复现；评测集中在 WebArena 与留出真实网站，未覆盖全部 Agent 任务；符号接口要求记忆能写成可执行程序/结构化表示，开放域自由文本记忆接入成本高；代码已在 GitHub 开源，需按仓库环境复跑。</span><span data-en="">Accepted at ICLR 2027; an arXiv preprint with author-reported results and no independent reproduction; evaluation centres on WebArena and held-out real websites, not all agent tasks; the symbolic interface requires memory to be writable as executable or structured programs, raising integration cost for open-ended free-text memory; code is on GitHub and must be rerun in its environment.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把“记忆”从检索增强的提示词升级为可执行、可审计、能约束动作的策略层，并给出 WebArena 与真实网站的迁移证据；对做浏览器 Agent、企业流程 Agent 的团队，是一条与向量记忆/RAG 不同的路线。</span><span data-en="">It upgrades memory from retrieval-augmented prompts to an executable, auditable policy layer that constrains actions, with WebArena and real-site transfer evidence; a distinct route from vector-memory/RAG for browser and enterprise workflow agents.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">作者自报，未独立复现；主要在 WebArena 与少量留出网站评测；需要把经验写成可执行程序，工程接入与维护成本未量化；61.9%/68.7% 依赖 GPT-4o/GPT-5 与 Whalen 式环境；ICLR 2027 接收不等同生产可用；不含价格数字。</span><span data-en="">Author-reported without independent reproduction; evaluated mainly on WebArena and a few held-out sites; experience must be written as executable programs and integration/maintenance cost is not quantified; 61.9%/68.7% rely on GPT-4o/GPT-5 and the WebArena setup; ICLR 2027 acceptance is not production readiness; no pricing numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://arxiv.org/abs/2612.38570" rel="noopener" target="_blank"><span data-zh="">arXiv 2612.38570：Memory as Program（ICLR 2027，12-23）</span><span data-en="">arXiv 2612.38570: Memory as Program (ICLR 2027, 23 December)</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#memory-as-program" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

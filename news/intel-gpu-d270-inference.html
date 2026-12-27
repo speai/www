@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=ce12874e790f"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Intel GPU D270：单卡 Qwen4 约 1000 tok/s · Specul</title>
+<meta content="Intel 12-23 发文更新 GPU D270 的模型与推理进展：D270 采用 Xe3P、最高支持 480GB LPDDR5X（合作方配置）、350W、PCIe 风冷；官方测试配置为单卡 160GiB LPDDR5X、4 卡服务器取 1 卡、至强 6741P + 768GB 内存主机，已跑通 " name="description"/>
+<link href="https://specul.com/news/intel-gpu-d270-inference.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/intel-gpu-d270-inference.html" property="og:url"/>
+<meta content="Intel GPU D270 公布 Qwen4 实测：单卡约 1000 tok/s 交互推理，160GiB 测试卡 350W 风冷" property="og:title"/>
+<meta content="Intel 12-23 发文更新 GPU D270 的模型与推理进展：D270 采用 Xe3P、最高支持 480GB LPDDR5X（合作方配置）、350W、PCIe 风冷；官方测试配置为单卡 160GiB LPDDR5X、4 卡服务器取 1 卡、至强 6741P + 768GB 内存主机，已跑通 Mistral 5 Nano/Flash、Mistral Large 4、Inkling-2-Mini、Reflection Beam-1.0、Flint、Ergo、Qwen4-35B-A3B、DeepSeek V4.1 Flash、Muse Glimmer 1.5 等 10 个模型（PyTorch / vLLM / SGLang）。单卡 Qwen4-35B-A3B（MXFP4、8K 输入 / 1K 输出、开启 MTP）：交互场景约 1000 输出 tok/s、平均 TPOT 低于 8ms；高吞吐场景超过 2000 tok/s、平均 TPOT 低于 30ms。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="../home-news.css?v=9066c23c2009" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Intel GPU D270：单卡 Qwen4 约 1000 tok/s · Specul", "description": "Intel 12-23 发文更新 GPU D270 的模型与推理进展：D270 采用 Xe3P、最高支持 480GB LPDDR5X（合作方配置）、350W、PCIe 风冷；官方测试配置为单卡 160GiB LPDDR5X、4 卡服务器取 1 卡、至强 6741P + 768GB 内存主机，已跑通 ", "url": "https://specul.com/news/intel-gpu-d270-inference.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-23</span><span>·</span><span data-zh="硬件算力">硬件算力</span><span data-en="Compute">Compute</span></p>
+<h1><span data-zh="">Intel GPU D270 公布 Qwen4 实测：单卡约 1000 tok/s 交互推理，160GiB 测试卡 350W 风冷</span><span data-en="">Intel GPU D270 reports Qwen4 tests: about 1,000 tok/s interactive inference on a 350W air-cooled 160GiB card</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="intel-gpu-d270-inference">
+<div class="u26-meta"><span class="u26-badge">2026-12-23</span><span class="u26-tag"><span data-zh="">硬件算力</span><span data-en="">Compute</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Intel 12-23 发文更新 GPU D270 的模型与推理进展：D270 采用 Xe3P、最高支持 480GB LPDDR5X（合作方配置）、350W、PCIe 风冷；官方测试配置为单卡 160GiB LPDDR5X、4 卡服务器取 1 卡、至强 6741P + 768GB 内存主机，已跑通 Mistral 5 Nano/Flash、Mistral Large 4、Inkling-2-Mini、Reflection Beam-1.0、Flint、Ergo、Qwen4-35B-A3B、DeepSeek V4.1 Flash、Muse Glimmer 1.5 等 10 个模型（PyTorch / vLLM / SGLang）。单卡 Qwen4-35B-A3B（MXFP4、8K 输入 / 1K 输出、开启 MTP）：交互场景约 1000 输出 tok/s、平均 TPOT 低于 8ms；高吞吐场景超过 2000 tok/s、平均 TPOT 低于 30ms。</span><span data-en="">Intel published a 23 December update on GPU D270 model support and inference: D270 uses Xe3P, supports up to 480GB LPDDR5X in partner configurations, is a 350W air-cooled PCIe card; the published test setup used one 160GiB LPDDR5X card in a four-card server, a Xeon 6741P host with 768GB RAM, and brought up ten models including Mistral 5 Nano/Flash, Mistral Large 4, Inkling-2-Mini, Reflection Beam-1.0, Flint, Ergo, Qwen4-35B-A3B, DeepSeek V4.1 Flash and Muse Glimmer 1.5 via PyTorch, vLLM and SGLang. On one card with Qwen4-35B-A3B (MXFP4, 8K input / 1K output, MTP on), Intel reports about 1,000 output tok/s with mean TPOT below 8ms for interactive inference and over 2,000 tok/s with mean TPOT below 30ms for high-throughput serving.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">规格与测试机 / specs and test rig</span><span data-en="">Specs and test rig</span></dt><dd><span data-zh="">D270：Xe3P 架构、32 Xe core / 256 XMX、原生 FP4–FP64、最高 480GB LPDDR5X（合作方配置）、1.5TB/s、350W、PCIe 5.0 风冷；本次实测配置为 160GiB LPDDR5X 单卡，4 卡服务器只取 1 卡测试，主机为单颗至强 6741P + 768GB 内存。</span><span data-en="">D270: Xe3P, 32 Xe cores / 256 XMX engines, native FP4–FP64, up to 480GB LPDDR5X in partner configurations, 1.5TB/s, 350W, PCIe 5.0 air-cooled; the published test used one 160GiB LPDDR5X card in a four-card server, with a single Xeon 6741P host and 768GB RAM.</span></dd><dt><span data-zh="">模型与软件栈 / models and stack</span><span data-en="">Models and stack</span></dt><dd><span data-zh="">已适配 10 个模型：Mistral 5 Nano、Mistral 5 Flash、Mistral Large 4、Inkling-2-Mini、Reflection Beam-1.0、RecursiveSI Flint、Amazon-FMR Ergo、Qwen4-35B-A3B、DeepSeek V4.1 Flash、Muse Glimmer 1.5；通过 PyTorch、vLLM 与 SGLang 运行，并在开源终端 coding agent Oh My Pi 中演示同一提示。</span><span data-en="">Ten models are brought up: Mistral 5 Nano, Mistral 5 Flash, Mistral Large 4, Inkling-2-Mini, Reflection Beam-1.0, RecursiveSI Flint, Amazon-FMR Ergo, Qwen4-35B-A3B, DeepSeek V4.1 Flash and Muse Glimmer 1.5; they run through PyTorch, vLLM and SGLang and were shown inside the open-source terminal coding agent Oh My Pi on the same prompt.</span></dd><dt><span data-zh="">Qwen4 吞吐 / Qwen4 throughput</span><span data-en="">Qwen4 throughput</span></dt><dd><span data-zh="">单卡 Qwen4-35B-A3B、MXFP4 量化、8,192 输入 / 1,024 输出、AIPerf 中性文本、开启 MTP：交互式约 1,000 输出 tok/s、平均 TPOT 低于 8ms；高吞吐超过 2,000 输出 tok/s、平均 TPOT 低于 30ms。SGLang MTP 接受长度 2.82 / 接受率约 60.5%，vLLM 2.60 / 约 53.3%；数值为总输出吞吐，不是单用户保证。</span><span data-en="">One D270 with Qwen4-35B-A3B, MXFP4, 8,192 input / 1,024 output, AIPerf neutral text, MTP on: about 1,000 output tok/s at mean TPOT below 8ms interactively and over 2,000 output tok/s with mean TPOT below 30ms in high-throughput mode. SGLang MTP acceptance length is 2.82 at about 60.5% and vLLM 2.60 at about 53.3%; figures are aggregate output throughput, not per-user guarantees.</span></dd><dt><span data-zh="">边界 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">Intel 明确这些是 pre-production 芯片上的早期工程测量（early engineering measurements），不是独立评测；官方卡 160GB 与 480GB 合作方配置不同；测试卡为 4 卡机器取 1 卡、单颗 6741P 主机；MTP 开启且为特定输入输出长度与 MXFP4；没有零售价格、正式上市日期或完整功耗/满载数据；不构成训练能力验证。</span><span data-en="">Intel labels these early engineering measurements on pre-production silicon, not independent benchmarks; the official 160GB card differs from 480GB partner designs; a single card was tested in a four-card server with one 6741P host; MTP was on under specific input/output lengths and MXFP4; there is no retail price, general-availability date or full power/loaded data; it does not validate training capability.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它补充了 D270 最关键的一手推理细节：不是空泛规格，而是 160GiB 测试卡、10 个新模型、vLLM/SGLang 与 MTP 下的实测吞吐区间；对想在标准 PCIe 风冷服务器跑大显存推理的团队，这是评估它能否替代多卡方案的硬数据。</span><span data-en="">It adds the key primary inference details for D270: a 160GiB test card, ten recent models, and measured throughput ranges under vLLM/SGLang with MTP rather than specs alone — hard data for teams judging whether it can replace multi-GPU setups in standard air-cooled PCIe servers.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">厂商 pre-production 自测，非独立复测；实际零售卡容量/频率/软件版本可能不同；数字为 MTP 开启、8K/1K、MXFP4 与 AIPerf 文本的总吞吐，不能外推到长上下文或密集模型；无价格与正式上市日期；硬件目录中的 D270 条目仍保留原先 160GB/480GB 与 11-20 核验口径。</span><span data-en="">Vendor pre-production testing, not independent; retail capacity, clocks and software may differ; numbers use MTP, 8K/1K, MXFP4 and AIPerf text aggregate throughput and do not transfer to long context or dense models; no price or GA date; the hardware-directory D270 entry keeps its earlier 160GB/480GB and 20 November verification wording.</span></p></div></section>
+
+<p class="u26-src"><a href="https://www.intel.cn/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html" rel="noopener" target="_blank"><span data-zh="">Intel Newsroom：Intel GPU D270: Software Ready for Evolving AI Models（12-23）</span><span data-en="">Intel Newsroom: Intel GPU D270: Software Ready for Evolving AI Models (23 December)</span></a><span aria-hidden="true"> · </span><a href="https://hardware.specul.com/2026.html#intel-gpu-d270-inference" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
