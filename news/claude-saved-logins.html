@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Claude Saved Logins：浏览器任务保存登录 · Specul</title>
+<meta content="Anthropic 12-18 在 Claude changelog 公布 Saved Logins beta：美国 Pro/Max/Ultra 用户可保存网站用户名和密码，让云端浏览器（Web、Mac、iOS 与 Claude Duet）在后续任务中自动填入登录。默认模式 &quot;Ask every t" name="description"/>
+<link href="https://specul.com/news/claude-saved-logins.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/claude-saved-logins.html" property="og:url"/>
+<meta content="Claude 浏览器任务上线 Saved Logins：可代你登录网站，默认每次要 passkey" property="og:title"/>
+<meta content="Anthropic 12-18 在 Claude changelog 公布 Saved Logins beta：美国 Pro/Max/Ultra 用户可保存网站用户名和密码，让云端浏览器（Web、Mac、iOS 与 Claude Duet）在后续任务中自动填入登录。默认模式 &quot;Ask every time&quot; 每次登录都要用 passkey 确认；&quot;Always allow&quot; 则由 Anthropic 保管加密密钥，可在大多数情况下免确认登录，也能给定时任务使用。密码由浏览器填入并在字段中隐藏，但登录后 Claude 可像用户本人一样查看和操作该网站。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=ea3164fe3b50" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Claude Saved Logins：浏览器任务保存登录 · Specul", "description": "Anthropic 12-18 在 Claude changelog 公布 Saved Logins beta：美国 Pro/Max/Ultra 用户可保存网站用户名和密码，让云端浏览器（Web、Mac、iOS 与 Claude Duet）在后续任务中自动填入登录。默认模式 \"Ask every t", "url": "https://specul.com/news/claude-saved-logins.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-18</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
+<h1><span data-zh="">Claude 浏览器任务上线 Saved Logins：可代你登录网站，默认每次要 passkey</span><span data-en="">Claude browser tasks add Saved Logins: Claude can sign in for you, passkey required by default</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="claude-saved-logins">
+<div class="u26-meta"><span class="u26-badge">2026-12-18</span><span class="u26-tag"><span data-zh="">工具</span><span data-en="">Tools</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Anthropic 12-18 在 Claude changelog 公布 Saved Logins beta：美国 Pro/Max/Ultra 用户可保存网站用户名和密码，让云端浏览器（Web、Mac、iOS 与 Claude Duet）在后续任务中自动填入登录。默认模式 &quot;Ask every time&quot; 每次登录都要用 passkey 确认；&quot;Always allow&quot; 则由 Anthropic 保管加密密钥，可在大多数情况下免确认登录，也能给定时任务使用。密码由浏览器填入并在字段中隐藏，但登录后 Claude 可像用户本人一样查看和操作该网站。</span><span data-en="">Anthropic announced Saved Logins in beta on 18 December in Claude’s changelog: US Pro/Max/Ultra users can store a site’s username and password so Claude’s cloud browser (web, Mac, iOS and Claude Duet) fills them in on later tasks. The default “Ask every time” requires passkey approval for each sign-in; “Always allow” has Anthropic hold the encryption key and can sign in without asking in most cases, including for scheduled tasks. The browser enters the password and hides the field, but once signed in Claude can view and operate the site as the user.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">范围 / rollout</span><span data-en="">Rollout</span></dt><dd><span data-zh="">12-18 公布 beta，美国 Pro/Max/Ultra 渐次开放；云端浏览器覆盖 Web、Mac（macOS 15+）、iOS，以及 Claude Duet；暂不支持 Android、Windows 与 Claude in Chrome；每站只存一个登录。</span><span data-en="">Announced 18 December in beta, rolling out gradually to US Pro/Max/Ultra; cloud browser on web, Mac (macOS 15+), iOS and Claude Duet; Android, Windows and Claude in Chrome are unsupported for now; one login per site.</span></dd><dt><span data-zh="">两种模式 / modes</span><span data-en="">Modes</span></dt><dd><span data-zh="">Ask every time（默认）：每次登录用 passkey 确认；AES-256-GCM 加密另加 passkey 保护层，Anthropic 无第二把钥匙。Always allow：Anthropic 持密钥、可解密，多数情况免确认，也能供定时任务使用；可在设置中切换。</span><span data-en="">Ask every time (default): passkey confirmation on every sign-in; AES-256-GCM with an extra passkey-protected layer whose second key Anthropic does not hold. Always allow: Anthropic holds the key and can decrypt, usually skips prompts and works with scheduled tasks; switchable in settings.</span></dd><dt><span data-zh="">生命周期 / lifecycle</span><span data-en="">Lifecycle</span></dt><dd><span data-zh="">保存的密码在最后一次保存 90 天后过期删除；云端浏览器会话可在最后使用后续留最多 7 天；删除登录不结束已有会话，也换不了已登录状态；被删/过期密码可能在加密备份中留存约 3 周；不支持查看/导出。</span><span data-en="">Saved passwords expire 90 days after last save; cloud-browser sessions can persist up to seven days after last use; removing a login does not end active sessions; removed or expired passwords may linger in encrypted backups about three weeks; viewing/export is unavailable.</span></dd><dt><span data-zh="">安全边界 / safety</span><span data-en="">Safety boundary</span></dt><dd><span data-zh="">密码由浏览器填入，通常不进聊天、字段对 Claude 隐藏，但站点若明文显示密码则可能被看到；很多银行与 SSO 不可保存；Claude 官方称不用于训练；用后 Claude 可以用户身份完成操作，提示注入风险随账号权限放大；不是密码管理器。</span><span data-en="">The browser enters the password, usually outside chat and hidden from Claude, but a site that displays it in plain text may expose it; many banks and SSO providers cannot be saved; Claude says it is not used for training; after sign-in Claude can act as the user, so prompt-injection risk grows with account permissions; not a password manager.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">这是 agent 浏览器从“一次性人工登录”迈向“可授权、可移交”的关键接口：定时任务终于能自己登录，但也把安全核心从密码泄露变成了“登录后能代你做什么”，默认 passkey 与 Always allow 的分界需要认真选。</span><span data-en="">It is a key interface step for agent browsers from one-off manual login to delegable, scoped access: scheduled tasks can finally sign in themselves, but the security question shifts from password leakage to what Claude can do as you; the line between default passkey and Always allow deserves care.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">beta 仅限美国个人 Pro/Max/Ultra，未覆盖 Free/Team/Enterprise，也无全球时间表；不是密码管理器，不能查看或导出；删除登录不等于退出网站会话；一旦登录可代用户操作，存在提示注入与越权操作风险；密钥保管模式为 Anthropic 单方说明，未见独立安全审计；不含价格数字。</span><span data-en="">Beta only for US individual Pro/Max/Ultra, not Free/Team/Enterprise, with no global timetable; not a password manager and no view/export; removing a login does not sign out site sessions; once signed in Claude can act as the user, creating prompt-injection and over-permission risks; key-custody claims are Anthropic’s own without an independent audit; no pricing numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://claude.com/changelog/saved-logins-for-browser-tasks" rel="noopener" target="_blank"><span data-zh="">Claude changelog：Saved logins for browser tasks（12-18）</span><span data-en="">Claude changelog: Saved logins for browser tasks (18 December)</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/2026.html#claude-saved-logins" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
