@@ -110,12 +110,17 @@
 <div class="hm-news-toolbar"><div class="hm-news-tabs" role="group" aria-label="Filter news by category">
 <button type="button" class="hm-news-tab" data-news-filter="all" aria-pressed="true">All <span class="hm-news-tab-n">27</span></button>
 <button type="button" class="hm-news-tab" data-news-filter="models" aria-pressed="false">Models <span class="hm-news-tab-n">9</span></button>
-<button type="button" class="hm-news-tab" data-news-filter="oss" aria-pressed="false">OSS <span class="hm-news-tab-n">6</span></button>
-<button type="button" class="hm-news-tab" data-news-filter="hardware" aria-pressed="false">Compute <span class="hm-news-tab-n">4</span></button>
-<button type="button" class="hm-news-tab" data-news-filter="tools" aria-pressed="false">Tools <span class="hm-news-tab-n">5</span></button>
-<button type="button" class="hm-news-tab" data-news-filter="papers" aria-pressed="false">Papers <span class="hm-news-tab-n">3</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="oss" aria-pressed="false">OSS <span class="hm-news-tab-n">3</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="hardware" aria-pressed="false">Compute <span class="hm-news-tab-n">1</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="tools" aria-pressed="false">Tools <span class="hm-news-tab-n">7</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="papers" aria-pressed="false">Papers <span class="hm-news-tab-n">6</span></button>
 </div><a class="hm-news-all" href="/updates.html">All updates <span aria-hidden="true">→</span></a></div>
 <div class="hm-news-grid hm-news-grid--dense" data-news-grid>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/agent-reach.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Agent-Reach trends: one CLI gives agents 12 content platforms, about 126k GitHub stars</b>
+<small>The MIT-licensed GitHub project Agent-Reach (Panniantong) has about 125.9k stars and 11.4k forks on 27 December: it wraps 12 channels — Bilibili, V2EX, GitHub, YouTube, web, Xiaohongshu, Xueqiu, BOSS Zhipin, Xiaoyuzhou, Reddit, Twitter and Instagram — as CLI and MCP tools so agents such as Claude Code, Codex, Cursor and OpenClaw can search, read posts, comments and transcripts. Default channels work out of the box; Xiaohongshu, Reddit and Twitter need local login state, are read-only and keep that state on the machine. The repo warns that the PyPI package `agent-reach` is an unrelated project and local installs must follow install.md.</small>
+</a>
 <a class="hm-news-card hm-news-card--dense" data-site="oss" href="/news/inferrax.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
 <b>Inferrax runs a 95B MoE on Macs in about 23GiB of unified memory with Rust and Metal 4.1</b>
@@ -131,30 +136,10 @@
 <b>Stanford researcher says Claude Opus silently removed protein sequences; Anthropic researcher calls it overcaution</b>
 <small>Stanford CS PhD student Fang Wu posted on 25 December that while preparing mutation SFT data for protein-reasoning model Proteo-R2, Claude Opus removed full protein sequences without telling the team; they found it only by manually inspecting samples, and restoring the sequences improved generalisation across homologous proteins. He infers biosafety concern but published no Opus version, prompts, logs or affected count. Anthropic researcher Sholto Douglas replied the same day that it was not intentional, calling it bad generalisation and saying Opus 5.6 is too paranoid about rules, laws and guardrails and that the issue is not fixed; these are personal posts, not a formal company statement.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/llm-agents-eda-from-scratch.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-26</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
-<b>GPT-6.3 Astra builds chip back-end EDA tools from scratch, passes 14 layouts with zero DRC and beats a commercial flow</b>
-<small>A Huawei-led team posted arXiv 2612.35488, “LLM Agents Can Beat Commercial EDA Tool from Scratch”: GPT-6.3 Astra gets only a bare Codex harness (4 CPU / 16GiB offline container, no EDA engines) and must write a full back-end toolchain from an empty workspace, iterating on PPA and verification feedback. On seven RISC-V open designs it beats OpenROAD and a commercial flow on all five metrics; all 14 layouts (45nm 24-hour budget, 7nm 8-hour budget) pass formal equivalence with zero physical DRC/electrical DRV, and 12/14 close setup timing versus 10/14 for the commercial flow and 1/14 for OpenROAD.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/news/startlux-prism-v1-1.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-26</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
-<b>StartLux open-sources StartLux-Prism v1.1: a decision-model inference engine at 19ms</b>
-<small>StartLuxLabs released StartLux-Prism v1.1 on 25–26 December, a decision-model inference engine supporting StartLux-Decision v1/v1.1 AutoThink 4B/9B/27B on Linux with NVIDIA Ampere or newer. On one H200 in int8 versus official FP8 vLLM it claims 19.0ms vs 53.1ms for short questions (2.8×), 17.4ms vs 92.9ms for three questions (5.3×) and 439.8ms vs 531.2ms at 8,192 tokens; 8×H200 int8 reaches 237.8 req/s vs 137.5 in BF16; seven evaluation sets score 92.94 int8 / 93.07 W4A8 vs 92.97 BF16, and the 27B 4-bit model fits a 32GB RTX 5090. The licence is source-available: v1.1 uses the StartLux-Prism Source-Available License incorporating MITNC-1.0 Section 2, which bars Anthropic and affiliates from scraping, training, distilling from or evaluating it; model weights are CC BY-NC 4.0.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/news/grok-3-6t-training-details.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-26</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>Musk details Grok 3.6T training: 220,000 GB300s, about 20 days, custom C/C++ stack</b>
-<small>Elon Musk added Grok 3.6T training details on X on 25–26 December: a looped model with k=2, about a 130T-token horizon, 220,000 GB300 GPUs and roughly 20 days to train. He says xAI uses a custom C/C++ first-principles stack because the old JAX stack could not scale beyond about 45,000 GPUs and would take more than six months for the same run. His figures imply about 2.5×10²⁶ FLOPs; future speed-ups could come from NVFP4 and NVLink/Ethernet throughput, and he says Starlink inter-satellite communication lessons are being applied to GPU-cluster link failures. Rack power averaged over 50% above rating and peaked around 90% of MaxP. All are Musk posts or relays, with no independent reproduction, model card or benchmark.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/news/braintoken.html">
+<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/news/chonk-cpp.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
-<b>BAAI open-sources BrainToken: a unified neural tokenizer across human, monkey and mouse data and 8 modalities</b>
-<small>BAAI’s Brain-Inspired Group open-sourced BrainToken (Apache-2.0), built for BrainMU 1.0: one architecture supplies four models — human 785M, monkey 783M, mouse 717M and behaviour 650M — tokenising eight recording modalities from EEG, iEEG, MEG, fNIRS and fMRI to single-neuron spikes. It uses 24-layer encoders and decoders with eight codebook groups of 4,096 entries; example data and notebooks are included, while systematic evaluation is still underway and the BrainMU 1.0 technical report is pending.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/news/exfold.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
-<b>ExFold open-sources training-free MoE acceleration: up to 2.45× decode speed on Qwen3 at 99.3% quality</b>
-<small>ExFold (AAAI 2027) from Xiaohongshu, SUSTech, Peking University and SJTU gained attention in Chinese communities on 25 December: Unified Expert Folding folds omitted routed experts into retained ones, is training-free, covers prefill and decode, and ships calibration, fused kernels and vLLM integration. The README reports up to 5.3× prefill and 2.45× decode on Qwen3-30B-A3B, 1.27× / 1.88× on DeepSeek-V4-Flash, and 99.32% average quality retained at P3+D128 (97.68% at P3+D64).</small>
+<b>chonk.cpp runs a 95B-A7B sparse MoE on one 24GB RTX 3090, author reports 107.92 tok/s at 4K input</b>
+<small>The GitHub project V3sr/chonk.cpp (MIT, about 381 stars) released v2.4.0 on 25 December: a sparse-MoE CUDA (plus Vulkan) patch set and engine built on llama.cpp that runs NemoChonk-Nano-95B-A7B on one 24GB RTX 3090. The author reports 107.92 tok/s at 4K input; weights are 49.7GiB and need 64GB of system RAM for expert swapping; v2.4.0 claims Day-0 support for Hy4.1-flash 220B and DFly2.1. These are author-run numbers with no independent reproduction or production stability data.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/deepseek-search-image.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
@@ -166,11 +151,6 @@
 <b>ByteDance Seed ASR 2.5 tops Artificial Analysis with 1.59% AA-WER and adds 190+ urban dialects</b>
 <small>ByteDance Seed launched Seed ASR 2.5 on 25 December, claiming 190+ additional urban dialects, 100+ languages, about 15% overall improvement over 2.0 and 20–40% in complex scenes. It leads Artificial Analysis’s non-streaming AA-WER v2.2 leaderboard with 1.59% across 65 entries, just ahead of Alibaba’s Fun-Realtime-ASR-preview at 1.67%. Scene scores diverge: AgentTalk is 1.69% and only 13th, while Earnings22 is 1.67% and first; it remains a batch file transcription model, not real-time streaming.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/phai-e1.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Phancy open-sources Phai-E1: a 4B on-device robot planner lifting LIBERO-Pro success from 0.53 to 0.75</b>
-<small>Phancy Group open-sourced Phai-E1 on 25 December: a 4B on-device robot task planner post-trained from Qwen3.5-4B Instruct with over 100,000 real robot trajectories plus simulation. It separates planning from low-level control, taking camera images, task instructions and executor feedback and outputting structured tool calls to motion planners, skill libraries or VLA executors. Vendors report LIBERO-Pro average success rising from 0.53 with Pi0.5 alone to 0.75 with Phai-E1 as planner without fine-tuning Pi0.5; the bf16 weights are two shards totalling about 9.1 GB.</small>
-</a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/grok-4-8-looped.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
 <b>Musk: Grok 4.8 switches to a 1.8T looped model as a 3.6T looped model starts training</b>
@@ -181,50 +161,70 @@
 <b>Ant inclusionAI open-sources Ling-3.3-flash: 560B total / 25B active with a 1M context</b>
 <small>Ant Group inclusionAI open-sourced Ling-3.3-flash on 25 December: 560B total / 25B active (the model table sums to 564B), a hybrid-linear MoE with 72 layers, 63 KDA + 9 CSA blocks, 512 routed + 1 shared experts and 8 active experts per token; native text/image/video input, a 1M-token context, thinking on by default and an MIT licence. AA Intelligence Index is 41 versus 30 for Ling-3.2-flash; Terminal-Bench-Science 39.0 vs 19.1, HLE Diamond 37.1 vs 18.5, AutomationBench-AA 78.7 vs 64.4 and GDP.pdf 38.0 vs 24.8; AA-Omniscience accuracy rises from 31.8% to 34.0% while hallucination falls from 34.7% to 20.8%. Weights are on Hugging Face and an official ModelScope mirror; SGLang supports 1M with 8×141GB H200/B200 or 4×GB300 TP4, and a DSpark draft model is included.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/llm-jp-4-2-live.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Japan’s NII releases LLM-jp-4.2 8B and full-duplex speech model LLM-jp-Live</b>
-<small>Japan’s National Institute of Informatics released text model LLM-jp-4.2 8B and full-duplex speech model LLM-jp-Live on 25 December. The 8.6B dense 4.2 8B (32 layers, 4096 hidden, 64K context) reuses the 4.1 8B pretraining base and adds SFT/DPO/RL, merging and MOPD; its five-category mean is 67.14 versus 55.45 for 4.1 8B and 65.16 for 4.1 33B, close to Qwen3.5-9B’s 67.02, with agent +19.89 and reasoning +15.85, under Apache-2.0. LLM-jp-Live builds on LLM-jp-4 8B Instruct with a Whisper large-v3 encoder and Moshi Depth Transformer/Mimi codec, freezing the LLM and training LoRA plus audio-visual modules on about 50,000 hours of synthetic speech dialogue and ReazonSpeech/Zoom1, also Apache-2.0; human pairwise tests put it above LLM-jp-Moshi v1/v1.1 and others. The 32B-A3B and 33B models are still to come.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/news/nvidia-nanolize-v2.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
-<b>NVIDIA NVlabs updates nanolize: 23 rewritten repos cut tokens by 45–59%</b>
-<small>NVIDIA NVlabs updated its nanolize code-simplification project on 25 December: four new hand-written agent skills and five rewrite skills (seven showcase videos), plus `nano-code2video` (brief → Blender 3D scene → rendered video) and `nano-skill`. The repo is Apache-2.0 with about 3.1k stars, 226 forks and 97 commits. Paper `arXiv 2612.10354` (submitted 7 December) reports 45.3% fewer tokens on average across nine rewritten repositories including Detectron2 while passing all 715 frozen behaviour checks, and 58.8% fewer across 14 additional multilingual repositories passing 603 checks. In 23 Code2Video pairs, code is 51.4% smaller, session tokens fall 68.7% and cost drops 53.2% (no dollar figure cited).</small>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/ling-harness.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Ant's inclusionAI releases Ling-Harness 1.0: a deterministic runtime for long-running terminal coding agents, MIT</b>
+<small>Ant's inclusionAI released Ling-Harness v1.0.0 (MIT) on 24 December: a runtime for long-running terminal coding agents built on pi. Its core features are deterministic recovery from degraded output, fidelity-preserving context compaction (task anchoring, summaries that keep original wording, tool output kept head and tail), a guided explore → reproduce → fix → verify loop, an optional read-only independent verification loop and parallel sub-agents. It ships runtime binaries for macOS, Linux and Windows (x64 and arm64) without needing Node.js and supports interactive, headless, RPC and SDK interfaces. The project states it has no built-in file, process, network or credential permission system and should run in a container or sandbox; it has no first-party telemetry.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/beating-neural-nets-with-code.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
 <b>Jiayi Weng has GPT-6.3 Astra write a pure-Python classifier: 66.0% ImageNet top-1 without neural nets or gradient descent</b>
 <small>OpenAI researcher Jiayi Weng published “Beating Neural Nets with Code” on 24 December: GPT-6.2 and GPT-6.3 Astra were given blank sessions with ImageNet-1K pixels and barred from neural nets, pretrained features and gradient descent; both chose Fisher Vector features plus ridge regression. After two rounds of four-way selection, 6.3 reached 66.0% top-1 and 83.9% top-5 on the official validation set, beating AlexNet’s 56.5%/79.1% and coming within four points of ResNet-18’s 69.8%. Inference is 237 lines of Python, with 62.18ms P95 on one H200 versus AlexNet’s 233.09ms and a 20.77MiB model.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/news/sk-hynix-ai-semiconductor-fund.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>SK hynix sets up a KRW 13.4tn AI semiconductor fund, about 10 billion US dollars, paid quarterly in 2027</b>
-<small>SK hynix disclosed on 24 December that its board approved on 23 December a KRW 13.4 trillion (about 10 billion US dollars at reported exchange rates) external AI semiconductor fund, with cash contributions planned quarterly from January to December 2027. The company says the fund is meant to participate in the long-term growth of the AI industry and improve investment returns; no fund manager, portfolio or individual project was disclosed. It is separate from SK hynix’s separately announced 10 billion US dollars U.S. AI investment plan and should not be merged with that capex.</small>
-</a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/hunyuan-hy4-1-flash-open.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-models">Models</span></span>
 <b>Tencent Hunyuan open-sources Hy4.1 flash: 220B total / 11.3B active, 1M context</b>
 <small>Tencent Hunyuan formally released and open-sourced Hy4.1 flash on 24 December, with weights and inference code on Hugging Face, GitHub and ModelScope. Its model card sums to about 220.26B parameters including a 63.5B Engram memory table, with about 11.3B text and 0.43B vision parameters active per token, a 1M-token context and native INT4; Tencent reports OSWorld 2.1 74.9, AIME26 92.7 and SWE-bench Verified 78.9. It stays under the Tencent Hy Licence, whose commercial scope needs checking.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/news/memory-lta-seven-years.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>Memory supply deals stretch from five to seven years as Samsung and SK hynix reach 2033</b>
-<small>Seoul Economic Daily reported on 23–24 December that Samsung Electronics and SK hynix are extending AI memory supply contracts from about five years to around seven, reaching 2033, with customers using prepayments or multi-year volume commitments and part of output locked early. Micron said on its 18 December call that remaining performance obligations rose to $172bn and its revenue-recognition horizon is expected to lengthen from about five years to seven. The makers have not confirmed customers or locked shares individually, and the report warns that long deals do not remove hardware or AI-capex downturn risk.</small>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/speechreader.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>SpeechReader: frozen text LLMs read, edit and generate speech without hearing it, 83.7% on MMAU speech questions</b>
+<small>Yi-Jen Shih, Haohe Liu, Puyuan Peng, David Harwath and Abdelrahman Mohamed posted arXiv 2612.39974, “SpeechReader”, on 23 December: it writes a speech spectrogram as SpectroText, a plain-text sequence of phones annotated with duration, pitch, loudness and spectral shape in physical units, so a frozen text LLM can read, edit and generate speech without hearing audio; a reconstruction-trained decoder turns any SpectroText back into speech. The authors report up to 83.7% on the speech questions of MMAU test-mini, above every open speech LLM they evaluate; compositional edits on SpeechEditBench beat the best closed and open speech LLMs by 6.9 and 10.4 points; a learned skill cuts voice-cloning WER on Seed-TTS-eval from 28.6% to 5.4% and enables multi-turn feedback speech editing.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/news/spacex-starmind-fcc.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>SpaceX Starmind wins FCC approval for up to 1 million orbital data-centre satellites</b>
-<small>The Verge reported on 24 December that the FCC approved (on 25 November) SpaceX Starmind for up to 1 million orbital data-centre satellites in sun-synchronous low Earth orbit. Astronomers and experts raised concerns: each satellite is about 75 metres wide and over 2 tonnes, with huge solar arrays and radiators making heat rejection the hardest engineering problem; thermal-infrared and radio noise would affect astronomy, and launch, maintenance, radiation and laser links remain unproven. SpaceX has only 3D renders and no hardware specifications, while more than 17,000 active satellites are already in orbit; FCC chair Brendan Carr called it a “Kardashev II” concept. Approval is not deployment and does not guarantee all 1 million satellites will be built.</small>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/steergen.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>SteerGen: WO-TDL gives agents actionable corrective feedback instead of bare rejections, lifting task completion by up to 18.4 points</b>
+<small>A UIUC team — Debangshu Banerjee, Hrishi Sunder, Changming Xu and Gagandeep Singh — posted arXiv 2612.39241, “SteerGen”, on 23 December: it introduces write-once temporal data logic (WO-TDL), a declarative policy language for action order and data relationships across multi-step tool calls; proves that for every WO-TDL policy one can decide whether a proposed action preserves some policy-compliant completion, and precomputes the checks for efficient online monitoring. When an action is rejected, SteerGen gives actionable feedback — alternative arguments, short prerequisite action sequences or an explanation of when the desired action is impossible — and extends to adversarial tool responses. On τ²-bench and MANTRA it improves task-completion accuracy over the strongest baseline by up to 18.4 percentage points.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/memory-as-program.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>MemAP: running agent memory as executable programs reaches 68.7% on WebArena with GPT-5</b>
+<small>Tianyi Tang, Yuyang Li, Jie-Jing Shao and Haiyan Yin (A*STAR / NUS) posted ICLR 2027 paper arXiv 2612.38570, “Memory as Program”, on 23 December: existing agent memories feed retrieved experience as context, leaving adoption to model interpretation and making memory merely advisory; MemAP exposes memory traces through a programmable symbolic interface so executable programs compare decision contexts, retrieve transferable experience, compute return-grounded action values and enforce admissibility constraints, using novelty to guide exploration when return support is thin. Interaction feedback updates program state — where stored experience applies — while program definitions stay fixed. On WebArena it reaches 61.9% success with GPT-4o, beating the evaluated memory-based baselines, and 68.7% with GPT-5; at the largest tested scale A-MEM's Hit@5 is about half of MemAP's, and reusing fixed source-site memory on held-out real websites gives higher success and shorter successful trajectories. Code is available.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/news/intel-gpu-d270-inference.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
+<b>Intel GPU D270 reports Qwen4 tests: about 1,000 tok/s interactive inference on a 350W air-cooled 160GiB card</b>
+<small>Intel published a 23 December update on GPU D270 model support and inference: D270 uses Xe3P, supports up to 480GB LPDDR5X in partner configurations, is a 350W air-cooled PCIe card; the published test setup used one 160GiB LPDDR5X card in a four-card server, a Xeon 6741P host with 768GB RAM, and brought up ten models including Mistral 5 Nano/Flash, Mistral Large 4, Inkling-2-Mini, Reflection Beam-1.0, Flint, Ergo, Qwen4-35B-A3B, DeepSeek V4.1 Flash and Muse Glimmer 1.5 via PyTorch, vLLM and SGLang. On one card with Qwen4-35B-A3B (MXFP4, 8K input / 1K output, MTP on), Intel reports about 1,000 output tok/s with mean TPOT below 8ms for interactive inference and over 2,000 tok/s with mean TPOT below 30ms for high-throughput serving.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/the-harness.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
 <b>The Harness: one agent harness spans desktop, robotics and Minecraft</b>
 <small>arXiv 2612.39739 proposes The Harness, a general agent harness separating action interfaces from a reusable skill library: Fast mode responds reflexively in about 0.001s, Max mode plans macro-actions without a runtime LLM, and it adds a C/S structure, sandbox isolation, action retries and backtracking. The authors report 72.12 points / 64.58% success on 34 RoboDojo tasks across 21 robots, OSWorld 59.4%, and a 46m02s Minecraft Ender Dragon kill with zero deaths; code is MIT-licensed.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/google-data-center-supply-chain-ai.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>Google builds a data-centre supply-chain AI platform with ADK and MCP, catching a chiller shortfall</b>
-<small>Google detailed an internal data-centre supply-chain AI platform on 22 December: ADK orchestrates Gemini 4 Hydrogen with BigQuery, Spanner, Agent Search in Gemini and Remote MCP, unifying 100+ data sources across more than a dozen ERP, supplier, BOM, contract and schedule systems in one semantic layer. Within weeks it caught an unflagged multi-unit chiller shortfall after an upstream sync dropped direct-to-site rows and double-counted delivered units as buffer; the agent itemised direct-shipped units for human verification, letting leadership amend the purchase order and reallocate units months ahead.</small>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/refineicl-2.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Ant's inclusionAI releases RefineICL-2 tabular models: Thinking and Native share frozen weights under a Claude-restricting licence</b>
+<small>Ant's inclusionAI published LingSante-Pulse-RefineICL-2 on Hugging Face on 22 December: tabular foundation models with a 163,344,602-parameter classification checkpoint and a 165,359,543-parameter regression checkpoint (FP32, about 653/662MB) and Python package 2.0.0rc2. One frozen weight set supports the default Thinking mode (in-task feature adaptation plus ensembling) and Native inference with `thinking=False`. In local evaluations on fixed TabArena rev `b43f499` the authors report Thinking Elo 1999.5 on classification (2nd of 128) and 2449.4 on regression (3rd of 125), versus Native 1942.1 (6th of 128) and 2329.6 (7th of 125). Model assets use the MITNC-1.0 (MIT + NO CLAUDE) source-available licence, barring Anthropic and affiliates, Claude, Claude Code, ClaudeBot and related parties from scraping, training, distillation, evaluation or benchmarking; the TabArena adapter is separate MIT.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/attunekv.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>AttuneKV: receiver-aware KV-cache handoff for shared-model agents cuts TTFT 2.92×</b>
+<small>Hung-Chun Lin, Ching-Lun Tai, Cheng-Yeh Chen, Yuan-Hsiang Lu and Raghupathy Sivakumar posted ICLR 2027 paper arXiv 2612.37607, “AttuneKV”, on 22 December: when agents share a model, the sender's KV cache can be handed to the receiver, but the imported cache is context-dependent and the receiver may need only part of the message during decoding. AttuneKV forwards only the first receiver-side token after the message, ranks message positions for recomputation via layerwise attention and ranks entries for retention via the attention-output change from removing each, using the same observation for both decisions without a persistent KV reference pool. With 12,288 incoming tokens it reports 2.92× TTFT speedup over dense prefill, 1.45× over RelayCaching and 1.12× over CacheBlend; KV handoff memory of 0.75 vs 1.50 GiB (2× lower), avoiding KVCOMM's ~24GiB anchor pool; on ~10K-token long messages accuracy is 76.95% vs 77.10% for dense prefill, with the largest drop of 3.56pp across math, knowledge and code generation.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="chain" href="/news/actual-cpp.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-chain">chain</span></span>
+<b>Actual Computer open-sources actual-cpp: an MIT llama.cpp fork cutting 250K follow-up first-token latency by 15%</b>
+<small>Actual Computer, operator of Bittensor Subnet 95, open-sourced actual-cpp (MIT) on 21 December — the llama.cpp fork behind its Actual client on Macs, DGX Spark and consumer NVIDIA cards, keeping upstream commit hashes so changes merge both ways. It adds CUDA and Metal kernels, per-sequence blocks in a shared KV cache, cross-slot prefill scheduling and strict memory fitting. The official blog reports DGX Spark tests on Qwen3.8-27B Q4_K_M: 250K-context follow-up first token 2.10s to 1.79s (~15% lower), 16 concurrent streams at 92 vs 73 tok/s, 4K-prompt throughput +28% on average and +21% for 512-token prompts on M3 Ultra.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/villanova2.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Villanova2 open-sources five-language European models: 2.4B dense and 15.5B-A3B hybrid MoE under Apache-2.0</b>
+<small>Italy's Villanova.ai published technical report arXiv 2612.35911 on 21 December, open-sourcing Villanova2, a family trained from scratch for English, French, German, Italian and Spanish: Villanova2-2B is a 2.4B dense Transformer and Villanova2-15B-A3B a hybrid MoE with 15.5B total and 3.9B active parameters (Gated DeltaNet and full attention at 3:1, 8 of 64 routed experts plus one shared expert). The models share a new tokenizer, 4.7T-token pre-training extended to 128K context, SFT, preference optimization and RLVR. Each size ships base, instruction-tuned, document-focused vision-language and GGUF checkpoints under Apache-2.0; the authors report 37 base and 85 instruction benchmarks, with the 2B beating Qwen3.5-2B and the 15B-A3B competing with 70B-class European models using 4–5× less memory.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/openclaw-2026-12-21.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>OpenClaw 2026.12.21 fixes cross-session and repair requests and adds SSH remote sandboxes</b>
+<small>OpenClaw released v2026.12.21 on 21 December: it fixes session, cross-session request and repair-request handling, adds an SSH remote execution environment (sandbox `host: &quot;ssh&quot;`) so agents can run tools on another host, and includes config downgrade warnings plus a set of security fixes. OpenClaw is already in this site's OSS directory; teams running always-on or multi-machine agents should read the upgrade notes before moving.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/reflection-beam-2-0-base.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-models">Models</span></span>
@@ -275,7 +275,7 @@
 <span class="hm-show-cap"><small>Kimi K3.1 Pro</small><b>Text to a 3D world</b></span>
 </a>
 </div>
-<p class="hm-shows-foot"><a href="https://demos.specul.com/en/">See all 470 works →</a></p>
+<p class="hm-shows-foot"><a href="https://demos.specul.com/en/">See all 473 works →</a></p>
 </div>
 </section>
 <section class="bench-spot quant-spot" data-scope="outer" aria-labelledby="bench-spot-title">

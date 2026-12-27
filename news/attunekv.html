@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=ce12874e790f"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>AttuneKV：多 Agent KV 缓存交接，TTFT 提速 2.92× · Specul</title>
+<meta content="Hung-Chun Lin、Ching-Lun Tai、Cheng-Yeh Chen、Yuan-Hsiang Lu、Raghupathy Sivakumar 12-22 贴出 ICLR 2027 论文 arXiv 2612.37607《AttuneKV》：多 Agent 共享同一模型时，传统做法直接" name="description"/>
+<link href="https://specul.com/news/attunekv.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/attunekv.html" property="og:url"/>
+<meta content="AttuneKV：多 Agent 共享模型的 KV 缓存接收方感知交接，TTFT 提速 2.92×" property="og:title"/>
+<meta content="Hung-Chun Lin、Ching-Lun Tai、Cheng-Yeh Chen、Yuan-Hsiang Lu、Raghupathy Sivakumar 12-22 贴出 ICLR 2027 论文 arXiv 2612.37607《AttuneKV》：多 Agent 共享同一模型时，传统做法直接把发送方 KV 缓存交给接收方，但导入缓存在接收方语境下未必匹配、解码时也可能只需消息的一部分。AttuneKV 只前向接收方消息后的首个 token，用逐层注意力给消息位置排序以决定重算，并用移除各条目的注意力输出变化排序决定保留；同一观察同时支撑两项决策，无需维护持久 KV 参考池。12,288 个输入 token 时 TTFT 比 dense prefill 快 2.92×、比 RelayCaching 快 1.45×、比 CacheBlend 快 1.12×；KV 交接内存 0.75 对 1.50 GiB（减半），避免 KVCOMM 约 24GiB 的常驻锚点池；约 10K 长消息准确率 76.95% 对 dense prefill 77.10%，在数学、知识评测与代码生成上最大下降 3.56pp。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="../home-news.css?v=9066c23c2009" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AttuneKV：多 Agent KV 缓存交接，TTFT 提速 2.92× · Specul", "description": "Hung-Chun Lin、Ching-Lun Tai、Cheng-Yeh Chen、Yuan-Hsiang Lu、Raghupathy Sivakumar 12-22 贴出 ICLR 2027 论文 arXiv 2612.37607《AttuneKV》：多 Agent 共享同一模型时，传统做法直接", "url": "https://specul.com/news/attunekv.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-22</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">AttuneKV：多 Agent 共享模型的 KV 缓存接收方感知交接，TTFT 提速 2.92×</span><span data-en="">AttuneKV: receiver-aware KV-cache handoff for shared-model agents cuts TTFT 2.92×</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="attunekv">
+<div class="u26-meta"><span class="u26-badge">2026-12-22</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Hung-Chun Lin、Ching-Lun Tai、Cheng-Yeh Chen、Yuan-Hsiang Lu、Raghupathy Sivakumar 12-22 贴出 ICLR 2027 论文 arXiv 2612.37607《AttuneKV》：多 Agent 共享同一模型时，传统做法直接把发送方 KV 缓存交给接收方，但导入缓存在接收方语境下未必匹配、解码时也可能只需消息的一部分。AttuneKV 只前向接收方消息后的首个 token，用逐层注意力给消息位置排序以决定重算，并用移除各条目的注意力输出变化排序决定保留；同一观察同时支撑两项决策，无需维护持久 KV 参考池。12,288 个输入 token 时 TTFT 比 dense prefill 快 2.92×、比 RelayCaching 快 1.45×、比 CacheBlend 快 1.12×；KV 交接内存 0.75 对 1.50 GiB（减半），避免 KVCOMM 约 24GiB 的常驻锚点池；约 10K 长消息准确率 76.95% 对 dense prefill 77.10%，在数学、知识评测与代码生成上最大下降 3.56pp。</span><span data-en="">Hung-Chun Lin, Ching-Lun Tai, Cheng-Yeh Chen, Yuan-Hsiang Lu and Raghupathy Sivakumar posted ICLR 2027 paper arXiv 2612.37607, “AttuneKV”, on 22 December: when agents share a model, the sender&#x27;s KV cache can be handed to the receiver, but the imported cache is context-dependent and the receiver may need only part of the message during decoding. AttuneKV forwards only the first receiver-side token after the message, ranks message positions for recomputation via layerwise attention and ranks entries for retention via the attention-output change from removing each, using the same observation for both decisions without a persistent KV reference pool. With 12,288 incoming tokens it reports 2.92× TTFT speedup over dense prefill, 1.45× over RelayCaching and 1.12× over CacheBlend; KV handoff memory of 0.75 vs 1.50 GiB (2× lower), avoiding KVCOMM&#x27;s ~24GiB anchor pool; on ~10K-token long messages accuracy is 76.95% vs 77.10% for dense prefill, with the largest drop of 3.56pp across math, knowledge and code generation.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">问题 / problem</span><span data-en="">Problem</span></dt><dd><span data-zh="">多 Agent 系统会处理其他 Agent 生成的消息；同模型时可转交发送方 KV 缓存以避免重复 prefill，但导入缓存依赖发送方上下文、未必匹配接收方语境，且接收方解码时可能只需要消息的一部分。KV 交接要同时决定两件事：在哪里花重算、把哪些传入条目留在显存。</span><span data-en="">Multi-agent systems process messages from other agents; when agents share a model, handing over the sender&#x27;s KV cache avoids redundant prefill, but the imported cache is context-dependent, may not match the receiver&#x27;s context and the receiver may need only part of the message while decoding. Handoff must decide both where to spend recomputation and which transferred entries to keep in memory.</span></dd><dt><span data-zh="">机制 / method</span><span data-en="">Method</span></dt><dd><span data-zh="">AttuneKV 只前向接收方消息后的第一个 token（在任何重算之前）；利用逐层注意力为消息位置排序决定重算顺序，并用移除每个条目引起的注意力输出变化排序决定保留；同一观察支撑两项决策，无需把传入消息位置再前向做选择，也无需维护持久 KV 参考池。</span><span data-en="">AttuneKV forwards only the first receiver-side token after the message, before any recomputation; layerwise attention ranks message positions for recomputation, while the attention-output change induced by removing each entry ranks positions for retention; the same observation supports both decisions without forwarding incoming positions for selection or keeping a persistent KV reference pool.</span></dd><dt><span data-zh="">性能与内存 / performance</span><span data-en="">Performance and memory</span></dt><dd><span data-zh="">12,288 个传入 token 时，TTFT 相对 dense prefill 加速 2.92×、相对 RelayCaching 1.45×、相对 CacheBlend 1.12×；KV 交接内存 0.75 GiB 对 dense prefill / CacheBlend / RelayCaching 的 1.50 GiB（2.0× 降低），并避免 KVCOMM 约 24GiB 的常驻锚点池。</span><span data-en="">At 12,288 incoming tokens, TTFT is 2.92× faster than dense prefill, 1.45× over RelayCaching and 1.12× over CacheBlend; KV handoff memory is 0.75 GiB vs 1.50 GiB for dense prefill, CacheBlend and RelayCaching (2.0× lower), avoiding KVCOMM&#x27;s persistent anchor pool of about 24GiB.</span></dd><dt><span data-zh="">精度与边界 / accuracy and limits</span><span data-en="">Accuracy and limits</span></dt><dd><span data-zh="">约 10K token 长消息负载上准确率 76.95%，dense prefill 为 77.10%；在数学解题、广域知识评测与代码生成上，相对 dense prefill 最大下降 3.56pp。ICLR 2027 接收，代码在 GitHub；论文未给出生产多租户部署或独立第三方复测，收益取决于共享模型、消息复用比例与长度。</span><span data-en="">On a long-message workload of about 10K input tokens accuracy is 76.95% vs 77.10% for dense prefill; the largest drop across math problem solving, broad-domain knowledge evaluation and code generation is 3.56pp. Accepted at ICLR 2027 with code on GitHub; the paper provides no production multi-tenant deployment or independent third-party rerun, and gains depend on model sharing, message reuse ratio and length.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">多 Agent 协作越来越多走“同一模型、不同角色”的部署，KV 缓存交接的显存与首 token 延迟因此成为系统瓶颈；AttuneKV 用一次前向同时完成重算与保留排序，并把内存压到 dense prefill 的一半，对自建多 Agent 推理服务很有参考价值。</span><span data-en="">Multi-agent setups increasingly share one model across roles, making KV handoff memory and first-token latency a systems bottleneck; AttuneKV uses a single forward pass to rank both recomputation and retention and halves memory versus dense prefill, useful for teams running multi-agent inference services.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">学术基准、作者自报，未见独立复现；需要多 Agent 共享同一模型且消息可复用的场景，独立请求或无共享模型时收益不成立；准确率仍有小幅下降（最大 3.56pp）；12,288 token 与约 10K 负载是特定测试点；ICLR 2027 接收不等同生产可用；不含价格数字。</span><span data-en="">An academic benchmark with author-reported results and no independent reproduction; it needs agents sharing one model and reusable messages, so gains do not apply to independent requests or unshared models; there is still a small accuracy drop (up to 3.56pp); 12,288 tokens and ~10K workloads are specific test points; ICLR 2027 acceptance is not production readiness; no pricing numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://arxiv.org/abs/2612.37607" rel="noopener" target="_blank"><span data-zh="">arXiv 2612.37607：AttuneKV（ICLR 2027，12-22）</span><span data-en="">arXiv 2612.37607: AttuneKV (ICLR 2027, 22 December)</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#attunekv" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
