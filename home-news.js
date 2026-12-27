@@ -1,4 +1,4 @@
-/* Home news 3.0 — category filtering for the dense card grid (no spotlight/carousel). */
+/* Home news 3.1 — category filtering for the dense card grid (filters and all-updates link on one row). */
 (function () {
   var toolbar = document.querySelector('.hm-news-toolbar');
   var grid = document.querySelector('[data-news-grid]');
