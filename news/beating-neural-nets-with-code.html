@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>纯 Python 分类器 ImageNet 66.0%，无需梯度下降 · Specul</title>
+<meta content="OpenAI 研究员翁家翌（Jiayi Weng）12-24 发布《Beating Neural Nets with Code》：给 GPT-6.2/6.3 Astra 空白会话，只许用 ImageNet-1K 像素、不许用神经网络/预训练特征/梯度下降；两版都把方案选成 Fisher Vector" name="description"/>
+<link href="https://specul.com/news/beating-neural-nets-with-code.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/beating-neural-nets-with-code.html" property="og:url"/>
+<meta content="翁家翌让 GPT-6.3 Astra 写纯 Python 分类器：ImageNet Top-1 66.0%，不用神经网络与梯度下降" property="og:title"/>
+<meta content="OpenAI 研究员翁家翌（Jiayi Weng）12-24 发布《Beating Neural Nets with Code》：给 GPT-6.2/6.3 Astra 空白会话，只许用 ImageNet-1K 像素、不许用神经网络/预训练特征/梯度下降；两版都把方案选成 Fisher Vector 特征 + ridge regression，6.3 版经两轮四选一后在官方验证集做到 66.0% top-1、83.9% top-5，超过 AlexNet 的 56.5%/79.1%，距 ResNet-18 的 69.8% 不到 4 个百分点。整个推理 237 行 Python，H200 单张 P95 延迟 62.18ms，比 AlexNet 的 233.09ms 还快，模型 20.77MiB。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=ea3164fe3b50" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "纯 Python 分类器 ImageNet 66.0%，无需梯度下降 · Specul", "description": "OpenAI 研究员翁家翌（Jiayi Weng）12-24 发布《Beating Neural Nets with Code》：给 GPT-6.2/6.3 Astra 空白会话，只许用 ImageNet-1K 像素、不许用神经网络/预训练特征/梯度下降；两版都把方案选成 Fisher Vector", "url": "https://specul.com/news/beating-neural-nets-with-code.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-24</span><span>·</span><span data-zh="论文">论文</span><span data-en="Papers">Papers</span></p>
+<h1><span data-zh="">翁家翌让 GPT-6.3 Astra 写纯 Python 分类器：ImageNet Top-1 66.0%，不用神经网络与梯度下降</span><span data-en="">Jiayi Weng has GPT-6.3 Astra write a pure-Python classifier: 66.0% ImageNet top-1 without neural nets or gradient descent</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="beating-neural-nets-with-code">
+<div class="u26-meta"><span class="u26-badge">2026-12-24</span><span class="u26-tag"><span data-zh="">论文</span><span data-en="">Papers</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">OpenAI 研究员翁家翌（Jiayi Weng）12-24 发布《Beating Neural Nets with Code》：给 GPT-6.2/6.3 Astra 空白会话，只许用 ImageNet-1K 像素、不许用神经网络/预训练特征/梯度下降；两版都把方案选成 Fisher Vector 特征 + ridge regression，6.3 版经两轮四选一后在官方验证集做到 66.0% top-1、83.9% top-5，超过 AlexNet 的 56.5%/79.1%，距 ResNet-18 的 69.8% 不到 4 个百分点。整个推理 237 行 Python，H200 单张 P95 延迟 62.18ms，比 AlexNet 的 233.09ms 还快，模型 20.77MiB。</span><span data-en="">OpenAI researcher Jiayi Weng published “Beating Neural Nets with Code” on 24 December: GPT-6.2 and GPT-6.3 Astra were given blank sessions with ImageNet-1K pixels and barred from neural nets, pretrained features and gradient descent; both chose Fisher Vector features plus ridge regression. After two rounds of four-way selection, 6.3 reached 66.0% top-1 and 83.9% top-5 on the official validation set, beating AlexNet’s 56.5%/79.1% and coming within four points of ResNet-18’s 69.8%. Inference is 237 lines of Python, with 62.18ms P95 on one H200 versus AlexNet’s 233.09ms and a 20.77MiB model.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">方法 / method</span><span data-en="">Method</span></dt><dd><span data-zh="">空白会话、从像素开始，禁用神经网络、预训练特征与梯度下降（训练/推理皆同）；6.2 与 6.3 Astra 均自行选择 Fisher Vector 提特征 + ridge regression 分类；6.3 进行两轮各四个新会话的迭代，用 16,000 张开发图选优，再用完整训练集重训。</span><span data-en="">Blank sessions from raw pixels with neural nets, pretrained features and gradient descent barred in training and inference; both 6.2 and 6.3 Astra chose Fisher-vector features plus ridge regression; 6.3 ran two rounds of four fresh sessions selected on 16,000 development images, then retrained on the full training set.</span></dd><dt><span data-zh="">成绩 / results</span><span data-en="">Results</span></dt><dd><span data-zh="">ImageNet-1K 官方验证集：Top-1 66.0%、Top-5 83.9%（32,997 / 41,948 张正确），AlexNet 为 56.5%/79.1%，ResNet-18 为 69.8%/89.1%；6.2 版 59.3%/79.5%；整段推理 237 行 Python。</span><span data-en="">ImageNet-1K official validation: 66.0% top-1, 83.9% top-5 (32,997 / 41,948 correct) versus AlexNet 56.5%/79.1% and ResNet-18 69.8%/89.1%; the 6.2 version got 59.3%/79.5%; inference is 237 lines of Python.</span></dd><dt><span data-zh="">延迟与体积 / latency</span><span data-en="">Latency and size</span></dt><dd><span data-zh="">H200 逐张含预处理与同步：6.3 版 P95 62.18ms、20.77MiB，AlexNet 233.09ms、17.38MiB，ResNet-18 44.66ms、20.98MiB；6.3 版在 Top-1/Top-5 上超过 AlexNet，但延迟仍慢于 ResNet-18 44.66ms。</span><span data-en="">On one H200 including preprocessing and synchronisation: 6.3 P95 62.18ms and 20.77MiB, AlexNet 233.09ms and 17.38MiB, ResNet-18 44.66ms and 20.98MiB; 6.3 beats AlexNet on top-1/top-5 but remains slower than ResNet-18’s 44.66ms.</span></dd><dt><span data-zh="">边界 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">作者个人博客技术报告，非同行评议论文；只测 ImageNet-1K，未在检测/分割等其他 CV 任务验证；66.0% 仍落后 ResNet-18 3.8 个百分点，不能称全面战胜神经网络；TorchVision 准确率作基线、P95 在 H200 实测；代码与实验设置见博客，无价格数字。</span><span data-en="">A personal blog technical report, not peer-reviewed; only ImageNet-1K, no detection/segmentation validation; 66.0% still trails ResNet-18 by 3.8 points and does not show beating neural nets generally; TorchVision accuracies are baselines and P95 measured on H200; code and settings are in the post; no pricing numbers.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它证明 coding agent 已能把“一个旧思路（Fisher Vector + ridge）”自动工程化到超越 AlexNet 的精度和 CPU/H200 延迟，同时诚实标出仍输给 ResNet-18；对 agent 自动做研究、以及非神经网络基线的可能性，都是一份可复现的实验样本。</span><span data-en="">It shows a coding agent can engineer an old idea (Fisher vectors plus ridge) past AlexNet in accuracy and H200 latency, while honestly noting it still loses to ResNet-18; a reproducible sample for automated research and for non-neural baselines.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">博客技术报告，非同行评议，未在 ImageNet 外任务验证；66.0% 仍低于 ResNet-18 69.8%，不能写成“全面击败神经网络”；P95 依赖 H200/软件栈，不可直接外推到消费级 CPU；为作者单次实验，复现需按博客脚本与固定 seed；无价格数字。</span><span data-en="">A blog technical report, not peer-reviewed, and untested outside ImageNet; 66.0% still trails ResNet-18’s 69.8%, so it is not a general win over neural nets; P95 depends on H200/software stack and does not transfer directly to consumer CPUs; one author’s experiment whose reproduction needs the blog scripts and fixed seed; no pricing numbers.</span></p></div></section>
+
+<p class="u26-src"><a href="https://trinkle23897.github.io/beating-neural-nets/" rel="noopener" target="_blank"><span data-zh="">翁家翌博客：Beating Neural Nets with Code（12-24）</span><span data-en="">Jiayi Weng blog: Beating Neural Nets with Code (24 December)</span></a><span aria-hidden="true"> · </span><a href="https://papers.specul.com/2026.html#beating-neural-nets-with-code" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

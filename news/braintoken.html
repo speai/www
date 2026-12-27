@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=b5b4ab3c7f9b"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>BAAI 开源 BrainToken：跨物种神经数据编码器 · Specul</title>
+<meta content="北京智源 Brain-Inspired Group 开源 BrainToken（Apache-2.0，为 BrainMU 1.0 准备）：同一套架构把人类 785M、猴 783M、鼠 717M 与行为 650M 四种模型，覆盖 EEG、iEEG、MEG、fNIRS、fMRI 与单神经元 spike " name="description"/>
+<link href="https://specul.com/news/braintoken.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/braintoken.html" property="og:url"/>
+<meta content="BAAI 开源 BrainToken：跨人、猴、鼠 8 类神经模态的统一 token 编码器" property="og:title"/>
+<meta content="北京智源 Brain-Inspired Group 开源 BrainToken（Apache-2.0，为 BrainMU 1.0 准备）：同一套架构把人类 785M、猴 783M、鼠 717M 与行为 650M 四种模型，覆盖 EEG、iEEG、MEG、fNIRS、fMRI 与单神经元 spike 等 8 类模态的记录编码成离散 token。24 层编码器与解码器、8 组码本 × 4096 条目；仓库提供示例与 notebook，并明确系统评测仍在进行、BrainMU 1.0 技术报告待发。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=b5b4ab3c7f9b" rel="stylesheet"/>
+<link href="../home-news.css?v=ea3164fe3b50" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "BAAI 开源 BrainToken：跨物种神经数据编码器 · Specul", "description": "北京智源 Brain-Inspired Group 开源 BrainToken（Apache-2.0，为 BrainMU 1.0 准备）：同一套架构把人类 785M、猴 783M、鼠 717M 与行为 650M 四种模型，覆盖 EEG、iEEG、MEG、fNIRS、fMRI 与单神经元 spike ", "url": "https://specul.com/news/braintoken.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=67b460933ebc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-25</span><span>·</span><span data-zh="开源">开源</span><span data-en="OSS">OSS</span></p>
+<h1><span data-zh="">BAAI 开源 BrainToken：跨人、猴、鼠 8 类神经模态的统一 token 编码器</span><span data-en="">BAAI open-sources BrainToken: a unified neural tokenizer across human, monkey and mouse data and 8 modalities</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="braintoken">
+<div class="u26-meta"><span class="u26-badge">2026-12-25</span><span class="u26-tag"><span data-zh="">开源</span><span data-en="">OSS</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">北京智源 Brain-Inspired Group 开源 BrainToken（Apache-2.0，为 BrainMU 1.0 准备）：同一套架构把人类 785M、猴 783M、鼠 717M 与行为 650M 四种模型，覆盖 EEG、iEEG、MEG、fNIRS、fMRI 与单神经元 spike 等 8 类模态的记录编码成离散 token。24 层编码器与解码器、8 组码本 × 4096 条目；仓库提供示例与 notebook，并明确系统评测仍在进行、BrainMU 1.0 技术报告待发。</span><span data-en="">BAAI’s Brain-Inspired Group open-sourced BrainToken (Apache-2.0), built for BrainMU 1.0: one architecture supplies four models — human 785M, monkey 783M, mouse 717M and behaviour 650M — tokenising eight recording modalities from EEG, iEEG, MEG, fNIRS and fMRI to single-neuron spikes. It uses 24-layer encoders and decoders with eight codebook groups of 4,096 entries; example data and notebooks are included, while systematic evaluation is still underway and the BrainMU 1.0 technical report is pending.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">目标 / scope</span><span data-en="">Scope</span></dt><dd><span data-zh="">为 BrainMU 1.0 提供统一神经数据 tokenizer；同一套架构处理单神经元 spike 到全脑 fMRI、行为视频等 8 类模态，覆盖人、猴、鼠三个物种。</span><span data-en="">Acts as the unified neural tokenizer for BrainMU 1.0; one architecture handles eight modalities from single-neuron spikes to whole-brain fMRI and behaviour video across human, monkey and mouse.</span></dd><dt><span data-zh="">架构 / architecture</span><span data-en="">Architecture</span></dt><dd><span data-zh="">输入 patch 经模态专属卷积后，送入带空间/时间坐标的 24 层 Transformer，线性投影到 8 组、每组 4096 条目的码本；每个 token 由 8 个索引组成；24 层解码器重建。</span><span data-en="">Input patches pass modality-specific convolutions, then a 24-layer Transformer with spatial/temporal coordinates and linear projections into eight codebook groups of 4,096 entries; each token is eight indices and a 24-layer decoder reconstructs.</span></dd><dt><span data-zh="">模型与许可 / models and licence</span><span data-en="">Models and licence</span></dt><dd><span data-zh="">人员 785M（EEG/iEEG/MEG/fNIRS/fMRI）、猴 783M、鼠 717M、行为 650M，编码器 310M–357M；仓库 Apache-2.0；示例数据与 notebook 另有许可；约 111 stars / 13 forks（12-27）。</span><span data-en="">Human 785M (EEG/iEEG/MEG/fNIRS/fMRI), monkey 783M, mouse 717M and behaviour 650M, with encoders of 310M–357M; repo Apache-2.0; example data and notebooks carry separate licences; about 111 stars / 13 forks on 27 December.</span></dd><dt><span data-zh="">评测状态 / evaluation</span><span data-en="">Evaluation status</span></dt><dd><span data-zh="">README 明确“系统评测正在进行，完整结果随 BrainMU 1.0 Technical Report 发布”，Preview 仍待上线；当前不要把仓库示例当成已验证 SOTA。</span><span data-en="">README explicitly says systematic evaluation is underway and full results will accompany the BrainMU 1.0 Technical Report, with Preview pending; do not treat the examples as validated SOTA.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">神经科学数据长期按模态、物种各建一套编码器；BrainToken 用共享码本把 spike、EEG、fMRI 与行为放进同一 token 空间，且权重与代码同时公开，是研究跨物种神经基础模型的一次扎实基建。</span><span data-en="">Neuroscience data has long needed separate encoders per modality and species; BrainToken puts spikes, EEG, fMRI and behaviour into one token space with open weights and code, solid infrastructure for cross-species neural foundation models.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">系统评测未完成，未有同行评议结果或 SOTA 结论；只覆盖人、猴、鼠三物种与 8 类模态；示例数据有独立许可，真实神经数据还受隐私与伦理审查约束；不是临床诊断工具，也不能据此推断通用脑解码能力。</span><span data-en="">Systematic evaluation is unfinished, with no peer-reviewed results or SOTA claim; only human, monkey and mouse and eight modalities are covered; example data has separate licences and real neural data remains subject to privacy and ethics review; not a clinical diagnostic tool and not evidence of general brain decoding.</span></p></div></section>
+
+<p class="u26-src"><a href="https://github.com/BAAI-Brain-Inspired-Group/braintoken" rel="noopener" target="_blank"><span data-zh="">GitHub：BAAI-Brain-Inspired-Group/braintoken（Apache-2.0）</span><span data-en="">GitHub: BAAI-Brain-Inspired-Group/braintoken (Apache-2.0)</span></a><span aria-hidden="true"> · </span><a href="https://oss.specul.com/2026.html#braintoken" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/"><span data-zh="">论文</span><span data-en="">Papers</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/correct.html"><span data-zh="">纠错</span><span data-en="">Corrections</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
