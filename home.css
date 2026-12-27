@@ -823,15 +823,11 @@ body.brand-ambient {
   .hm-latest { grid-template-columns: 1fr; }
   .hm-final { grid-template-columns: 1fr; }
   .hm-final-acts { justify-content: flex-start; }
+  /* 2026-12-27: 不再用横向滚动条；宽度不足时 3 → 2 → 1 列自适应换行，图片随卡片宽度完整显示 */
   .hm-show-grid {
-    display: flex;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
   }
-  .hm-show { flex: 0 0 min(78vw, 520px); scroll-snap-align: start; }
 }
 
 @media (max-width: 620px) {
@@ -854,14 +850,10 @@ body.brand-ambient {
   .hm-final-acts { flex-direction: column; align-items: stretch; }
   .hm-final-acts a { text-align: center; }
   .hm-show-grid {
-    display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
-    overflow: visible;
-    padding-bottom: 0;
-    scroll-snap-type: none;
   }
-  .hm-show { width: 100%; flex: none; }
+  .hm-show { width: 100%; }
 }
 
 .hm-lead{width:var(--container);margin:18px auto 0;padding:0;color:var(--ink-mid);font-size:var(--fs-md);line-height:1.7}
@@ -893,14 +885,15 @@ body.brand-ambient {
 @media(max-width:620px){.bench-spot .bs-grid{grid-template-columns:1fr;gap:10px;max-width:none}}
 @media(max-width:760px){.bench-spot .bs-inner{padding:22px 0 6px}.bench-spot .bs-head{grid-template-columns:1fr;gap:8px}}
 
-/* quant-spot: single main chart + copy (2026-12-22) */
-.bench-spot .qs-inner{display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center;padding:2px 0 4px}
-.bench-spot .qs-figure{position:relative;display:block;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);text-decoration:none}
-.bench-spot .qs-figure img{display:block;width:100%;height:auto;aspect-ratio:1320/720;object-fit:cover;transition:transform .35s ease}
+/* quant-spot: single main chart + copy (2026-12-22; 2026-12-27 adaptive wrap) */
+/* 主图与右侧文案按基础宽度弹性伸缩；容器放不下两列时整块换行堆叠（图在上、文案在下），不再固定 720px 挤压右栏。 */
+.bench-spot .qs-inner{display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,40px);align-items:center;padding:2px 0 4px}
+.bench-spot .qs-figure{position:relative;display:block;flex:1 1 460px;max-width:720px;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);text-decoration:none}
+.bench-spot .qs-figure img{display:block;width:100%;height:auto;aspect-ratio:1320/720;object-fit:contain;transition:transform .35s ease}
 .bench-spot .qs-figure:hover img{transform:scale(1.012)}
 .bench-spot .qs-zoom{position:absolute;right:12px;bottom:12px;padding:6px 11px;border-radius:999px;background:rgba(15,13,22,.82);color:#fff;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.16);line-height:1.3;transition:background .2s}
 .bench-spot .qs-figure:hover .qs-zoom{background:var(--brand)}
-.bench-spot .qs-copy{min-width:0}
+.bench-spot .qs-copy{flex:1 1 300px;min-width:0}
 .bench-spot .qs-copy h2{margin:0 0 .55em;font-size:clamp(21px,2.2vw,29px);line-height:1.2;letter-spacing:-.01em}
 .bench-spot .qs-lead{margin:0 0 13px;color:var(--ink-dim);font-size:15px;line-height:1.65}
 .bench-spot .qs-points{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
@@ -909,4 +902,13 @@ body.brand-ambient {
 .bench-spot .qs-points b{color:var(--ink);font-weight:600}
 .bench-spot .qs-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;background:var(--brand);color:#fff!important;font-weight:700;text-decoration:none;margin-right:14px}
 .bench-spot .qs-btn:hover{text-decoration:none!important;filter:brightness(1.08)}
-@media(max-width:860px){.bench-spot .qs-inner{grid-template-columns:1fr;gap:16px}.bench-spot .qs-copy h2{font-size:clamp(20px,5vw,26px)}}
+@media(max-width:880px){.bench-spot .qs-inner{gap:16px}.bench-spot .qs-figure{flex-basis:100%;max-width:100%}.bench-spot .qs-copy h2{font-size:clamp(20px,5vw,26px)}}
+
+/* 2026-12-27: 英文首页长品牌名在 901–980px 挤压导航导致页面横向溢出；仅该区间收紧间距与字号，保留 44px 触控按钮 */
+@media (min-width: 901px) and (max-width: 980px) {
+  html[data-lang="en"] .site-header .site-bar { gap: 6px; }
+  html[data-lang="en"] .site-header .brand { gap: 6px; }
+  html[data-lang="en"] .site-header .brand-name { font-size: var(--fs-micro); letter-spacing: 0; }
+  html[data-lang="en"] .site-header .nav-links { gap: 2px; }
+  html[data-lang="en"] .site-header .nav-links > a { font-size: calc(var(--fs-micro) - 1px); }
+}
