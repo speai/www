@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=ce12874e790f"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Blood Browser：26MB 无 Chromium 的无头浏览器 · Specul</title>
+<meta content="Context.dev 发布 MIT 开源的 Blood Browser：用自研 Blood 语言从零写 HTML/CSS/布局/绘制与 JS 引擎，单文件约 26MB，支持 Linux x64/Arm64、Mac Apple silicon、Docker（Windows x64 实验性），可输出 " name="description"/>
+<link href="https://specul.com/news/blood-browser.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/blood-browser.html" property="og:url"/>
+<meta content="Blood Browser 发布：26MB 单文件无 Chromium 的无头浏览器，MIT 开源，支持 MCP 与 Playwright" property="og:title"/>
+<meta content="Context.dev 发布 MIT 开源的 Blood Browser：用自研 Blood 语言从零写 HTML/CSS/布局/绘制与 JS 引擎，单文件约 26MB，支持 Linux x64/Arm64、Mac Apple silicon、Docker（Windows x64 实验性），可输出 HTML/Markdown/截图/PDF/JSON、点击输入，兼容 Playwright/Puppeteer/Selenium 并内置 MCP server。项目自报 933 页爬取用 29MB 内存 vs headless Chromium 1,011MB、约快 3.8×；同时明示重页面差距缩小、Chrome 仍会赢，不支持音视频，Blood 语言仍处 pre-alpha、TLS 未审计。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="../home-news.css?v=9066c23c2009" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Blood Browser：26MB 无 Chromium 的无头浏览器 · Specul", "description": "Context.dev 发布 MIT 开源的 Blood Browser：用自研 Blood 语言从零写 HTML/CSS/布局/绘制与 JS 引擎，单文件约 26MB，支持 Linux x64/Arm64、Mac Apple silicon、Docker（Windows x64 实验性），可输出 ", "url": "https://specul.com/news/blood-browser.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-27</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
+<h1><span data-zh="">Blood Browser 发布：26MB 单文件无 Chromium 的无头浏览器，MIT 开源，支持 MCP 与 Playwright</span><span data-en="">Blood Browser launches: a 26MB single-file Chromium-free headless browser, MIT open source, with MCP and Playwright support</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="blood-browser">
+<div class="u26-meta"><span class="u26-badge">2026-12-27</span><span class="u26-tag"><span data-zh="">工具</span><span data-en="">Tools</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Context.dev 发布 MIT 开源的 Blood Browser：用自研 Blood 语言从零写 HTML/CSS/布局/绘制与 JS 引擎，单文件约 26MB，支持 Linux x64/Arm64、Mac Apple silicon、Docker（Windows x64 实验性），可输出 HTML/Markdown/截图/PDF/JSON、点击输入，兼容 Playwright/Puppeteer/Selenium 并内置 MCP server。项目自报 933 页爬取用 29MB 内存 vs headless Chromium 1,011MB、约快 3.8×；同时明示重页面差距缩小、Chrome 仍会赢，不支持音视频，Blood 语言仍处 pre-alpha、TLS 未审计。</span><span data-en="">Context.dev released Blood Browser under MIT: a headless browser with its own HTML, CSS, layout, painting and JavaScript engine written from scratch in the Blood language, packaged as a single ~26MB file. It runs on Linux x64/Arm64, Apple-silicon Macs and Docker (experimental Windows x64), returns HTML, Markdown, screenshots, PDFs or JSON, clicks and types, works with Playwright/Puppeteer/Selenium and ships an MCP server. The project reports a 933-page crawl using 29MB of memory vs 1,011MB for headless Chromium and about 3.8× faster; it also says the gap shrinks on heavy sites, Chrome still wins some cases, audio/video are unsupported, Blood is pre-alpha and TLS code is unaudited.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">形态与能力 / engine and outputs</span><span data-en="">Engine and outputs</span></dt><dd><span data-zh="">从零用 Blood 写整个浏览器引擎（HTML、CSS、布局、文本、绘制、JavaScript），单文件约 26MB，不含 Chromium；可执行页面 JS、取渲染后 HTML/文本/Markdown/表格/链接、指定 JSON 结构抽取、截图、PDF，点击/输入/滚动，也有 HTTP 服务模式。</span><span data-en="">The whole engine — HTML, CSS, layout, text, painting and JavaScript — is written in Blood; one ~26MB file with no Chromium. It runs page JavaScript, returns rendered HTML, text, Markdown, tables, links, structured JSON, screenshots and PDFs, clicks/types/scrolls, and also runs as an HTTP service.</span></dd><dt><span data-zh="">兼容与平台 / compatibility and platforms</span><span data-en="">Compatibility and platforms</span></dt><dd><span data-zh="">支持 Linux x64/Arm64、Apple-silicon Mac、Docker（Windows x64 实验性）；CLI、HTTP、Playwright、Puppeteer、Selenium 与 MCP server；可在 Claude Code / Codex 中作为 MCP 浏览器接入；npm 包 @context-dot-dev/blood-browser。</span><span data-en="">Supports Linux x64/Arm64, Apple-silicon Macs and Docker (experimental Windows x64); CLI, HTTP, Playwright, Puppeteer, Selenium and an MCP server; can be added to Claude Code or Codex as an MCP browser; npm package @context-dot-dev/blood-browser.</span></dd><dt><span data-zh="">项目自报基准 / project-reported benchmark</span><span data-en="">Project-reported benchmark</span></dt><dd><span data-zh="">README 自报 933 页爬取：内存 29MB vs headless Chromium 1,011MB（约 34× 少）、耗时 3.8s vs 14.5s（约 3.8× 快）、磁盘 26MB vs 273MB；README 同时注明“差距在轻页最大，重站缩小，Chrome 赢一些案例”。</span><span data-en="">README claims for a 933-page crawl: 29MB vs 1,011MB memory (about 34× less), 3.8s vs 14.5s time (about 3.8× faster) and 26MB vs 273MB on disk; it also notes the gap is largest on light pages, shrinks on heavy sites and Chrome wins some cases.</span></dd><dt><span data-zh="">已知限制 / known limits</span><span data-en="">Known limits</span></dt><dd><span data-zh="">不支持音频/视频播放，很重的 Web 应用可能慢；Blood 语言定位为早期 pre-alpha、1.0 前不保证向后兼容，加密与 TLS 代码尚未审计；项目自述尚无安全审计，部分布局与 Chrome 不同。</span><span data-en="">No audio/video playback and very heavy web apps can be slow; Blood is described as early pre-alpha with no backward compatibility before 1.0, and its cryptography/TLS code is unaudited; the project says it has had no security audit and some layouts differ from Chrome.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">给 Agent 和抓取场景一个 26MB、无 Chromium 的浏览器选项，还带 MCP 与 Playwright 兼容；对内存敏感的多页抓取值得试，但只能先在公开页面验证。</span><span data-en="">It gives agents and scraping workloads a 26MB Chromium-free browser option with MCP and Playwright compatibility — worth testing for memory-sensitive crawls, but only on public pages for now.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">性能与内存数字均为项目 README 自报，无独立复现；重站点差距明显缩小且 Chrome 会赢部分案例；不支持音视频，重 Web 应用可能慢；未经安全审计、TLS 未审计，Blood 语言 pre-alpha 且不保证兼容；MIT 只覆盖代码，第三方字体等资源另有许可；不能当作可替代桌面 Chrome/Firefox 的浏览器。</span><span data-en="">Memory and performance numbers are project README claims without independent reproduction; the lead narrows on heavy sites and Chrome wins some cases; no audio/video and heavy web apps may be slow; no security audit, TLS is unaudited, Blood is pre-alpha and compatibility is not guaranteed; MIT covers code only and bundled assets such as fonts keep their own licences; it is not a desktop Chrome/Firefox replacement.</span></p></div></section>
+
+<p class="u26-src"><a href="https://bloodbrowser.context.dev/" rel="noopener" target="_blank"><span data-zh="">Blood Browser 官方站与 GitHub README（12-27 核验）</span><span data-en="">Blood Browser official site and GitHub README (checked 27 December)</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/2026.html#blood-browser" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>

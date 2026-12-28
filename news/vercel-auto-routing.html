@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=ce12874e790f"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Vercel AI Gateway Auto Routing 公测 · Specul</title>
+<meta content="Vercel 12-26 在 AI Gateway 公测 Auto Routing：传 vercel/auto，由决策模型 vercel/decision 把请求评为 Light/Standard/Advanced/Frontier 四档，再按能力优先、估算缓存后价格次要选择模型，并过滤上下文/团队" name="description"/>
+<link href="https://specul.com/news/vercel-auto-routing.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/vercel-auto-routing.html" property="og:url"/>
+<meta content="Vercel AI Gateway 上线 Auto Routing 公测：四档难度路由，缓存感知保持会话，决策可透明查看" property="og:title"/>
+<meta content="Vercel 12-26 在 AI Gateway 公测 Auto Routing：传 vercel/auto，由决策模型 vercel/decision 把请求评为 Light/Standard/Advanced/Frontier 四档，再按能力优先、估算缓存后价格次要选择模型，并过滤上下文/团队限制不可用的模型。默认开启自动缓存与会话亲和：缓存热时沿用原模型/供应商，工具调用回合不额外决策，缓存过期才重评。用户可用“用最聪明的模型/换低档/回到 auto”自然语言切换；响应元数据 providerMetadata.gateway.router 记录服务模型、档位概率与候选。支持 AI SDK 6+/OpenAI Chat Completions/Responses/Anthropic Messages；暂不支持 BYOK；无路由附加费，按服务模型标准 token 计费。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=ce12874e790f" rel="stylesheet"/>
+<link href="../home-news.css?v=9066c23c2009" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Vercel AI Gateway Auto Routing 公测 · Specul", "description": "Vercel 12-26 在 AI Gateway 公测 Auto Routing：传 vercel/auto，由决策模型 vercel/decision 把请求评为 Light/Standard/Advanced/Frontier 四档，再按能力优先、估算缓存后价格次要选择模型，并过滤上下文/团队", "url": "https://specul.com/news/vercel-auto-routing.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-26</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
+<h1><span data-zh="">Vercel AI Gateway 上线 Auto Routing 公测：四档难度路由，缓存感知保持会话，决策可透明查看</span><span data-en="">Vercel AI Gateway opens Auto Routing public beta: four difficulty tiers, cache-aware session affinity, transparent decisions</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="vercel-auto-routing">
+<div class="u26-meta"><span class="u26-badge">2026-12-26</span><span class="u26-tag"><span data-zh="">工具</span><span data-en="">Tools</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">Vercel 12-26 在 AI Gateway 公测 Auto Routing：传 vercel/auto，由决策模型 vercel/decision 把请求评为 Light/Standard/Advanced/Frontier 四档，再按能力优先、估算缓存后价格次要选择模型，并过滤上下文/团队限制不可用的模型。默认开启自动缓存与会话亲和：缓存热时沿用原模型/供应商，工具调用回合不额外决策，缓存过期才重评。用户可用“用最聪明的模型/换低档/回到 auto”自然语言切换；响应元数据 providerMetadata.gateway.router 记录服务模型、档位概率与候选。支持 AI SDK 6+/OpenAI Chat Completions/Responses/Anthropic Messages；暂不支持 BYOK；无路由附加费，按服务模型标准 token 计费。</span><span data-en="">On 26 December Vercel opened Auto Routing in public beta on AI Gateway: pass vercel/auto and the vercel/decision model rates a request across Light, Standard, Advanced and Frontier tiers, then ranks eligible models by capability first and estimated cache-adjusted price second after filtering models blocked by context limits or team controls. Automatic caching and session affinity are on by default: warm caches stay on the same model/provider, tool-result turns trigger no extra decision call, and expired caches re-rate. Users can steer in plain language (“use your smartest model”, “switch to a lower intelligence model”, “go back to auto”); response metadata providerMetadata.gateway.router records the served model, tier probabilities and candidates. Works with AI SDK 6+, OpenAI Chat Completions/Responses and Anthropic Messages; BYOK is not supported yet; no routing surcharge and standard per-token billing.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">路由机制 / routing</span><span data-en="">Routing</span></dt><dd><span data-zh="">传 vercel/auto；vercel/decision 只评分不回答请求，把请求评成 Light、Standard、Advanced、Frontier 四档；过滤上下文超限或团队策略不允许的模型后，先按能力、再按估算缓存调整价格排序；frontier 概率越高，价格权重越低，100% 时只看能力；还保留工具调用后的前文语境，并在一线质量接近时降低降级供应商优先级。</span><span data-en="">Pass vercel/auto; vercel/decision never answers the prompt and rates it across Light, Standard, Advanced and Frontier; after filtering models blocked by context limits or team controls it ranks by capability first and estimated cache-adjusted price second; price weighs less as Frontier probability rises and not at all at 100%; heuristics preserve context after tool calls and deprioritise degraded providers on near ties.</span></dd><dt><span data-zh="">缓存与会话 / caching and session</span><span data-en="">Caching and session</span></dt><dd><span data-zh="">vercel/auto 默认开启自动缓存与会话亲和：缓存热时留在原模型/供应商，只有额外能力超过丢缓存成本才升级；工具结果回合不发起额外决策；缓存过期后下一用户请求重新评估全量候选。用户可随时用自然语言要求换更聪明/低档模型或回到 auto，也可用 routing rule 无代码接入。</span><span data-en="">vercel/auto enables automatic caching and session affinity: warm caches stay on the same model/provider unless added capability outweighs cache loss; tool-result turns make no extra decision call; after expiry the next user request is re-evaluated against all eligible models. Users can steer in plain language to a smarter or lower tier or back to auto, and a routing rule adopts it without code changes.</span></dd><dt><span data-zh="">透明与接入 / transparency and access</span><span data-en="">Transparency and access</span></dt><dd><span data-zh="">服务模型、档位概率与候选写入 providerMetadata.gateway.router，也可在 AI Gateway logs 查看；支持 AI SDK 6+、OpenAI Chat Completions、OpenAI Responses、Anthropic Messages；当前不支持 BYOK；路由只去 Vercel subprocessor 名单内供应商，vercel/decision 跑在 Zero Data Retention 且不训练的供应商上；无路由附加费，按服务模型标准 token 费率计费。</span><span data-en="">The served model, tier probabilities and candidates are exposed in providerMetadata.gateway.router and AI Gateway logs; works with AI SDK 6+, OpenAI Chat Completions, OpenAI Responses and Anthropic Messages; BYOK is not supported yet; routing only goes to providers on Vercel’s subprocessor list and vercel/decision runs on Zero Data Retention, no-training providers; no routing surcharge, standard per-token rates for the served model.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">Agent 长会话的路由不能只看单轮价格，还要算缓存断掉重放上下文的成本；Auto Routing 把缓存感知、会话亲和与决策可观测性一起做进网关，给工具/Agent 开发者一个可抄的参考。</span><span data-en="">Routing for long agent sessions cannot look at one-turn price alone: it must price the cache loss from replaying context. Auto Routing puts cache awareness, session affinity and decision observability in the gateway — a useful reference for tool and agent builders.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">Vercel 未公布 vercel/decision 的评测方法或准确率、各档位的完整模型清单（会随新模型滚动更新）、成本节省百分比或 SLA；路由与缓存只在 AI Gateway 支持内生效；BYOK 暂不支持；不支持的路由只去其 subprocessor 名单；不含任何折扣、免费额度或具体价格数字。</span><span data-en="">Vercel publishes no evaluation method or accuracy for vercel/decision, no full per-tier model list (it updates as labs ship), no cost-savings percentage or SLA; routing and caching apply only inside AI Gateway; BYOK is unsupported; routing stays within its subprocessor list; no discounts, free allowances or specific price figures.</span></p></div></section>
+
+<p class="u26-src"><a href="https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway" rel="noopener" target="_blank"><span data-zh="">Vercel Changelog（2026-12-26）与 Auto Routing 文档</span><span data-en="">Vercel Changelog (26 December 2026) and Auto Routing docs</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/2026.html#vercel-auto-routing" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span aria-hidden="true" class="ti">▷</span><span data-zh="">演示</span><span data-en="">Demos</span></a>
+<a href="https://oss.specul.com/"><span aria-hidden="true" class="ti">▧</span><span data-zh="">开源</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span aria-hidden="true" class="ti">▣</span><span data-zh="">算力</span><span data-en="">Chips</span></a>
+<a href="https://papers.specul.com/"><span aria-hidden="true" class="ti">▥</span><span data-zh="">论文</span><span data-en="">Papers</span></a>
+<a href="https://chain.specul.com/"><span aria-hidden="true" class="ti">◇</span><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a data-nav-group="external" href="https://nav.specul.com/"><span aria-hidden="true" class="ti">↗</span><span data-zh="">导航</span><span data-en="">Nav</span></a>
+</nav>
+</body>
+</html>
