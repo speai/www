@@ -912,3 +912,7 @@ body.brand-ambient {
   html[data-lang="en"] .site-header .nav-links { gap: 2px; }
   html[data-lang="en"] .site-header .nav-links > a { font-size: calc(var(--fs-micro) - 1px); }
 }
+
+/* 2026-12-28: harness-spot module below the quant model card */
+.bench-spot.harness-spot{border-top:1px solid var(--line);margin-top:26px}
+.bench-spot.harness-spot .bs-kicker{color:var(--brand)}

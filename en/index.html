@@ -29,7 +29,7 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <link href="/brand.css?v=ce12874e790f" rel="stylesheet"/>
-<link href="/home.css?v=9118d73a1584" rel="stylesheet"/>
+<link href="/home.css?v=c64c3e904490" rel="stylesheet"/>
 <link href="/home-news.css?v=9066c23c2009" rel="stylesheet"/>
 <script defer src="/home-news.js?v=d8ea5eb0453c"></script>
 <!-- B5（2026-10-09）：结构性数据。枢纽站声明自己是什么、以及由哪几个站组成 ——
@@ -109,13 +109,53 @@
 <section aria-label="Latest updates and news" class="hm-news-sec" id="latest"><div class="hm-c container">
 <div class="hm-news-toolbar"><div class="hm-news-tabs" role="group" aria-label="Filter news by category">
 <button type="button" class="hm-news-tab" data-news-filter="all" aria-pressed="true">All <span class="hm-news-tab-n">27</span></button>
-<button type="button" class="hm-news-tab" data-news-filter="models" aria-pressed="false">Models <span class="hm-news-tab-n">9</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="models" aria-pressed="false">Models <span class="hm-news-tab-n">11</span></button>
 <button type="button" class="hm-news-tab" data-news-filter="oss" aria-pressed="false">OSS <span class="hm-news-tab-n">3</span></button>
 <button type="button" class="hm-news-tab" data-news-filter="hardware" aria-pressed="false">Compute <span class="hm-news-tab-n">1</span></button>
-<button type="button" class="hm-news-tab" data-news-filter="tools" aria-pressed="false">Tools <span class="hm-news-tab-n">7</span></button>
-<button type="button" class="hm-news-tab" data-news-filter="papers" aria-pressed="false">Papers <span class="hm-news-tab-n">6</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="tools" aria-pressed="false">Tools <span class="hm-news-tab-n">8</span></button>
+<button type="button" class="hm-news-tab" data-news-filter="papers" aria-pressed="false">Papers <span class="hm-news-tab-n">4</span></button>
 </div><a class="hm-news-all" href="/updates.html">All updates <span aria-hidden="true">→</span></a></div>
 <div class="hm-news-grid hm-news-grid--dense" data-news-grid>
+<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/news/moore-threads-mtt-2026.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
+<b>Moore Threads plans MTT S6000, T1000, S180 and X500: flagship training GPU, inference GPU and pro cards</b>
+<small>In a voluntary disclosure published on the evening of 28 December, Moore Threads said it plans to unveil MTT S6000, T1000, S180 and X500 at its 2026 MUSA developer conference. MTT S6000 is the flagship GPU after S5000 for cloud training and inference, with a hierarchy from cards and servers to supernodes and a 100,000-card-class cluster design; MTT T1000 is a data-centre inference GPU for LLMs, CV and video generation; S180 targets personal AI, creation and entertainment; X500 targets CAD/CAE/BIM and endpoint inference. As of the filing the products are still in customer technical and order discussions, have generated no revenue, and the 100,000-card design awaits commercial validation.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/gemini-cryptanalysis-safeguards.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Google DeepMind adds dedicated cryptanalysis safeguards to Gemini: breaking widely used crypto blocked, defence and proofs still allowed</b>
+<small>On 27 December DeepMind said it is updating its Generative AI Prohibited Use Policy to make explicit that using its models to reduce the security of widely used cryptography is prohibited. It has started rolling out dedicated safeguards on its latest Gemini models (currently Carbon and Neon) to prevent breaking widely used schemes, weakening cryptographic hardness assumptions, or closing complexity-class gaps in ways that affect cryptography. DeepMind says effects should be limited to a small number of very specific requests: post-quantum migration, defensive security, textbook teaching and mathematical proof generation/checking remain available; it acknowledges dual-use guardrails can cause unnecessary refusals and says it is reducing false positives. No appeals process or interception data was published.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/neutrino-2.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Fermion Neutrino-2 squeezes a 26.4B reasoning model into 4.8GB: 98.8% retention, 102 tok/s on a 16GB M5 Air</b>
+<small>Fermion Research released Neutrino-2, a 26.4B looped reasoning model derived from Thinking Machines’ Inkling-2-Mini and compressed to 4.80GB — 4.07× smaller than the 19.53GB official release and 10.87× smaller than 52.14GB BF16 weights. The authors report 86.97% vs 88.01% across nine benchmarks, 98.8% retention, matching or beating the base on 4 of 9. A fanless 16GB M5 MacBook Air reaches 102.1 tok/s with a 131MB speculative head (44.4 without it, 17.3 on CPU alone); one H100 reaches 2,073 tok/s at batch 288; Fermion-KV fits a 131K context in 6.3GB total RAM. Weights use the Fermion Community License 1.1; the Collider CLI is Apache-2.0.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/openai-strong-bsd.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>OpenAI posts eight more manuscripts, claiming the strong BSD conjecture and the full BSD formula for abelian varieties</b>
+<small>OpenAI’s math repository added family 387 on 25 December: eight manuscripts whose main paper, “The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields”, claims that for every abelian variety over a number field the leading coefficient of its L-function at 1 equals the BSD-predicted value and the order of vanishing equals the Mordell–Weil rank. The batch includes a strong BSD result for elliptic curves over Q, four synthetic-arithmetic-cohomology papers, Artin holomorphy and an equivariant BSD paper. The repository history dates the release 25 December; it spread in the community on 27 December. The manuscripts are OpenAI self-published preprints with no peer review or independent confirmation reported.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/blood-browser.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Blood Browser launches: a 26MB single-file Chromium-free headless browser, MIT open source, with MCP and Playwright support</b>
+<small>Context.dev released Blood Browser under MIT: a headless browser with its own HTML, CSS, layout, painting and JavaScript engine written from scratch in the Blood language, packaged as a single ~26MB file. It runs on Linux x64/Arm64, Apple-silicon Macs and Docker (experimental Windows x64), returns HTML, Markdown, screenshots, PDFs or JSON, clicks and types, works with Playwright/Puppeteer/Selenium and ships an MCP server. The project reports a 933-page crawl using 29MB of memory vs 1,011MB for headless Chromium and about 3.8× faster; it also says the gap shrinks on heavy sites, Chrome still wins some cases, audio/video are unsupported, Blood is pre-alpha and TLS code is unaudited.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/hermes-agent-1-1-2.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Hermes Agent ships v1.1.2 stable: 343 PRs across desktop, CLI, Docker and cloud, plus a trial schedule offer</b>
+<small>Nous Research released Hermes Agent v1.1.2 stable on 27 December, rolling up 343 merged PRs, 1,128 non-merge commits and 2,583 changed files (+144,361/−38,416) since v1.1.1 across macOS/Windows/Linux desktop apps, Microsoft Store, CLI, Docker and Hermes Cloud. New items include a card offering to repeat a finished task on a schedule (only half of new installs sharing usage metrics, nothing saved without consent, at most one offer per chat), desktop file-history preview/compare/restore, cross-machine group chats, saved SSH machines on Windows, a review dialog for memory changes, speed-ups for long chats/switching/gateways and a larger plugin catalogue. Three tests were auto-waived at publish; full curated notes arrive with v1.2.0. A known browser issue makes a cross-machine chat window connect back to the serving Hermes; fixed next release.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/blink-static-embedding.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>Minish releases blink static embeddings: 7.7M English model at 55.35 MTEB mean, plus 64M multilingual and 16M code models</b>
+<small>Minish (Stéphan Tulkens and Thomas van Dongen) posted arXiv 2612.40504 on 24 December with three static embedding models: blink-8M (English, 7.7M parameters), blink-multilingual-64M (100+ languages, 64.0M) and blink-code-16M (code retrieval, 16.0M), all trained with the same recipe — domain-specific greedy tokenizers, teacher-lookup initialisation with PCA and SIF weighting, sentence-embedding distillation, contrastive training with in-batch and domain-matched hard negatives, and weight averaging. The blink-8M model card reports a 55.35 mean over 41 MTEB(eng v2) tasks at 256 dimensions and 46.71 over 12 decontaminated BEIR datasets, 2.05 above same-size potion-base-8M on MTEB mean but lower on classification and summarisation. MIT weights; usable via Model2Vec and sentence-transformers.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/sage-ncp-preview-9b.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Shanghai AI Lab open-sources Sage-NCP-Preview-9B: an 8.9B dense model that predicts the next concept, 262K context in Instruct</b>
+<small>InternLM at Shanghai AI Lab quietly published the Sage-NCP-Preview-9B family on Hugging Face on 22–23 December under Apache-2.0: an 8.9B dense model (8.90B) that adds Next Concept Prediction — a concept representation of the next four tokens — to next-token prediction. Base has an 8,192 context; Instruct, Agent and Blender support 262,144 tokens via 32× YaRN. The model card reports Base on an H200 with 16 concurrent 192K requests using 42.8GiB peak GPU memory and decoding 2.60× as fast as Qwen3.5-9B-Base; Instruct is a weighted merge of four SFT checkpoints with no RL. The NCP method comes from arXiv 2609.10715 (September); the weights were released without an official blog post.</small>
+</a>
 <a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/agent-reach.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
 <b>Agent-Reach trends: one CLI gives agents 12 content platforms, about 126k GitHub stars</b>
@@ -125,6 +165,11 @@
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
 <b>Inferrax runs a 95B MoE on Macs in about 23GiB of unified memory with Rust and Metal 4.1</b>
 <small>Inferrax (erfanzar/inferrex), a standalone Rust + Metal 4.1 inference and serving engine, gained attention after a 26 December README update: it avoids Python, the MLX runtime and llama.cpp and reads MLX SafeTensors, .rax and Hugging Face repos directly. Its example fits the 46.55 GiB Mistral-Large-5-95B-A7B on disk into about 23 GiB of unified memory with zero swap using MXFP4 and expert-cap 19g, starting on 32–36 GiB Macs. MIT-licensed, about 859 stars / 66 forks as of 26 December, with OpenAI/Anthropic-compatible serving, native HF pull/push, quantisation and agent launchers.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/vercel-auto-routing.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-26</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Vercel AI Gateway opens Auto Routing public beta: four difficulty tiers, cache-aware session affinity, transparent decisions</b>
+<small>On 26 December Vercel opened Auto Routing in public beta on AI Gateway: pass vercel/auto and the vercel/decision model rates a request across Light, Standard, Advanced and Frontier tiers, then ranks eligible models by capability first and estimated cache-adjusted price second after filtering models blocked by context limits or team controls. Automatic caching and session affinity are on by default: warm caches stay on the same model/provider, tool-result turns trigger no extra decision call, and expired caches re-rate. Users can steer in plain language (“use your smartest model”, “switch to a lower intelligence model”, “go back to auto”); response metadata providerMetadata.gateway.router records the served model, tier probabilities and candidates. Works with AI SDK 6+, OpenAI Chat Completions/Responses and Anthropic Messages; BYOK is not supported yet; no routing surcharge and standard per-token billing.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="oss" href="/news/t3os.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-26</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
@@ -161,11 +206,6 @@
 <b>Ant inclusionAI open-sources Ling-3.3-flash: 560B total / 25B active with a 1M context</b>
 <small>Ant Group inclusionAI open-sourced Ling-3.3-flash on 25 December: 560B total / 25B active (the model table sums to 564B), a hybrid-linear MoE with 72 layers, 63 KDA + 9 CSA blocks, 512 routed + 1 shared experts and 8 active experts per token; native text/image/video input, a 1M-token context, thinking on by default and an MIT licence. AA Intelligence Index is 41 versus 30 for Ling-3.2-flash; Terminal-Bench-Science 39.0 vs 19.1, HLE Diamond 37.1 vs 18.5, AutomationBench-AA 78.7 vs 64.4 and GDP.pdf 38.0 vs 24.8; AA-Omniscience accuracy rises from 31.8% to 34.0% while hallucination falls from 34.7% to 20.8%. Weights are on Hugging Face and an official ModelScope mirror; SGLang supports 1M with 8×141GB H200/B200 or 4×GB300 TP4, and a DSpark draft model is included.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/ling-harness.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>Ant's inclusionAI releases Ling-Harness 1.0: a deterministic runtime for long-running terminal coding agents, MIT</b>
-<small>Ant's inclusionAI released Ling-Harness v1.0.0 (MIT) on 24 December: a runtime for long-running terminal coding agents built on pi. Its core features are deterministic recovery from degraded output, fidelity-preserving context compaction (task anchoring, summaries that keep original wording, tool output kept head and tail), a guided explore → reproduce → fix → verify loop, an optional read-only independent verification loop and parallel sub-agents. It ships runtime binaries for macOS, Linux and Windows (x64 and arm64) without needing Node.js and supports interactive, headless, RPC and SDK interfaces. The project states it has no built-in file, process, network or credential permission system and should run in a container or sandbox; it has no first-party telemetry.</small>
-</a>
 <a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/beating-neural-nets-with-code.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
 <b>Jiayi Weng has GPT-6.3 Astra write a pure-Python classifier: 66.0% ImageNet top-1 without neural nets or gradient descent</b>
@@ -176,55 +216,15 @@
 <b>Tencent Hunyuan open-sources Hy4.1 flash: 220B total / 11.3B active, 1M context</b>
 <small>Tencent Hunyuan formally released and open-sourced Hy4.1 flash on 24 December, with weights and inference code on Hugging Face, GitHub and ModelScope. Its model card sums to about 220.26B parameters including a 63.5B Engram memory table, with about 11.3B text and 0.43B vision parameters active per token, a 1M-token context and native INT4; Tencent reports OSWorld 2.1 74.9, AIME26 92.7 and SWE-bench Verified 78.9. It stays under the Tencent Hy Licence, whose commercial scope needs checking.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/speechreader.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
-<b>SpeechReader: frozen text LLMs read, edit and generate speech without hearing it, 83.7% on MMAU speech questions</b>
-<small>Yi-Jen Shih, Haohe Liu, Puyuan Peng, David Harwath and Abdelrahman Mohamed posted arXiv 2612.39974, “SpeechReader”, on 23 December: it writes a speech spectrogram as SpectroText, a plain-text sequence of phones annotated with duration, pitch, loudness and spectral shape in physical units, so a frozen text LLM can read, edit and generate speech without hearing audio; a reconstruction-trained decoder turns any SpectroText back into speech. The authors report up to 83.7% on the speech questions of MMAU test-mini, above every open speech LLM they evaluate; compositional edits on SpeechEditBench beat the best closed and open speech LLMs by 6.9 and 10.4 points; a learned skill cuts voice-cloning WER on Seed-TTS-eval from 28.6% to 5.4% and enables multi-turn feedback speech editing.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/steergen.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
-<b>SteerGen: WO-TDL gives agents actionable corrective feedback instead of bare rejections, lifting task completion by up to 18.4 points</b>
-<small>A UIUC team — Debangshu Banerjee, Hrishi Sunder, Changming Xu and Gagandeep Singh — posted arXiv 2612.39241, “SteerGen”, on 23 December: it introduces write-once temporal data logic (WO-TDL), a declarative policy language for action order and data relationships across multi-step tool calls; proves that for every WO-TDL policy one can decide whether a proposed action preserves some policy-compliant completion, and precomputes the checks for efficient online monitoring. When an action is rejected, SteerGen gives actionable feedback — alternative arguments, short prerequisite action sequences or an explanation of when the desired action is impossible — and extends to adversarial tool responses. On τ²-bench and MANTRA it improves task-completion accuracy over the strongest baseline by up to 18.4 percentage points.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/memory-as-program.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
-<b>MemAP: running agent memory as executable programs reaches 68.7% on WebArena with GPT-5</b>
-<small>Tianyi Tang, Yuyang Li, Jie-Jing Shao and Haiyan Yin (A*STAR / NUS) posted ICLR 2027 paper arXiv 2612.38570, “Memory as Program”, on 23 December: existing agent memories feed retrieved experience as context, leaving adoption to model interpretation and making memory merely advisory; MemAP exposes memory traces through a programmable symbolic interface so executable programs compare decision contexts, retrieve transferable experience, compute return-grounded action values and enforce admissibility constraints, using novelty to guide exploration when return support is thin. Interaction feedback updates program state — where stored experience applies — while program definitions stay fixed. On WebArena it reaches 61.9% success with GPT-4o, beating the evaluated memory-based baselines, and 68.7% with GPT-5; at the largest tested scale A-MEM's Hit@5 is about half of MemAP's, and reusing fixed source-site memory on held-out real websites gives higher success and shorter successful trajectories. Code is available.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/news/intel-gpu-d270-inference.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>Intel GPU D270 reports Qwen4 tests: about 1,000 tok/s interactive inference on a 350W air-cooled 160GiB card</b>
-<small>Intel published a 23 December update on GPU D270 model support and inference: D270 uses Xe3P, supports up to 480GB LPDDR5X in partner configurations, is a 350W air-cooled PCIe card; the published test setup used one 160GiB LPDDR5X card in a four-card server, a Xeon 6741P host with 768GB RAM, and brought up ten models including Mistral 5 Nano/Flash, Mistral Large 4, Inkling-2-Mini, Reflection Beam-1.0, Flint, Ergo, Qwen4-35B-A3B, DeepSeek V4.1 Flash and Muse Glimmer 1.5 via PyTorch, vLLM and SGLang. On one card with Qwen4-35B-A3B (MXFP4, 8K input / 1K output, MTP on), Intel reports about 1,000 output tok/s with mean TPOT below 8ms for interactive inference and over 2,000 tok/s with mean TPOT below 30ms for high-throughput serving.</small>
-</a>
 <a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/the-harness.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-23</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
 <b>The Harness: one agent harness spans desktop, robotics and Minecraft</b>
 <small>arXiv 2612.39739 proposes The Harness, a general agent harness separating action interfaces from a reusable skill library: Fast mode responds reflexively in about 0.001s, Max mode plans macro-actions without a runtime LLM, and it adds a C/S structure, sandbox isolation, action retries and backtracking. The authors report 72.12 points / 64.58% success on 34 RoboDojo tasks across 21 robots, OSWorld 59.4%, and a 46m02s Minecraft Ender Dragon kill with zero deaths; code is MIT-licensed.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/refineicl-2.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Ant's inclusionAI releases RefineICL-2 tabular models: Thinking and Native share frozen weights under a Claude-restricting licence</b>
-<small>Ant's inclusionAI published LingSante-Pulse-RefineICL-2 on Hugging Face on 22 December: tabular foundation models with a 163,344,602-parameter classification checkpoint and a 165,359,543-parameter regression checkpoint (FP32, about 653/662MB) and Python package 2.0.0rc2. One frozen weight set supports the default Thinking mode (in-task feature adaptation plus ensembling) and Native inference with `thinking=False`. In local evaluations on fixed TabArena rev `b43f499` the authors report Thinking Elo 1999.5 on classification (2nd of 128) and 2449.4 on regression (3rd of 125), versus Native 1942.1 (6th of 128) and 2329.6 (7th of 125). Model assets use the MITNC-1.0 (MIT + NO CLAUDE) source-available licence, barring Anthropic and affiliates, Claude, Claude Code, ClaudeBot and related parties from scraping, training, distillation, evaluation or benchmarking; the TabArena adapter is separate MIT.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/news/attunekv.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
-<b>AttuneKV: receiver-aware KV-cache handoff for shared-model agents cuts TTFT 2.92×</b>
-<small>Hung-Chun Lin, Ching-Lun Tai, Cheng-Yeh Chen, Yuan-Hsiang Lu and Raghupathy Sivakumar posted ICLR 2027 paper arXiv 2612.37607, “AttuneKV”, on 22 December: when agents share a model, the sender's KV cache can be handed to the receiver, but the imported cache is context-dependent and the receiver may need only part of the message during decoding. AttuneKV forwards only the first receiver-side token after the message, ranks message positions for recomputation via layerwise attention and ranks entries for retention via the attention-output change from removing each, using the same observation for both decisions without a persistent KV reference pool. With 12,288 incoming tokens it reports 2.92× TTFT speedup over dense prefill, 1.45× over RelayCaching and 1.12× over CacheBlend; KV handoff memory of 0.75 vs 1.50 GiB (2× lower), avoiding KVCOMM's ~24GiB anchor pool; on ~10K-token long messages accuracy is 76.95% vs 77.10% for dense prefill, with the largest drop of 3.56pp across math, knowledge and code generation.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="chain" href="/news/actual-cpp.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-chain">chain</span></span>
-<b>Actual Computer open-sources actual-cpp: an MIT llama.cpp fork cutting 250K follow-up first-token latency by 15%</b>
-<small>Actual Computer, operator of Bittensor Subnet 95, open-sourced actual-cpp (MIT) on 21 December — the llama.cpp fork behind its Actual client on Macs, DGX Spark and consumer NVIDIA cards, keeping upstream commit hashes so changes merge both ways. It adds CUDA and Metal kernels, per-sequence blocks in a shared KV cache, cross-slot prefill scheduling and strict memory fitting. The official blog reports DGX Spark tests on Qwen3.8-27B Q4_K_M: 250K-context follow-up first token 2.10s to 1.79s (~15% lower), 16 concurrent streams at 92 vs 73 tok/s, 4K-prompt throughput +28% on average and +21% for 512-token prompts on M3 Ultra.</small>
-</a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/villanova2.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-models">Models</span></span>
 <b>Villanova2 open-sources five-language European models: 2.4B dense and 15.5B-A3B hybrid MoE under Apache-2.0</b>
 <small>Italy's Villanova.ai published technical report arXiv 2612.35911 on 21 December, open-sourcing Villanova2, a family trained from scratch for English, French, German, Italian and Spanish: Villanova2-2B is a 2.4B dense Transformer and Villanova2-15B-A3B a hybrid MoE with 15.5B total and 3.9B active parameters (Gated DeltaNet and full attention at 3:1, 8 of 64 routed experts plus one shared expert). The models share a new tokenizer, 4.7T-token pre-training extended to 128K context, SFT, preference optimization and RLVR. Each size ships base, instruction-tuned, document-focused vision-language and GGUF checkpoints under Apache-2.0; the authors report 37 base and 85 instruction benchmarks, with the 2B beating Qwen3.5-2B and the 15B-A3B competing with 70B-class European models using 4–5× less memory.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/news/openclaw-2026-12-21.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>OpenClaw 2026.12.21 fixes cross-session and repair requests and adds SSH remote sandboxes</b>
-<small>OpenClaw released v2026.12.21 on 21 December: it fixes session, cross-session request and repair-request handling, adds an SSH remote execution environment (sandbox `host: &quot;ssh&quot;`) so agents can run tools on another host, and includes config downgrade warnings plus a set of security fixes. OpenClaw is already in this site's OSS directory; teams running always-on or multi-machine agents should read the upgrade notes before moving.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="/news/reflection-beam-2-0-base.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-models">Models</span></span>
@@ -289,6 +289,21 @@
 <p class="qs-lead">Moved to the new site quant.specul.com: one chart shows how 5 models and 67 quantisation tiers trade size against estimated quality.</p>
 <ul class="qs-points"><li><b>Estimated composite</b> = official benchmark score × quant fidelity, normalised across 24 benchmarks and 4 use-case scenarios</li><li><b>5 models · 67 quant tiers</b>; solid points mark the unified Unsloth UD-Q2_K_XL comparison tier</li><li><b>Open the full chart</b>: click the preview to switch benchmarks, use-case composites and model filters, and open the 24 benchmark pages</li></ul>
 <p class="bs-foot"><a class="qs-btn" href="https://quant.specul.com/en/">Open interactive chart →</a><a href="https://quant.specul.com/en/benchmark/">All 24 benchmarks →</a></p>
+</div>
+</div>
+</div>
+</section>
+<section class="bench-spot harness-spot" data-scope="outer" aria-labelledby="harness-spot-title">
+
+<div class="bs-inner">
+<div class="qs-inner">
+<a class="qs-figure" href="https://tools.specul.com/en/harness/" aria-label="Open the Agent Harness four-axis interactive chart"><img src="https://tools.specul.com/assets/harness-overview-en-dark.png" alt="Four-axis bubble scatter chart for 12 agent harnesses" width="1320" height="720" loading="eager" decoding="async"><span class="qs-zoom">Click for interactive chart →</span></a>
+<div class="qs-copy">
+<span class="bs-kicker">Agent Harness · four-axis selection · tools.specul.com/en/harness/</span>
+<h2 id="harness-spot-title">How to choose an agent harness?</h2>
+<p class="qs-lead">One bubble scatter shows 12 harness candidates across ability, cost, speed and data coverage — third-party public data only, with public weights and reproducible numbers.</p>
+<ul class="qs-points"><li><b>Third-party public data only</b>: three Apache-2.0 sources (HF Harness Leaderboard v0.1.24, Terminal-Bench 2.1 / 4.1 official leaderboards), weights 0.4 / 0.4 / 0.2, missing inputs renormalised over available weights — no made-up numbers</li><li><b>Four dimensions in one chart</b>: vertical = ability index (95% CI), horizontal = cost per trial, bubble size = speed, colour = coverage (80% / 100%); pale purple = priority zone, dashed cross = medians</li><li><b>Open the full chart</b>: exact values for all 12 candidates, sources and licences, plus the weighting method, the 8-dimension matrix and 16 harness profiles on one page</li></ul>
+<p class="bs-foot"><a class="qs-btn" href="https://tools.specul.com/en/harness/">Open interactive chart →</a><a href="https://tools.specul.com/en/harness/#third-party">Method and sources →</a></p>
 </div>
 </div>
 </div>
