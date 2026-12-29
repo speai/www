@@ -15,11 +15,11 @@
   <meta property="og:description" content="你从网盘里拖出 20 万条对话，觉得“数据够了”。真开训才发现：有的客户没授权，有的字段带手机号，训练集和测试集撞了同一批样本，出了问题还删不干净。数据能不能用，不看大小，看它能不能回答：从哪来、凭什么用、怎么处理、怎么复现、怎么删。" />
   <link rel="icon" type="image/png" href="assets/brand/dandelion-favicon-site.png" />
   <link rel="apple-touch-icon" href="assets/brand/dandelion-apple-touch-site.png" />
-  <script defer src="brand.js?v=ce12874e790f"></script>
-  <link rel="stylesheet" href="brand.css?v=ce12874e790f" />
-  <link rel="stylesheet" href="site.css?v=abb7a230c268" />
+  <script defer src="brand.js?v=56a95f790cbd"></script>
+  <link rel="stylesheet" href="brand.css?v=56a95f790cbd" />
+  <link rel="stylesheet" href="site.css?v=0dcd60686930" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"数据与语料：从一堆文件到能训练的语料","description":"你从网盘里拖出 20 万条对话，觉得“数据够了”。真开训才发现：有的客户没授权，有的字段带手机号，训练集和测试集撞了同一批样本，出了问题还删不干净。数据能不能用，不看大小，看它能不能回答：从哪来、凭什么用、怎么处理、怎么复现、怎么删。","url":"https://specul.com/domain-data.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<link rel="stylesheet" href="brand-compat.css?v=2da744eac879"/>
+<link rel="stylesheet" href="brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
   <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
@@ -103,6 +103,7 @@
       <p class="kicker"><span data-zh>领域深度 · 数据与语料</span><span data-en>Field guide · Data and datasets</span></p>
       <h1><span data-zh>数据与语料：从一堆文件到能训练的语料</span><span data-en>Data and datasets: from a pile of files to trainable material</span></h1>
       <p class="domain-lead"><span data-zh>你从网盘里拖出 20 万条对话，觉得“数据够了”。真开训才发现：有的客户没授权，有的字段带手机号，训练集和测试集撞了同一批样本，出了问题还删不干净。数据能不能用，不看大小，看它能不能回答：从哪来、凭什么用、怎么处理、怎么复现、怎么删。</span><span data-en>You pull 200,000 conversations from a shared drive and call it “enough data”. Training starts and the problems appear: some customers never consented, some fields contain phone numbers, train and test share the same samples, and nobody can delete a bad batch cleanly. Whether data is usable is not a size question. It has to answer: where it came from, why you may use it, how it was processed, how to reproduce it and how to delete it.</span></p>
+      <p class="domain-meta domain-advance"><span data-zh>进阶入口：</span><span data-en>Go deeper: </span><a href="/hubs/"><span data-zh>主题聚合</span><span data-en>topic hubs</span></a> → <a href="/playbooks/"><span data-zh>任务方案</span><span data-en>task playbooks</span></a> → <a href="/comparisons/"><span data-zh>选型对照</span><span data-en>comparison tables</span></a> → <a href="/deep-reads/"><span data-zh>深读</span><span data-en>deep reads</span></a></p>
       <p class="domain-readmeta">
         <span><b><span data-zh>适合谁</span><span data-en>For</span></b> <span data-zh>要清洗、标注、切分或准备训练语料的人</span><span data-en>Anyone cleaning, labelling, splitting or preparing training data</span></span>
         <span><b><span data-zh>读完能拿到</span><span data-en>You leave with</span></b> <span data-zh>一张数据卡、一张权利清单，和一条从用途句到可复现版本的路径</span><span data-en>A data card, a rights checklist and a path from the use sentence to a reproducible version</span></span>
@@ -234,12 +235,7 @@
     <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
     <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
     <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
-    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
-    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
-    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
-    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
-    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 <!-- SPECUL:TABBAR:END -->
 

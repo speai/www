@@ -17,12 +17,12 @@
   <link rel="icon" type="image/png" href="/assets/brand/dandelion-favicon-site.png" />
   <link rel="apple-touch-icon" href="/assets/brand/dandelion-apple-touch-site.png" />
   <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-  <script defer src="/brand.js?v=ce12874e790f"></script>
-  <link rel="stylesheet" href="/brand.css?v=ce12874e790f" />
-  <link rel="stylesheet" href="/site.css?v=abb7a230c268" />
+  <script defer src="/brand.js?v=56a95f790cbd"></script>
+  <link rel="stylesheet" href="/brand.css?v=56a95f790cbd" />
+  <link rel="stylesheet" href="/site.css?v=0dcd60686930" />
   <meta name="robots" content="noindex,follow"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Learn complete directory · Specul","description":"Complete directory of Learn (431 entries), page 1/1: every item is a direct link that works without scripts.","url":"https://specul.com/en/search-directory-learn.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
-<link rel="stylesheet" href="../brand-compat.css?v=2da744eac879"/>
+<link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
   <a class="t-skip" href="#main">Skip to main content</a>
@@ -132,7 +132,7 @@
 <li><a href="https://learn.specul.com/en/guide/怎么把提示词写结构/">How to Structure a Prompt</a></li>
 <li><a href="https://learn.specul.com/en/guide/怎么挑 embedding 模型/">How to Choose an Embedding Model</a></li>
 <li><a href="https://learn.specul.com/en/guide/怎么排查 AI 的数据泄露路径/">How to Trace AI Data Leak Paths</a></li>
-<li><a href="https://learn.specul.com/en/guide/怎么搭一条最小评测流程/">How to Set Up a Minimal Evaluation Pipeline</a></li>
+<li><a href="https://learn.specul.com/en/guide/怎么搭一条最小评测流程/">Evaluation pipeline basics (concepts)</a></li>
 <li><a href="https://learn.specul.com/en/guide/怎么查 AI 生成内容的版权风险/">How to Check Copyright Risk for AI-Generated Content</a></li>
 <li><a href="https://learn.specul.com/en/guide/怎么查生成式 AI 合规义务/">How to Check Generative AI Compliance Duties</a></li>
 <li><a href="https://learn.specul.com/en/guide/怎么用 AI 做 PPT/">How to build a slide deck with AI</a></li>
@@ -553,12 +553,7 @@
     <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
     <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
     <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
-    <a href="https://demos.specul.com/en/"><span class="ti" aria-hidden="true">▷</span>Demos</a>
-    <a href="https://oss.specul.com/en/"><span class="ti" aria-hidden="true">▧</span>OSS</a>
-    <a href="https://hardware.specul.com/en/"><span class="ti" aria-hidden="true">▣</span>Chips</a>
-    <a href="https://papers.specul.com/en/"><span class="ti" aria-hidden="true">▥</span>Papers</a>
-    <a href="https://chain.specul.com/en/"><span class="ti" aria-hidden="true">◇</span>Chain</a>
-    <a href="https://nav.specul.com/en/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span>Nav</a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
 </nav>
 </body>
 </html>

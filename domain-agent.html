@@ -15,11 +15,11 @@
   <meta property="og:description" content="你让智能体“帮我处理工单”，它真的去查了订单、改了地址、发了一封邮件。演示时看起来很聪明，上线后问题才出现：它凭什么改地址？出错谁负责？能不能回放？先把任务、权限、状态和停止条件写清楚，再谈多智能体。" />
   <link rel="icon" type="image/png" href="assets/brand/dandelion-favicon-site.png" />
   <link rel="apple-touch-icon" href="assets/brand/dandelion-apple-touch-site.png" />
-  <script defer src="brand.js?v=ce12874e790f"></script>
-  <link rel="stylesheet" href="brand.css?v=ce12874e790f" />
-  <link rel="stylesheet" href="site.css?v=abb7a230c268" />
+  <script defer src="brand.js?v=56a95f790cbd"></script>
+  <link rel="stylesheet" href="brand.css?v=56a95f790cbd" />
+  <link rel="stylesheet" href="site.css?v=0dcd60686930" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"智能体：先写清它能做什么、不能做什么","description":"你让智能体“帮我处理工单”，它真的去查了订单、改了地址、发了一封邮件。演示时看起来很聪明，上线后问题才出现：它凭什么改地址？出错谁负责？能不能回放？先把任务、权限、状态和停止条件写清楚，再谈多智能体。","url":"https://specul.com/domain-agent.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<link rel="stylesheet" href="brand-compat.css?v=2da744eac879"/>
+<link rel="stylesheet" href="brand-compat.css?v=44cdda67decc"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
   <a class="t-skip" href="#main"><span data-zh>跳到主要内容</span><span data-en>Skip to main content</span></a>
@@ -103,6 +103,7 @@
       <p class="kicker"><span data-zh>领域深度 · 智能体</span><span data-en>Field guide · Agents</span></p>
       <h1><span data-zh>智能体：先写清它能做什么、不能做什么</span><span data-en>Agents: write down what it may and may not do</span></h1>
       <p class="domain-lead"><span data-zh>你让智能体“帮我处理工单”，它真的去查了订单、改了地址、发了一封邮件。演示时看起来很聪明，上线后问题才出现：它凭什么改地址？出错谁负责？能不能回放？先把任务、权限、状态和停止条件写清楚，再谈多智能体。</span><span data-en>You ask an agent to “handle the ticket”. It looks up the order, changes the address and sends an email. In a demo that looks smart. In production the questions arrive: who allowed the address change, who owns the mistake, and can we replay it? Write the task, permissions, state and stop conditions before talking about multi-agent systems.</span></p>
+      <p class="domain-meta domain-advance"><span data-zh>进阶入口：</span><span data-en>Go deeper: </span><a href="/hubs/"><span data-zh>主题聚合</span><span data-en>topic hubs</span></a> → <a href="/playbooks/"><span data-zh>任务方案</span><span data-en>task playbooks</span></a> → <a href="/comparisons/"><span data-zh>选型对照</span><span data-en>comparison tables</span></a> → <a href="/deep-reads/"><span data-zh>深读</span><span data-en>deep reads</span></a></p>
       <p class="domain-readmeta">
         <span><b><span data-zh>适合谁</span><span data-en>For</span></b> <span data-zh>要把一个聊天机器人变成能办事的流程的人</span><span data-en>Anyone turning a chatbot into a process that actually does work</span></span>
         <span><b><span data-zh>读完能拿到</span><span data-en>You leave with</span></b> <span data-zh>一张任务边界卡、一张工具权限表，和一条能回放的单任务流程</span><span data-en>A task-boundary card, a tool-permission table and one replayable single-task flow</span></span>
@@ -219,12 +220,7 @@
     <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
     <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
     <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <a href="https://demos.specul.com/"><span class="ti" aria-hidden="true">▷</span><span data-zh>演示</span><span data-en>Demos</span></a>
-    <a href="https://oss.specul.com/"><span class="ti" aria-hidden="true">▧</span><span data-zh>开源</span><span data-en>OSS</span></a>
-    <a href="https://hardware.specul.com/"><span class="ti" aria-hidden="true">▣</span><span data-zh>算力</span><span data-en>Chips</span></a>
-    <a href="https://papers.specul.com/"><span class="ti" aria-hidden="true">▥</span><span data-zh>论文</span><span data-en>Papers</span></a>
-    <a href="https://chain.specul.com/"><span class="ti" aria-hidden="true">◇</span><span data-zh>链</span><span data-en>Chain</span></a>
-    <a href="https://nav.specul.com/" data-nav-group="external"><span class="ti" aria-hidden="true">↗</span><span data-zh>导航</span><span data-en>Nav</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 <!-- SPECUL:TABBAR:END -->
 
