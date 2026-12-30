@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="../brand.js?v=56a95f790cbd"></script>
+
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>LLaDA3.0-Live 开源：全双工语音与异步 Agent 委派 · Specul</title>
+<meta content="蚂蚁集团 inclusionAI 12-28 通过官方博客、arXiv 2612.44721 与 Hugging Face / ModelScope 开放 LLaDA3.0-Live：中英文全双工语音到语音，流式音频编码器每 400ms 把 16kHz 单声道音频压成 5 个 embedding，送" name="description"/>
+<link href="https://specul.com/news/llada3-live.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/llada3-live.html" property="og:url"/>
+<meta content="LLaDA3.0-Live 开源：7.9B MoE + 流式语音解码器，边听边说还能把任务交给后台 Agent" property="og:title"/>
+<meta content="蚂蚁集团 inclusionAI 12-28 通过官方博客、arXiv 2612.44721 与 Hugging Face / ModelScope 开放 LLaDA3.0-Live：中英文全双工语音到语音，流式音频编码器每 400ms 把 16kHz 单声道音频压成 5 个 embedding，送入 7.9B MoE 的 Thinker（每 token 激活 1.3B）决定听/沉默/回应/确认，Talker 以 80ms 帧、24kHz 流式输出语音（首帧约 10ms）。它可把搜索、computer-use、桌面 Agent 任务异步委派，后台工作时继续对话；Thinker 用自回归+块扩散做自推测解码（官方称平均 2.63 token/次前向）。官方自报 Conv Dynamics 94.3、FDB v3 Pass@1 53.0%，FDB v1.5 打断停止 600ms、恢复 990ms。推理代码与 Thinker 权重 Apache-2.0；第三方报道称 Talker 语音合成器权重未单独标注许可。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=56a95f790cbd" rel="stylesheet"/>
+<link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "LLaDA3.0-Live 开源：全双工语音与异步 Agent 委派 · Specul", "description": "蚂蚁集团 inclusionAI 12-28 通过官方博客、arXiv 2612.44721 与 Hugging Face / ModelScope 开放 LLaDA3.0-Live：中英文全双工语音到语音，流式音频编码器每 400ms 把 16kHz 单声道音频压成 5 个 embedding，送", "url": "https://specul.com/news/llada3-live.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
+<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/"><span><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/"><span><span data-zh="">链</span><span data-en="">Chain</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-28</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">LLaDA3.0-Live 开源：7.9B MoE + 流式语音解码器，边听边说还能把任务交给后台 Agent</span><span data-en="">LLaDA3.0-Live goes open source: a 7.9B MoE speech model that listens while speaking and delegates to agents</span></h1>
+
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="llada3-live">
+<div class="u26-meta"><span class="u26-badge">2026-12-28</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+
+<p class="u26-p news-lead"><span data-zh="">蚂蚁集团 inclusionAI 12-28 通过官方博客、arXiv 2612.44721 与 Hugging Face / ModelScope 开放 LLaDA3.0-Live：中英文全双工语音到语音，流式音频编码器每 400ms 把 16kHz 单声道音频压成 5 个 embedding，送入 7.9B MoE 的 Thinker（每 token 激活 1.3B）决定听/沉默/回应/确认，Talker 以 80ms 帧、24kHz 流式输出语音（首帧约 10ms）。它可把搜索、computer-use、桌面 Agent 任务异步委派，后台工作时继续对话；Thinker 用自回归+块扩散做自推测解码（官方称平均 2.63 token/次前向）。官方自报 Conv Dynamics 94.3、FDB v3 Pass@1 53.0%，FDB v1.5 打断停止 600ms、恢复 990ms。推理代码与 Thinker 权重 Apache-2.0；第三方报道称 Talker 语音合成器权重未单独标注许可。</span><span data-en="">Ant Group inclusionAI released LLaDA3.0-Live on 28 December through its official blog, arXiv 2612.44721 and Hugging Face / ModelScope: Chinese-English full-duplex speech-to-speech. A streaming encoder turns each 400ms chunk of 16kHz mono audio into five embeddings for a 7.9B MoE Thinker (1.3B active per token) that decides whether to listen, stay silent, answer or acknowledge, while a Talker streams 24kHz speech in 80ms frames (about 10ms first frame). It can delegate search, computer-use and desktop-agent tasks asynchronously while continuing the conversation; the Thinker combines autoregressive and block-diffusion objectives for self-speculative decoding (vendor-reported 2.63 tokens per forward). Vendor-reported results include 94.3 on Conv Dynamics and 53.0% Pass@1 on FDB v3, with 600ms interruption stop and 990ms resume in FDB v1.5. Inference code and Thinker weights are Apache-2.0; third-party reports say the Talker speech-synthesizer weights have no separately stated licence.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">架构 / architecture</span><span data-en="">Architecture</span></dt><dd><span data-zh="">流式音频编码器 + 7.9B MoE Thinker（每 token 激活 1.3B）+ 流式 24kHz Talker；400ms 音频块、80ms 语音帧。</span><span data-en="">Streaming audio encoder + 7.9B MoE Thinker (1.3B active per token) + streaming 24kHz Talker; 400ms audio chunks and 80ms speech frames.</span></dd><dt><span data-zh="">低时延 / latency</span><span data-en="">Latency</span></dt><dd><span data-zh="">Talker 首帧约 10ms；自推测解码平均 2.63 token/次前向（官方口径）。</span><span data-en="">Talker first frame about 10ms; self-speculative decoding averages 2.63 tokens per forward (vendor-reported).</span></dd><dt><span data-zh="">评测 / benchmarks</span><span data-en="">Benchmarks</span></dt><dd><span data-zh="">官方自报 Conv Dynamics 94.3、FDB v3 Pass@1 53.0%；FDB v1.5 平均打断停止 600ms、恢复 990ms。</span><span data-en="">Vendor-reported 94.3 on Conv Dynamics and 53.0% Pass@1 on FDB v3; FDB v1.5 averages 600ms interruption stop and 990ms resume.</span></dd><dt><span data-zh="">委派 / delegation</span><span data-en="">Delegation</span></dt><dd><span data-zh="">可把搜索、computer-use 与桌面 Agent 任务异步交给后台，同时继续对话。</span><span data-en="">Async delegation of search, computer-use and desktop-agent work to the background while dialogue continues.</span></dd><dt><span data-zh="">许可 / licence</span><span data-en="">Licence</span></dt><dd><span data-zh="">推理代码与 Thinker 权重 Apache-2.0；第三方报道称 Talker 语音合成器权重未单独标注许可。</span><span data-en="">Inference code and Thinker weights are Apache-2.0; third-party reports say Talker speech-synthesizer weights have no separately stated licence.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它是少数开放权重的全双工语音到语音模型，还把「后台 Agent 委派」写进同一时间线；对做语音入口、实时打断与多任务 Agent 编排的团队，600ms/990ms 与异步委派接口比单纯 TTS/ASR 更有参考价值。</span><span data-en="">It is one of few open-weight full-duplex speech-to-speech models and puts background-agent delegation on the same timeline; for teams building voice front ends, interruption handling and multi-task agent orchestration, its 600ms/990ms figures and async delegation interface matter more than plain TTS/ASR.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">所有分数与时延来自官方博客/论文摘要，无独立复现；论文与评测集覆盖有限；Talker 语音合成器权重许可未单独标注，商用前需向官方确认；本机未做实时端到端测试，不能把 94.3/53.0 当成通用语音能力保证。</span><span data-en="">All scores and latencies come from the official blog/abstract with no independent reproduction; the paper and benchmark coverage are limited; Talker speech-synthesizer weights have no separately stated licence, so confirm with the vendor before commercial use; no local real-time end-to-end test was run, and 94.3/53.0 are not a general guarantee of speech capability.</span></p></div></section>
+
+<p class="u26-src"><a href="https://www.inclusion-ai.org/LLaDA-Research/blog/llada3-live/" rel="noopener" target="_blank"><span data-zh="">inclusionAI 官方博客：Introducing LLaDA3.0-Live（12-28）</span><span data-en="">inclusionAI official blog: Introducing LLaDA3.0-Live (28 December)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#llada3-live" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main></main>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
