@@ -14,8 +14,8 @@
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
   <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="brand.js?v=56a95f790cbd"></script>
-  <link href="brand.css?v=56a95f790cbd" rel="stylesheet"/>
+<script defer src="brand.js?v=ce1d4fefe239"></script>
+  <link href="brand.css?v=ce1d4fefe239" rel="stylesheet"/>
 <link href="legal.css?v=02b99d676e83" rel="stylesheet"/>
 <!-- B5（2026-10-09）：法律页的结构性数据。用 WebPage（不是 WebSite）——
        它是站群里的一个子页，不是站点本身。 -->
@@ -53,8 +53,6 @@
         <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
         <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
         <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
-        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
         <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
       </nav>
       <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
@@ -90,8 +88,6 @@
       <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
     </nav>
     <div class="nav-drawer-foot">
@@ -203,8 +199,8 @@
 <tr><td><a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a></td><td><span data-zh="">461 件 · 41 组来源 · 92 个模型</span><span data-en="">461 pieces · 41 source groups · 92 models</span></td><td><a href="https://demos.specul.com/prompts.html"><span data-zh="">办公提示词实验室</span><span data-en="">Office prompt lab</span></a> · <a href="https://demos.specul.com/curation-task.html"><span data-zh="">数据与教学实验室</span><span data-en="">Data and teaching lab</span></a> · <a href="https://demos.specul.com/2026.html"><span data-zh="">2026 增补</span><span data-en="">2026 additions</span></a></td></tr>
 <tr><td><a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a></td><td><span data-zh="">213 仓 · 10 场景</span><span data-en="">213 repos · 10 scenes</span></td><td><a href="https://oss.specul.com/scenes/agent-frameworks.html"><span data-zh="">Agent 框架</span><span data-en="">Agent frameworks</span></a> · <a href="https://oss.specul.com/scenes/rag-knowledge.html"><span data-zh="">RAG 与知识</span><span data-en="">RAG and knowledge</span></a> · <a href="https://oss.specul.com/scenes/local-inference.html"><span data-zh="">本地推理</span><span data-en="">Local inference</span></a></td></tr>
 <tr><td><a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a></td><td><span data-zh="">115 条：44 加速卡 · 8 云商 · 10 整机 · 8 边缘 · 10 传感器 · 10 机器人本体</span><span data-en="">115 profiles: 44 accelerators · 8 clouds · 10 systems · 8 edge · 10 sensors · 10 robot bodies</span></td><td><a href="https://hardware.specul.com/cloud/"><span data-zh="">云算力</span><span data-en="">Cloud compute</span></a> · <a href="https://hardware.specul.com/path.html"><span data-zh="">选型指南</span><span data-en="">Selection guides</span></a> · <a href="https://hardware.specul.com/"><span data-zh="">加速卡总表</span><span data-en="">Accelerator index</span></a></td></tr>
-<tr><td><a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a></td><td><span data-zh="">202 篇 · 16 类谱系</span><span data-en="">202 papers · 16 lineages</span></td><td><a href="https://papers.specul.com/path.html"><span data-zh="">方法谱系</span><span data-en="">Method lineages</span></a> · <a href="https://papers.specul.com/"><span data-zh="">论文总表</span><span data-en="">Paper index</span></a></td></tr>
-<tr><td><a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a></td><td><span data-zh="">68 条 · 7 类</span><span data-en="">68 profiles · 7 categories</span></td><td><a href="https://chain.specul.com/"><span data-zh="">交集档案</span><span data-en="">Intersection index</span></a> · <a href="https://chain.specul.com/path.html"><span data-zh="">核验路径</span><span data-en="">Verification path</span></a></td></tr>
+<tr><td><a href="https://learn.specul.com/papers/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a></td><td><span data-zh="">137 篇 · 16 类谱系</span><span data-en="">137 papers · 16 lineages</span></td><td><a href="https://learn.specul.com/papers/path.html"><span data-zh="">方法谱系</span><span data-en="">Method lineages</span></a> · <a href="https://learn.specul.com/papers/"><span data-zh="">论文总表</span><span data-en="">Paper index</span></a></td></tr>
+<tr><td><a href="https://tools.specul.com/chain/"><span data-zh="">链</span><span data-en="">Chain</span></a></td><td><span data-zh="">68 条 · 7 类</span><span data-en="">68 profiles · 7 categories</span></td><td><a href="https://tools.specul.com/chain/"><span data-zh="">交集档案</span><span data-en="">Intersection index</span></a> · <a href="https://tools.specul.com/chain/path.html"><span data-zh="">核验路径</span><span data-en="">Verification path</span></a></td></tr>
 </tbody>
 </table></div>
 </section>
@@ -280,7 +276,7 @@
 <tr><td><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></td><td><span data-zh="">816 条目录，633 条在站，12 类，支持搜索与筛选。</span><span data-en="">816 entries, 633 on-site, in 12 categories, with search and filters.</span></td><td><a href="https://nav.specul.com/">nav.specul.com</a></td></tr>
 <tr><td><span data-zh="">本站首页</span><span data-en="">Hub home</span></td><td><span data-zh="">十个站入口、16 个主题页、纠错与搜索。</span><span data-en="">Ten site entry points, 16 topic pages, corrections and search.</span></td><td><a href="https://specul.com/">specul.com</a></td></tr>
 <tr><td><span data-zh="">纠错</span><span data-en="">Corrections</span></td><td><span data-zh="">发现错误？到 speculcom/ai-handbook 的 issue 提交说明。</span><span data-en="">Found an error? File an issue on speculcom/ai-handbook.</span></td><td><a href="https://github.com/speculcom/ai-handbook/issues">github.com/speculcom/ai-handbook/issues</a></td></tr>
-<tr><td><span data-zh="">搜索</span><span data-en="">Search</span></td><td><span data-zh="">跨站搜索 6,245 条记录：页面、资料卡与导航条目。</span><span data-en="">Search 2,808 records across pages, profile cards and directory entries.</span></td><td><a href="https://specul.com/search.html">search.html</a></td></tr>
+<tr><td><span data-zh="">搜索</span><span data-en="">Search</span></td><td><span data-zh="">跨站搜索 6,123 条记录：页面、资料卡与导航条目。</span><span data-en="">Search 3,993 records across pages, profile cards and directory entries.</span></td><td><a href="https://specul.com/search.html">search.html</a></td></tr>
 <tr><td><span data-zh="">法律与隐私</span><span data-en="">Legal and privacy</span></td><td><span data-zh="">内容 CC BY 4.0、代码 MIT、第三方内容、免责声明与本地存储说明。</span><span data-en="">Content CC BY 4.0, code MIT, third-party content, disclaimers and local-storage notes.</span></td><td><a href="https://specul.com/legal.html">legal.html</a></td></tr>
 </tbody>
 </table></div>
@@ -320,8 +316,6 @@
         <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
       </nav>
       <nav class="foot-legal" aria-label="Legal and privacy">

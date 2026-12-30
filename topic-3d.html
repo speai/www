@@ -17,8 +17,8 @@
   <link rel="icon" type="image/png" href="assets/brand/dandelion-favicon-site.png" />
   <link rel="apple-touch-icon" href="assets/brand/dandelion-apple-touch-site.png" />
   <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-  <script defer src="brand.js?v=56a95f790cbd"></script>
-  <link rel="stylesheet" href="brand.css?v=56a95f790cbd" />
+  <script defer src="brand.js?v=ce1d4fefe239"></script>
+  <link rel="stylesheet" href="brand.css?v=ce1d4fefe239" />
   <link rel="stylesheet" href="site.css?v=0dcd60686930" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"3D 与数字人，按顺序找资料 · 主题路线 — Specul","description":"3D 与数字人共同卡在三件事：几何是否可用、绑定与动作是否自然、渲染与实时性是否够。先定交付形态（静帧、可交互模型、短视频、实时数字人），再选生成方式与管线。","url":"https://specul.com/topic-3d.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
 <link rel="stylesheet" href="brand-compat.css?v=44cdda67decc"/>
@@ -42,8 +42,6 @@
         <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
         <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
         <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
-        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
         <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
       </nav>
       <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
@@ -79,8 +77,6 @@
       <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
     </nav>
     <div class="nav-drawer-foot">
@@ -109,7 +105,7 @@
     <div class="hp-c">
       <h2 class="hp-h2"><span data-zh>按环节找全站资料</span><span data-en>Find material by stage</span></h2>
       <div class="tp-sec"><div class="tp-lab"><span data-zh>几何与生成</span><span data-en>Geometry and generation</span></div><ul class="fx-list"><li><a href="https://oss.specul.com/"><span data-zh>开源 3D 生成与重建仓库：许可、首跑与替代方案</span><span data-en>Open-source 3D generation and reconstruction: licence, first run, alternatives</span></a></li><li><a href="https://models.specul.com/families/"><span data-zh>支持图像/视频输入的开放家族与量化档</span><span data-en>Open families with image/video input and quantisation tiers</span></a></li><li><a href="https://demos.specul.com/"><span data-zh>3D 与数字人作品：看拓扑、贴图与动作的边界</span><span data-en>3D and avatar showcases: topology, textures and motion boundaries</span></a></li></ul></div>
-<div class="tp-sec"><div class="tp-lab"><span data-zh>绑定、动作与实时</span><span data-en>Rigging, motion and real time</span></div><ul class="fx-list"><li><a href="https://tools.specul.com/video/"><span data-zh>口播、换脸、动作驱动与实时数字人工具</span><span data-en>Talking-head, face swap, motion driving and real-time avatar tools</span></a></li><li><a href="https://hardware.specul.com/use-cases.html"><span data-zh>按用途找工作站与边缘硬件：渲染、推理、实时</span><span data-en>Workstations and edge hardware by use case: render, inference, real time</span></a></li><li><a href="https://papers.specul.com/"><span data-zh>机器人/生成媒体类论文：VLA、视频扩散与 3D 表征</span><span data-en>Robotics and generative-media papers: VLA, video diffusion, 3D representation</span></a></li></ul></div>
+<div class="tp-sec"><div class="tp-lab"><span data-zh>绑定、动作与实时</span><span data-en>Rigging, motion and real time</span></div><ul class="fx-list"><li><a href="https://tools.specul.com/video/"><span data-zh>口播、换脸、动作驱动与实时数字人工具</span><span data-en>Talking-head, face swap, motion driving and real-time avatar tools</span></a></li><li><a href="https://hardware.specul.com/use-cases.html"><span data-zh>按用途找工作站与边缘硬件：渲染、推理、实时</span><span data-en>Workstations and edge hardware by use case: render, inference, real time</span></a></li><li><a href="https://learn.specul.com/papers/"><span data-zh>机器人/生成媒体类论文：VLA、视频扩散与 3D 表征</span><span data-en>Robotics and generative-media papers: VLA, video diffusion, 3D representation</span></a></li></ul></div>
 <div class="tp-sec"><div class="tp-lab"><span data-zh>交付与授权</span><span data-en>Delivery and rights</span></div><ul class="fx-list"><li><a href="https://specul.com/domain-trust.html"><span data-zh>肖像、声音、商标与合成内容的授权边界</span><span data-en>Rights around likeness, voice, trademark and synthetic media</span></a></li><li><a href="https://learn.specul.com/term/%E6%B0%B4%E5%8D%B0%E4%B8%8E%E5%86%85%E5%AE%B9%E5%87%AD%E8%AF%81/"><span data-zh>水印与内容凭证：深度合成标注与平台规则</span><span data-en>Watermarks and Content Credentials: deep-synthesis labelling and platform rules</span></a></li></ul></div>
     </div>
   </section>
@@ -137,8 +133,6 @@
         <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
       </nav>
       <nav class="foot-legal" aria-label="Legal and privacy">

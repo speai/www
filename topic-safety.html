@@ -17,8 +17,8 @@
   <link rel="icon" type="image/png" href="assets/brand/dandelion-favicon-site.png" />
   <link rel="apple-touch-icon" href="assets/brand/dandelion-apple-touch-site.png" />
   <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-  <script defer src="brand.js?v=56a95f790cbd"></script>
-  <link rel="stylesheet" href="brand.css?v=56a95f790cbd" />
+  <script defer src="brand.js?v=ce1d4fefe239"></script>
+  <link rel="stylesheet" href="brand.css?v=ce1d4fefe239" />
   <link rel="stylesheet" href="site.css?v=0dcd60686930" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"安全与合规，按顺序找资料 · 主题路线 — Specul","description":"安全不是加一句「请勿有害」：先定威胁模型，再看评测与事件记录，然后落到权限、数据与日志。合规也不是一张清单，而是把适用法规、证据与责任人分开写清。","url":"https://specul.com/topic-safety.html","inLanguage":["zh-CN","en"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
 <link rel="stylesheet" href="brand-compat.css?v=44cdda67decc"/>
@@ -42,8 +42,6 @@
         <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
         <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
         <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://papers.specul.com/"><span data-zh>AI 论文</span><span data-en>AI Papers</span></a>
-        <a href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a>
         <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
       </nav>
       <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
@@ -79,8 +77,6 @@
       <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
     </nav>
     <div class="nav-drawer-foot">
@@ -108,8 +104,8 @@
   <section class="hp-sec tight" id="steps">
     <div class="hp-c">
       <h2 class="hp-h2"><span data-zh>按环节找全站资料</span><span data-en>Find material by stage</span></h2>
-      <div class="tp-sec"><div class="tp-lab"><span data-zh>定威胁与评测</span><span data-en>Define threats and evaluate</span></div><ul class="fx-list"><li><a href="https://nav.specul.com/#cat-safety"><span data-zh>NIST AI RMF、OWASP LLM Top 10、MITRE ATLAS、AI Incident Database</span><span data-en>NIST AI RMF, OWASP LLM Top 10, MITRE ATLAS, AI Incident Database</span></a></li><li><a href="https://models.specul.com/evals/"><span data-zh>评测卡的污染、复现与「分数不能横比」说明</span><span data-en>Benchmark cards on contamination, reproduction and non-comparability</span></a></li><li><a href="https://papers.specul.com/"><span data-zh>可解释性与智能体失败分析：探针、参数分解与边界</span><span data-en>Interpretability and agent-failure analysis: probes, parameter decomposition, limits</span></a></li></ul></div>
-<div class="tp-sec"><div class="tp-lab"><span data-zh>落到权限与数据</span><span data-en>Turn it into permissions and data rules</span></div><ul class="fx-list"><li><a href="https://specul.com/domain-trust.html"><span data-zh>身份、权限、数据、许可与凭证的判断框架</span><span data-en>A framework for identity, permission, data, licence and credentials</span></a></li><li><a href="https://chain.specul.com/"><span data-zh>支付与数据权利类目：可审计的授权与结算</span><span data-en>Payments and data-rights categories: auditable authorisation and settlement</span></a></li><li><a href="https://tools.specul.com/safety/"><span data-zh>安全与护栏工具：输入过滤、输出审查、红队</span><span data-en>Safety and guardrail tools: input filtering, output review, red teaming</span></a></li></ul></div>
+      <div class="tp-sec"><div class="tp-lab"><span data-zh>定威胁与评测</span><span data-en>Define threats and evaluate</span></div><ul class="fx-list"><li><a href="https://nav.specul.com/#cat-safety"><span data-zh>NIST AI RMF、OWASP LLM Top 10、MITRE ATLAS、AI Incident Database</span><span data-en>NIST AI RMF, OWASP LLM Top 10, MITRE ATLAS, AI Incident Database</span></a></li><li><a href="https://models.specul.com/evals/"><span data-zh>评测卡的污染、复现与「分数不能横比」说明</span><span data-en>Benchmark cards on contamination, reproduction and non-comparability</span></a></li><li><a href="https://learn.specul.com/papers/"><span data-zh>可解释性与智能体失败分析：探针、参数分解与边界</span><span data-en>Interpretability and agent-failure analysis: probes, parameter decomposition, limits</span></a></li></ul></div>
+<div class="tp-sec"><div class="tp-lab"><span data-zh>落到权限与数据</span><span data-en>Turn it into permissions and data rules</span></div><ul class="fx-list"><li><a href="https://specul.com/domain-trust.html"><span data-zh>身份、权限、数据、许可与凭证的判断框架</span><span data-en>A framework for identity, permission, data, licence and credentials</span></a></li><li><a href="https://tools.specul.com/chain/"><span data-zh>支付与数据权利类目：可审计的授权与结算</span><span data-en>Payments and data-rights categories: auditable authorisation and settlement</span></a></li><li><a href="https://tools.specul.com/safety/"><span data-zh>安全与护栏工具：输入过滤、输出审查、红队</span><span data-en>Safety and guardrail tools: input filtering, output review, red teaming</span></a></li></ul></div>
 <div class="tp-sec"><div class="tp-lab"><span data-zh>写清责任与证据</span><span data-en>Write down owners and evidence</span></div><ul class="fx-list"><li><a href="https://learn.specul.com/path/for-managers/"><span data-zh>管理者路线：谁签字、谁复核、出问题怎么追</span><span data-en>Manager route: who signs, who reviews, how incidents are traced</span></a></li><li><a href="https://learn.specul.com/path/for-safety-review/"><span data-zh>评审清单与上线门禁</span><span data-en>Review checklist and release gates</span></a></li></ul></div>
     </div>
   </section>
@@ -137,8 +133,6 @@
         <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
       </nav>
       <nav class="foot-legal" aria-label="Legal and privacy">

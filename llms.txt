@@ -13,8 +13,8 @@ Specul 不是单一导航站，而是一组**按层分工**的图谱站：
 | 产品层 | https://tools.specul.com/ | 该用哪个 agent / 运行时 / 工具？ |
 | 模型层 | https://models.specul.com/ | 同一模型几十个量化版，我该下哪个？ |
 | 硬件层 | https://hardware.specul.com/ | 跑 AI 的硬件规格与算力预算怎么核？ |
-| 研究层 | https://papers.specul.com/ | 论文的主张边界与复现状态是什么？ |
-| 凭证层 | https://chain.specul.com/ | AI × 链的来源凭证与授权怎么查？ |
+| 研究层 | https://learn.specul.com/papers/ | 论文的主张边界与复现状态是什么？ |
+| 凭证层 | https://tools.specul.com/chain/ | AI × 链的来源凭证与授权怎么查？ |
 | 作品演示 | https://demos.specul.com/ | 跨模型的可运行 HTML 作品、原始 prompt 与源码怎么找？ |
 | 开源库 | https://oss.specul.com/ | 哪些仓库能拿下来读、改、部署？许可、活跃度与上手成本如何？ |
 | AI 导航 | https://nav.specul.com/ | 站外 AI 网站目录，633 条 / 12 类 |
@@ -43,10 +43,10 @@ Skills：12 条官方与社区技能索引，另 4 页讲清「是什么、结�
 115 条设备规格卡，逐条挂官方来源与核验日；只给事实字段，不排名。
 云算力：26 家服务商，按通用云 / GPU 专营 / Serverless / 国内云四类；只写计费口径与核验入口，不写死会过期的价格 — https://hardware.specul.com/cloud/
 
-### AI 论文 — https://papers.specul.com/
-202 张研究级论文卡，只收 AI / 语言模型方法与系统的论文，不收其他学科；固定写问题、证据位置、作者自陈局限与它没主张的；未复现写未复现。
+### AI 论文 — https://learn.specul.com/papers/
+137 张研究级论文卡，只收 AI / 语言模型方法与系统的论文，不收其他学科；固定写问题、证据位置、作者自陈局限与它没主张的；未复现写未复现。
 
-### 链 — https://chain.specul.com/
+### 链 — https://tools.specul.com/chain/
 68 条 AI × 链交集条目，只收官方协议与规范；不收币价、交易所与钱包。
 
 ### 作品演示 — https://demos.specul.com/

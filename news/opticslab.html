@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../brand.js?v=56a95f790cbd"></script>
+<script defer src="../brand.js?v=ce1d4fefe239"></script>
 
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
@@ -18,7 +18,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=56a95f790cbd" rel="stylesheet"/>
+<link href="../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
 <link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpticsLab：LLM Agent 做光学实验，最强的也只过约一半 · Specul", "description": "arXiv:2612.13082：四层前向物理引擎模拟桌面光学，注入六类真实缺陷，20 个主题程序化出题、隐藏物理状态直接评分、无需 LLM 裁判。18 个模型中最强 Claude Opus-5.5 严格校准下仅过约一半，最难主题从零搭装置得 0 分。预印本作者自评。", "url": "https://specul.com/news/opticslab.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 <link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
@@ -34,18 +34,16 @@
 <span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
 </span>
 </a>
-<nav aria-label="站点导航" class="nav-links">
-<a href="https://specul.com/" aria-current="page"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://papers.specul.com/"><span data-zh="">AI 论文</span><span data-en="">AI Papers</span></a>
-<a href="https://chain.specul.com/"><span data-zh="">链</span><span data-en="">Chain</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
-</nav>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -78,8 +76,6 @@
       <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://papers.specul.com/"><span><span data-zh>AI 论文</span><span data-en>AI Papers</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://chain.specul.com/"><span><span data-zh>链</span><span data-en>Chain</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
     </nav>
     <div class="nav-drawer-foot">
@@ -104,7 +100,7 @@
 <section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">「AI 做科学」的讨论常停在写综述和推公式。这个基准把答案压回实验台：仪器有噪声、预算有限、误差棒要盖住真值，而且评分不用模型裁判——agent 做得对不对，物理状态说了算。对想做实验室 agent 的团队，它给了一条可确定性复现的评测路。</span><span data-en="">AI-for-science discussion often stops at literature review and derivations. This benchmark puts the answer back at the bench: noisy instruments, finite budget, error bars that must cover the truth — and grading without a model judge, because the physics state decides whether the agent was right. For teams building lab agents, it offers a deterministically reproducible evaluation path.</span></p></div></section>
 <section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 · 它没主张什么</span><span data-en="">Boundary · what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">arXiv 预印本，未经同行评审；成绩为作者实验，本站未复现。「严格校准下约一半」与「最难主题 0 分」依赖该模拟器的具体评分口径；模拟器虽经留出测量验证，仍是桌面光学的简化模型，外推到真实化学或生物实验没有依据。代码与数据在 GitHub（qhjqhj00/OpticsLab）。</span><span data-en="">arXiv preprint, not peer reviewed; results are the authors’ experiments, not reproduced here. "Around half under strict calibration" and "zero on the hardest topic" depend on this simulator’s specific grading; although validated against held-out measurements, it remains a simplified tabletop-optics model with no warrant for extrapolating to real chemistry or biology. Code and dataset: GitHub (qhjqhj00/OpticsLab).</span></p></div></section>
 <section class="news-sec news-sources"><h2 class="news-h2"><span data-zh="">一手来源</span><span data-en="">Primary sources</span></h2><ul class="news-source-list"><li><a href="https://arxiv.org/abs/2612.13082" rel="noopener noreferrer" target="_blank"><span data-zh="">arXiv:2612.13082 原文</span><span data-en="">arXiv:2612.13082 paper</span></a></li><li><a href="https://github.com/qhjqhj00/OpticsLab" rel="noopener noreferrer" target="_blank"><span data-zh="">GitHub 代码与数据</span><span data-en="">GitHub code and dataset</span></a></li></ul></section>
-<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://papers.specul.com/2026.html#opticslab"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://papers.specul.com/"><span data-zh="">论文 首页</span><span data-en="">Papers home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">相关站内页</span><span data-en="">Related on Specul</span></h2><ul class="news-rel-list"><li><a href="https://learn.specul.com/papers/2026.html#opticslab"><span data-zh="">2026 增补原文</span><span data-en="">Full 2026 supplement entry</span></a></li><li><a href="https://learn.specul.com/papers/"><span data-zh="">论文 首页</span><span data-en="">Papers home</span></a></li><li><a href="https://specul.com/updates.html"><span data-zh="">Specul 更新档案</span><span data-en="">Specul update archive</span></a></li><li><a href="https://specul.com/"><span data-zh="">Specul 首页</span><span data-en="">Specul home</span></a></li></ul></section>
 </article>
 </div>
 </section>
@@ -125,8 +121,6 @@
         <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/"><span data-zh>论文</span><span data-en>Papers</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/"><span data-zh>链</span><span data-en>Chain</span></a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
       </nav>
       <nav class="foot-legal" aria-label="Legal and privacy">

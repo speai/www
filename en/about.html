@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=56a95f790cbd"></script>
+<script defer src="/brand.js?v=ce1d4fefe239"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>About Specul</title>
@@ -17,7 +17,7 @@
 <meta content="A network of sites that connects learning AI, choosing tools, reading models, browsing papers and trying real work. Not a media outlet, not a…" property="og:description"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=56a95f790cbd" rel="stylesheet"/>
+<link href="/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
 <link href="/legal.css?v=02b99d676e83" rel="stylesheet"/>
 <!-- B5（2026-10-09）：法律页的结构性数据。用 WebPage（不是 WebSite）——
        它是站群里的一个子页，不是站点本身。 -->
@@ -35,18 +35,16 @@
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav aria-label="Site navigation" class="nav-links">
-<a aria-current="page" href="https://specul.com/en/">Home</a>
-<a href="https://learn.specul.com/en/">Learn</a>
-<a href="https://tools.specul.com/en/">Tools</a>
-<a href="https://models.specul.com/en/">Models</a>
-<a href="https://demos.specul.com/en/">Playground</a>
-<a href="https://oss.specul.com/en/">OSS</a>
-<a href="https://hardware.specul.com/en/">Compute</a>
-<a href="https://papers.specul.com/en/">AI Papers</a>
-<a href="https://chain.specul.com/en/">Chain</a>
-<a href="https://nav.specul.com/en/">AI Directory</a>
-</nav>
+<nav class="nav-links" aria-label="Site navigation">
+        <a href="https://specul.com/en/" aria-current="page">Home</a>
+        <a href="https://learn.specul.com/en/">Learn</a>
+        <a href="https://tools.specul.com/en/">Tools</a>
+        <a href="https://models.specul.com/en/">Models</a>
+        <a href="https://demos.specul.com/en/">Playground</a>
+        <a href="https://oss.specul.com/en/">OSS</a>
+        <a href="https://hardware.specul.com/en/">Compute</a>
+        <a href="https://nav.specul.com/en/">AI Directory</a>
+      </nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -73,17 +71,15 @@
 <button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
-</nav>
+      <a href="https://specul.com/en/" aria-current="page"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
 <div class="nav-drawer-foot">
 <p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
 <nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
@@ -119,8 +115,8 @@
 <tr><td>Playground</td><td><a href="https://demos.specul.com/en/">demos.specul.com</a></td><td>461 openable pieces across 92 models; answers “what does it look like when it is made”.</td></tr>
 <tr><td>OSS</td><td><a href="https://oss.specul.com/en/">oss.specul.com</a></td><td>213 AI open-source repositories, organised by ten scenes, setup cost, licence and alternatives.</td></tr>
 <tr><td>Compute</td><td><a href="https://hardware.specul.com/en/">hardware.specul.com</a></td><td>115 hardware and cloud-compute profiles: accelerators, systems, clouds, edge devices, robot bodies and sensors; answers “where does it run, what does it cost, what are the limits”.</td></tr>
-<tr><td>AI Papers</td><td><a href="https://papers.specul.com/en/">papers.specul.com</a></td><td>202 key papers in 16 lineages; only what the paper claims and what it does not.</td></tr>
-<tr><td>Chain</td><td><a href="https://chain.specul.com/en/">chain.specul.com</a></td><td>68 profiles at the intersection of AI and chains, in 7 categories: provenance, credentials, verifiable inference, data rights, payments, protocols and accounts.</td></tr>
+<tr><td>AI Papers</td><td><a href="https://learn.specul.com/papers/en/">papers.specul.com</a></td><td>137 key papers in 16 lineages; only what the paper claims and what it does not.</td></tr>
+<tr><td>Chain</td><td><a href="https://tools.specul.com/chain/en/">chain.specul.com</a></td><td>68 profiles at the intersection of AI and chains, in 7 categories: provenance, credentials, verifiable inference, data rights, payments, protocols and accounts.</td></tr>
 <tr><td>AI Directory</td><td><a href="https://nav.specul.com/en/">nav.specul.com</a></td><td>816 directory entries (633 on-site), in 12 categories; pure crypto projects are out.</td></tr>
 <tr><td>Hub</td><td><a href="https://specul.com/en/">specul.com</a></td><td>Entry point, topic pages, corrections, search, method and the full site map.</td></tr>
 </tbody>
@@ -155,8 +151,6 @@
         <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://papers.specul.com/en/">Papers</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://chain.specul.com/en/">Chain</a><span class="sep site-sep" aria-hidden="true">·</span>
         <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
       </nav>
       <nav class="foot-legal" aria-label="Legal and privacy">
