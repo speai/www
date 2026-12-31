@@ -25,8 +25,8 @@
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="brand.js?v=bdf305967330"></script>
-<link href="brand.css?v=bdf305967330" rel="stylesheet"/>
+<script defer src="brand.js?v=5d3638eae868"></script>
+<link href="brand.css?v=5d3638eae868" rel="stylesheet"/>
 <link href="home.css?v=438360873fac" rel="stylesheet"/>
 <link href="home-news.css?v=d2df733e695a" rel="stylesheet"/>
 <script defer="" src="home-news.js?v=d8ea5eb0453c"></script>
@@ -38,65 +38,65 @@
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
-<header class="site-header">
-<div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="投机取巧">
-<span aria-hidden="true" class="brand-dot"></span>
-<span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
-</span>
-</a>
-<nav aria-label="站点导航" class="nav-links">
-<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
-<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
-<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
-<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
-<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
-</nav>
-<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+  <header class="site-header">
+    <div class="container site-bar">
+      <a class="brand" href="https://specul.com/" title="投机取巧">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" id="markName" data-zh-name="投机取巧" data-en-name="Speculative Speculation">投机取巧</span>
+          <span class="brand-sub" id="markSub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+      <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
-<span class="nav-tools">
-<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
-<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<a aria-label="Switch to English" class="icon-btn" href="/en/" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
-</span>
-<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+      <span class="nav-tools">
+        <a class="icon-btn" href="https://specul.com/search.html" aria-label="搜索" data-ui-aria-label-zh="搜索" data-ui-aria-label-en="Search" title="搜索全站" data-ui-title-zh="搜索全站" data-ui-title-en="Search all sites"><span aria-hidden="true">⌕</span></a>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">EN</button>
+      </span>
+      <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
            无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
            「导航被藏进一个点了没反应的按钮」。 -->
-<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
-<i></i><i></i><i></i>
-</button>
-</div>
-</header>
-<div class="nav-scrim"></div>
-<aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
-<div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
-<button aria-label="关闭" class="nav-dclose" type="button">×</button>
-</div>
-<nav class="nav-drawer-list">
-<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
-<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
-</nav>
-<div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
-</div>
-</aside>
+      <button class="nav-burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navDrawer">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+  <div class="nav-scrim"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true" aria-label="站点导航">
+    <div class="nav-drawer-h">
+      <span class="brand-name"><span data-zh>投机取巧</span><span data-en>Speculative Speculation</span></span>
+      <span class="brand-sub" data-zh-sub="Speculative Speculation" data-en-sub="">Speculative Speculation</span>
+      <button class="nav-dclose" type="button" aria-label="关闭">×</button>
+    </div>
+    <nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <p><span data-zh>内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+      <nav><a href="https://specul.com/legal.html"><span data-zh>法律条款</span><span data-en>Legal terms</span></a></nav>
+    </div>
+  </aside>
 <!-- SPECUL:HEADER:END -->
 <main id="main">
 <h1 class="hm-h1"><span data-zh="">投机取巧 · 学 AI、找工具、选模型，从一页开始</span><span data-en="">Specul · learn AI, find tools and choose models from one page</span></h1>
@@ -105,17 +105,107 @@
 <section aria-label="最新动态与新闻" class="hm-news-sec" data-ui-aria-label-en="Latest updates and news" data-ui-aria-label-zh="最新动态与新闻" id="latest"><div class="hm-c container">
 <div class="hm-news-toolbar"><div aria-label="按分类筛选新闻" class="hm-news-tabs" data-ui-aria-label-en="Filter news by category" data-ui-aria-label-zh="按分类筛选新闻" role="group">
 <button aria-pressed="true" class="hm-news-tab" data-news-filter="all" type="button"><span data-zh="">全部</span><span data-en="">All</span> <span class="hm-news-tab-n">28</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="models" type="button"><span data-zh="">模型</span><span data-en="">Models</span> <span class="hm-news-tab-n">14</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="models" type="button"><span data-zh="">模型</span><span data-en="">Models</span> <span class="hm-news-tab-n">11</span></button>
 <button aria-pressed="false" class="hm-news-tab" data-news-filter="oss" type="button"><span data-zh="">开源</span><span data-en="">OSS</span> <span class="hm-news-tab-n">2</span></button>
 <button aria-pressed="false" class="hm-news-tab" data-news-filter="hardware" type="button"><span data-zh="">硬件</span><span data-en="">Compute</span> <span class="hm-news-tab-n">3</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="tools" type="button"><span data-zh="">工具</span><span data-en="">Tools</span> <span class="hm-news-tab-n">6</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="papers" type="button"><span data-zh="">论文</span><span data-en="">Papers</span> <span class="hm-news-tab-n">2</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="tools" type="button"><span data-zh="">工具</span><span data-en="">Tools</span> <span class="hm-news-tab-n">4</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="papers" type="button"><span data-zh="">论文</span><span data-en="">Papers</span> <span class="hm-news-tab-n">4</span></button>
 </div><a class="hm-news-all" href="updates.html"><span data-zh="">全部更新</span><span data-en="">All updates</span> <span aria-hidden="true">→</span></a></div>
 <div class="hm-news-grid hm-news-grid--dense" data-news-grid="">
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/qwen-image-3-5.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
+<b><span data-zh="">Qwen-Image-3.5 发布：单次最多 10 张参考图、百轮连续编辑与原生 RGBA 透明图</span><span data-en="">Qwen-Image-3.5 launches with up to 10 reference images, 100+ round edits and native RGBA output</span></b>
+<small><span data-zh="">阿里云百炼 12-30 上线 Qwen-Image-3.5，统一文生图、图生图与多轮编辑：单次最多融合 10 张人物/商品/背景/风格参考，支持圈选、掩码、涂抹输入，并可在上百轮连续编辑中保持未改区域像素级一致；新增原生 RGBA 四通道输出与数十种语言文字生成。</span><span data-en="">Alibaba Cloud Model Studio launched Qwen-Image-3.5 on 30 December, unifying text-to-image, image-to-image and multi-turn editing: up to 10 person/product/background/style references per request, box/mask/brush inputs, pixel-level consistency over 100+ edit rounds, native RGBA output and text rendering in dozens of languages.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/qwen-audio-4.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
+<b><span data-zh="">Qwen-Audio-4 三款语音模型发布：Live 全双工、TTS 与 153 语种 ASR</span><span data-en="">Qwen-Audio-4 family launches: Live full-duplex, TTS and 153-language ASR</span></b>
+<small><span data-zh="">阿里 12-30 发布 Qwen-Audio-4 系列：Live 原生全双工，可边听边说并根据语气、停顿与任务上下文决定接话或介入；TTS 面向多语言高自然度合成与复刻；ASR 支持 153 种语言、实时分角色转写与视觉上下文增强。三款 API 已上线千问平台。</span><span data-en="">Alibaba launched Qwen-Audio-4 on 30 December: Live is a native full-duplex model that listens while speaking and decides when to interject from pauses, tone and task context; TTS targets multilingual synthesis and voice cloning; ASR covers 153 languages, real-time speaker diarisation and visual-context hints. All three APIs are live on the Qwen platform.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/xiaomi-robotics-2.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
+<b><span data-zh="">小米发布 Xiaomi-Robotics-2：单套权重完成 200+ 开放任务，少量数据适配新任务</span><span data-en="">Xiaomi-Robotics-2: one weight set handles 200+ open tasks and adapts to new ones with little data</span></b>
+<small><span data-zh="">小米机器人 12-30 发布通用机器人基座模型 Xiaomi-Robotics-2：无需微调即可在未见场景完成柔性物体、铰链机构、工具使用等 200+ 开放任务；在 48 项开放任务 96 次测试中平均进度 78.1%、成功率 54.2%；新任务适配平均每项不足 2 小时数据时平均成功率超过同数据基线 2 倍，并在真实工厂连续 20 小时折料箱、家庭 25 分钟送洗衣物。</span><span data-en="">Xiaomi Robotics released Xiaomi-Robotics-2 on 30 December: one weight set completes 200+ open tasks in unseen scenes without task-specific fine-tuning, covering deformable objects, articulated mechanisms and tool use. Across 96 trials on 48 tasks it reports 78.1% mean progress and 54.2% success; with under 2 hours of data per new task it more than doubles the same-data baselines, and drove 20-hour factory and 25-minute home runs.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/llada3-air-preview.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
+<b><span data-zh="">蚂蚁 inclusionAI 开放 LLaDA3.0-Air-Preview：124B-A5.5B MoE 视觉语言模型，Self-Spec 解码</span><span data-en="">Ant inclusionAI releases LLaDA3.0-Air-Preview: a 124B-A5.5B MoE vision-language model with Self-Spec decoding</span></b>
+<small><span data-zh="">蚂蚁集团 inclusionAI 12-30 在 Hugging Face 放出 LLaDA3.0-Air-Preview（MIT）：基于 Ling-3.2-Air 的 124B-A5.5B 混合注意力 MoE 视觉语言模型，联合 next-token 与 masked block reconstruction 训练；Self-Spec 用块扩散并行草稿 + 单次 AR 校验，官方称 BF16 同模型下通用任务端到端加速 3.27×、Agent 2.44×、视觉语言 2.58×。</span><span data-en="">Ant Group inclusionAI released LLaDA3.0-Air-Preview on Hugging Face under MIT: a 124B-A5.5B hybrid-attention MoE vision-language model built on Ling-3.2-Air, trained with next-token prediction and masked block reconstruction. Self-Spec drafts in parallel with block diffusion and verifies in one AR pass, reporting 3.27× general, 2.44× agent and 2.58× vision-language end-to-end BF16 speedups.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="news/qwen-code-0-35-0.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-tools"><span data-zh="">工具</span><span data-en="">Tools</span></span></span>
+<b><span data-zh="">Qwen Code v0.35.0：默认关闭的 Swarm 多会话编排、Runtime 资源管理与可回滚 Skills</span><span data-en="">Qwen Code v0.35.0 adds opt-in Swarm multi-session orchestration, runtime cleanup and rollbackable skills</span></b>
+<small><span data-zh="">通义千问开源编程 Agent Qwen Code 12-30 发布 v0.35.0：新增默认关闭的 daemon-first 多会话 Swarm 编排与 Web Shell 面板；本地服务状态可搜索、排序并释放空闲 Runtime；Managed Agent 队列消息可立即发送；学习型 SKILL.md 草稿支持受控安装与回滚；还加入 daemon 日志只读查看与 Web Shell 上下文压缩/模型切换分隔条。</span><span data-en="">Qwen Code v0.35.0 shipped on 30 December: daemon-first multi-session Swarm orchestration behind a default-off experimental.swarm flag plus a Web Shell panel; searchable/sortable local runtimes with idle cleanup; send-now for queued Managed Agent messages; controlled, auditable, reversible install/rollback for learned SKILL.md drafts; and a read-only daemon log viewer.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="oss" href="news/vllm-omni-torchtpu.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-oss"><span data-zh="">开源</span><span data-en="">OSS</span></span></span>
+<b><span data-zh="">vLLM-Omni 上 Cloud TPU：Ironwood 后端支持 FLUX、Qwen-Image、Wan 与 LTX-2</span><span data-en="">vLLM-Omni lands on Cloud TPU: Ironwood backend covers FLUX, Qwen-Image, Wan and LTX-2</span></b>
+<small><span data-zh="">Google 与 Inferact 12-30 发布 vllm-omni-torchtpu 0.34.0：把 vLLM-Omni 的图像/视频生成流水线接到 Cloud TPU v7x（Ironwood），模型代码无需改动即可运行，扩散阶段验证 FLUX、Qwen-Image、Wan、LTX-2；以 Pallas attention kernel、可选编译和单机最多 8 颗 TPU v7x 并行加速，作为 out-of-tree 平台插件接入。</span><span data-en="">Google and Inferact released vllm-omni-torchtpu 0.34.0 on 30 December, bringing vLLM-Omni image/video pipelines to Cloud TPU v7x (Ironwood) without model-code changes. FLUX, Qwen-Image, Wan and LTX-2 are validated for the diffusion stage, accelerated by Pallas attention kernels, opt-in compilation and up to 8 TPU v7x devices per host via an out-of-tree platform plugin.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="news/gigabyte-ai-top-atom-64gb.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-hardware"><span data-zh="">硬件</span><span data-en="">Compute</span></span></span>
+<b><span data-zh="">技嘉 AI TOP ATOM 64GB 统一内存版上市：DGX Spark 平台，整机可 4 机互联</span><span data-en="">GIGABYTE AI TOP ATOM 64GB goes on sale: DGX Spark platform with four-unit clustering</span></b>
+<small><span data-zh="">技嘉 12-30 宣布 AI TOP ATOM 64GB 统一内存版本上市，与既有 128GB 版共用紧凑桌面机身和 NVIDIA DGX Spark 平台；64GB 版提供 1TB/2TB M.2 NVMe PCIe 4.0 SSD 选择，内置 ConnectX-7，可用 NVIDIA Sync 最多把 4 台组成更大内存池；配套 AI TOP Utility 提供模型下载、推理与本地 RAG。</span><span data-en="">GIGABYTE announced availability of the 64GB unified-memory AI TOP ATOM on 30 December, sharing the compact desktop chassis and NVIDIA DGX Spark platform with the existing 128GB model. The 64GB version offers 1TB/2TB M.2 NVMe PCIe 4.0 SSD options, built-in ConnectX-7 and NVIDIA Sync clustering of up to four units; AI TOP Utility handles model download, inference and local RAG.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="chain" href="news/genius-act-final-rule.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-chain"><span data-zh="">链</span><span data-en="">Chain</span></span></span>
+<b><span data-zh="">GENIUS Act 州级监管最终规则 12-30 生效：100 亿美元以下发行人可选州路径，设 12 个月过渡安全港</span><span data-en="">GENIUS Act state-supervision final rule takes effect 30 December: state path for issuers up to $10B, 12-month safe harbour</span></b>
+<small><span data-zh="">美国财政部 GENIUS Act 最终规则 12-30 在《联邦公报》公布并生效（91 FR 88050–88117）：确立判定州级稳定币监管制度是否与联邦框架「实质相似」的广泛原则，并给符合条件的既有州许可发行人最长 12 个月过渡安全港；合并发行规模不超过 100 亿美元的支付稳定币发行人可申请州级监管路径，州随后向稳定币认证审查委员会提交认证。</span><span data-en="">The U.S. Treasury GENIUS Act final rule was published at 91 FR 88050–88117 and took effect on 30 December: it sets broad-based principles for whether a state stablecoin regime is substantially similar to the federal framework and provides up to a 12-month transitional safe harbour for certain existing state-licensed issuers. Issuers with up to $10 billion in consolidated outstanding issuance may use a state pathway, with the state later certifying substantial similarity to the Stablecoin Certification Review Committee.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/seedworld-1-0-preview.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
+<b><span data-zh="">字节 Seed 发布 SeedWorld 1.0 Preview：可编程世界模型，支持 4D 世界、相机与事件控制</span><span data-en="">ByteDance Seed launches SeedWorld 1.0 Preview: a programmable world model with 4D world, camera and event control</span></b>
+<small><span data-zh="">字节跳动 Seed 12-29 发布 SeedWorld 世界模型：以 Programmable World Model 为定位，可从图像、视频、草图或三维布局构建可交互 4D 世界；相机、物体运动、事件逻辑与声音可独立控制，支持键盘鼠标、自然语言或 Coding Agent 编程，以及「子弹时间」定格换视角；SeedWorld 1.0 Preview 先面向受邀企业合作伙伴开放并设候补名单。</span><span data-en="">ByteDance Seed launched SeedWorld on 29 December as a programmable world model: it builds interactive 4D worlds from images, video, sketches or 3D layouts; camera, object motion, event logic and audio are independently controllable via keyboard/mouse, natural language or a coding agent, including bullet-time freeze-and-orbit views. SeedWorld 1.0 Preview opens first to invited enterprise partners with a waitlist.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="demos" href="news/seedworld-programmable-world-demo.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain"><span data-zh="">演示</span><span data-en="">Demos</span></span></span>
+<b><span data-zh="">SeedWorld 官方交互演示：键盘漫游、拖拽轨迹与「子弹时间」</span><span data-en="">SeedWorld official demos: keyboard roaming, dragged trajectories and bullet time</span></b>
+<small><span data-zh="">SeedWorld 项目主页把 1.0 Preview 的交互样例集中展示：用键盘/鼠标移动角色并随时用自然语言追加动作，直接拖动物体指定运动路径，镜头沿新轨迹绕行，以及把时间定格后环绕观看的「子弹时间」；所有示例以官方页内视频呈现，当前仅受邀企业可申请体验。</span><span data-en="">The SeedWorld project page collects interactive samples from the 1.0 Preview: keyboard/mouse moves a character while natural language adds actions mid-run, objects can be dragged along paths, the camera can follow new trajectories, and bullet time freezes a moment for orbiting. All demos are official page videos; access remains invite-only.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="news/flywheel-open-source-agent-teams.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-tools"><span data-zh="">工具</span><span data-en="">Tools</span></span></span>
+<b><span data-zh="">Hindsight AI 开源 Flywheel：给 Agent 团队一个 KPI 目标，用记忆复盘改写下一轮计划</span><span data-en="">Hindsight AI open-sources Flywheel: an agent team owns a KPI and revises its plan from memory</span></b>
+<small><span data-zh="">Hindsight AI 12-29 发布 Flywheel（MIT，v0.1.1）：用户设定业务目标与 KPI，lead agent 提出计划与指标、可人工审批；团队调用本机 Claude Code 或 Codex CLI 执行，按复盘周期记录结果，再把复盘写入 Hindsight 记忆供下一次任务检索；项目含本地 Postgres、审批记录与 16 个预置团队，默认数据留在本机，但提示词会发给所选模型提供方与已连接工具。</span><span data-en="">Hindsight AI released Flywheel on 29 December under MIT (v0.1.1): users set a business goal and KPIs, a lead agent proposes a plan and metrics with human approval, and the team runs local Claude Code or Codex CLI workers on review cycles. Completed work is reviewed into Hindsight memory and searched on later jobs; the stack includes local Postgres, approval history and 16 ready-made teams, with data local by default but prompts flowing to chosen model providers and connected tools.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="news/opencode-2-7-0.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-tools"><span data-zh="">工具</span><span data-en="">Tools</span></span></span>
+<b><span data-zh="">OpenCode v2.7.0：Code Mode 可直接调用内部 API，Web 抓取并入 fetch()</span><span data-en="">OpenCode v2.7.0 lets Code Mode call internal APIs and folds web fetching into fetch()</span></b>
+<small><span data-zh="">OpenCode 12-29 发布 v2.7.0：Code Mode 脚本现在可用 fetch("opencode:///api/...") 调用白名单内的内部 API，并新增 opencode_api 权限；独立 webfetch 工具已移除，抓取并入 Code Mode 的 fetch()，仍受 webfetch 权限约束；子 Agent 会等待后台工作结束再汇报，压缩检查点保留子 Agent 与活跃任务；桌面端同步改进 Markdown 表格与资源占用。</span><span data-en="">OpenCode v2.7.0 shipped on 29 December: Code Mode scripts can call allowlisted internal routes via fetch("opencode:///api/...") under a new opencode_api permission; standalone webfetch is removed and fetching folds into Code Mode fetch(), still gated by webfetch permission; subagents wait for background work before reporting, compaction checkpoints retain subagents and active jobs, and Desktop improves Markdown tables and footprint.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="news/pixelworld-pixel-programming.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-papers"><span data-zh="">论文</span><span data-en="">Papers</span></span></span>
+<b><span data-zh="">PixelWorld：让 LLM 写 Python 直接算像素，9 项基准超过扩散/混合基线</span><span data-en="">PixelWorld: LLMs write Python to compute RGB pixels, beating diffusion and hybrid baselines on 9 benchmarks</span></b>
+<small><span data-zh="">CUHK、字节等团队 12-29 提交 arXiv 2612.47147：PixelWorld 是一个免训练「像素编程」框架，让 LLM 直接写并执行 Python 代码，计算场景动力学并输出原始 RGB 帧，不用外部物理引擎、3D 渲染器或扩散模型；在物理视频、具身视频与图像任务共 9 个基准上，搭配 GPT-6.3-Astra 的主指标超过所比较的扩散与混合基线。</span><span data-en="">A CUHK/ByteDance-led team submitted arXiv 2612.47147 on 29 December: PixelWorld is a training-free pixel programming framework in which an LLM writes and executes Python to compute scene dynamics and emit raw RGB frames directly, without physics engines, 3D renderers or diffusion models. With GPT-6.3-Astra it beats all compared diffusion and hybrid baselines on primary metrics across nine physical-video, embodied-video and image benchmarks.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="demos" href="news/pixelworld-official-demo.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain"><span data-zh="">演示</span><span data-en="">Demos</span></span></span>
+<b><span data-zh="">PixelWorld 官方演示：逐条查看 Python 生成的物理视频与完整代码</span><span data-en="">PixelWorld official demo: inspect Python-generated physics videos with full code</span></b>
+<small><span data-zh="">PixelWorld 项目页开放交互演示库，按具身、Physics-IQ、Last Exam、PCVE Edit、PhyGenBench T2V 等分组展示真实生成的滚动视频，每张卡片标注使用的 LLM 与基准，点开即可对照视频和生成它的完整 generate.py；官方还提供 1 分 24 秒总览视频与 GitHub 代码。</span><span data-en="">The PixelWorld project page hosts an interactive demo gallery grouped by embodied, Physics-IQ, Last Exam, PCVE Edit and PhyGenBench T2V tasks. Each card names the LLM and benchmark, and opens the video alongside the complete generate.py that produced it; an overview video and GitHub repo are also linked.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="news/memresidue-agent-memory.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-papers"><span data-zh="">论文</span><span data-en="">Papers</span></span></span>
+<b><span data-zh="">MemResidue：Agent 记忆里的「风险残留」可跨任务传播，18 模型 191 案例显示载体留存会放大风险</span><span data-en="">MemResidue: risk retained in agent memory propagates across tasks; 18 models, 191 cases show carrier retention raises residue</span></b>
+<small><span data-zh="">arXiv 2612.47006（12-29 提交，ICLR 2027 接收）提出 MemResidue：持续记忆会在任务间复用经验，也可能让风险随记忆更新传播；测试覆盖 Answer 与 Execution 两条轨道、三任务链，在 18 个模型 191 个案例中，生成阶段平均残留 65.1%（Answer）/32.6%（Execution），保留记忆载体使第二代残留分别上升 12.2 与 5.8 个百分点；A-MEM、A-MemGuard、Mem0 与 SafePrompt 也纳入测试。</span><span data-en="">arXiv 2612.47006 (submitted 29 December, accepted at ICLR 2027) introduces MemResidue: persistent memory reuses experience across tasks but can also let risk travel through memory updates. Across three-task chains on Answer and Execution tracks, 18 models and 191 cases, formation averages 65.1% (Answer) and 32.6% (Execution); keeping the generated memory carrier raises second-generation residue by 12.2 and 5.8 points respectively. A-MEM, A-MemGuard, Mem0 and SafePrompt are also tested.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="news/moore-threads-s180-x500.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-hardware"><span data-zh="">硬件</span><span data-en="">Compute</span></span></span>
+<b><span data-zh="">摩尔线程发布 MTT S180 与 X500：96GB / 192GB 显存，面向个人智算与专业图形</span><span data-en="">Moore Threads unveils MTT S180 and X500: 96GB / 192GB VRAM for personal AI and pro graphics</span></b>
+<small><span data-zh="">摩尔线程 12-29 在 MDC 2026 发布多款新品，其中全功能显卡 MTT S180 面向个人智算、创作与娱乐，高性能专业显卡 MTT X500 面向制造业 CAD/CAE、BIM 与端侧推理；公司自愿性披露公告确认两款产品在列，并提示目前处于客户技术对接与订单需求沟通阶段、尚未形成销售收入。</span><span data-en="">Moore Threads used MDC 2026 on 29 December to unveil more than ten products, including the MTT S180 full-function card for personal AI, creation and gaming and the MTT X500 professional card for manufacturing CAD/CAE, BIM and edge inference. A voluntary company disclosure confirms both are new products and cautions that they are still in customer technical engagement and order discussions, with no sales revenue yet.</span></small>
+</a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="news/minicpm-o-5-5-open-weights.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
 <b><span data-zh="">MiniCPM-o 5.5 开放权重：35B-A3B 原生全双工全模态 Agent，Apache-2.0 与多格式量化</span><span data-en="">MiniCPM-o 5.5 releases open weights: a 35B-A3B native full-duplex omni-modal agent under Apache-2.0</span></b>
 <small><span data-zh="">面壁智能 OpenBMB 12-29 在 Hugging Face / ModelScope 放出 MiniCPM-o 5.5 权重与代码（Apache-2.0）：35B-A3B MoE、262,144 上下文，原生全双工视听输入、语音输出、思考与工具调用；OmniAgent-Flow 把连续视听、说话、推理与调工具放在同一时间线，DuFlex 可定制交互，LES 2.0 做端侧加速。权重含 BF16（约 71.9GB）、GGUF、GPTQ、AWQ 以及仅视觉的 DSpark 版本；官方实时双工+工具调用指南使用 2×H100 80GB。官方自报 OmniStreamingEval 76.6、FDB v3 60.0、OmniPro 38.5、OmniInteract 54.4，对比表显示它并非每项第一；vLLM-Omni / SGLang-Omni 均称 day-0 支持。</span><span data-en="">ModelBest OpenBMB released MiniCPM-o 5.5 weights and code on Hugging Face / ModelScope on 29 December under Apache-2.0: a 35B-A3B MoE with a 262,144 context, natively full-duplex audio-visual input, speech output, thinking and tool calls. OmniAgent-Flow puts continuous audio-visual input, speech, reasoning and tool calls on one timeline; DuFlex customises interaction and LES 2.0 accelerates on-device use. Weights ship as BF16 (about 71.9GB), GGUF, GPTQ, AWQ and a vision-only DSpark build; the official real-time duplex tool-calling guide uses 2×H100 80GB. Vendor-reported scores include OmniStreamingEval 76.6, FDB v3 60.0, OmniPro 38.5 and OmniInteract 54.4, and its comparison table shows it is not first on every item; vLLM-Omni and SGLang-Omni both claim day-0 support.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/llada3-live.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
+<b><span data-zh="">LLaDA3.0-Live 开源：7.9B MoE + 流式语音解码器，边听边说还能把任务交给后台 Agent</span><span data-en="">LLaDA3.0-Live goes open source: a 7.9B MoE speech model that listens while speaking and delegates to agents</span></b>
+<small><span data-zh="">蚂蚁集团 inclusionAI 12-28 通过官方博客、arXiv 2612.44721 与 Hugging Face / ModelScope 开放 LLaDA3.0-Live：中英文全双工语音到语音，流式音频编码器每 400ms 把 16kHz 单声道音频压成 5 个 embedding，送入 7.9B MoE 的 Thinker（每 token 激活 1.3B）决定听/沉默/回应/确认，Talker 以 80ms 帧、24kHz 流式输出语音（首帧约 10ms）。它可把搜索、computer-use、桌面 Agent 任务异步委派，后台工作时继续对话；Thinker 用自回归+块扩散做自推测解码（官方称平均 2.63 token/次前向）。官方自报 Conv Dynamics 94.3、FDB v3 Pass@1 53.0%，FDB v1.5 打断停止 600ms、恢复 990ms。推理代码与 Thinker 权重 Apache-2.0；第三方报道称 Talker 语音合成器权重未单独标注许可。</span><span data-en="">Ant Group inclusionAI released LLaDA3.0-Live on 28 December through its official blog, arXiv 2612.44721 and Hugging Face / ModelScope: Chinese-English full-duplex speech-to-speech. A streaming encoder turns each 400ms chunk of 16kHz mono audio into five embeddings for a 7.9B MoE Thinker (1.3B active per token) that decides whether to listen, stay silent, answer or acknowledge, while a Talker streams 24kHz speech in 80ms frames (about 10ms first frame). It can delegate search, computer-use and desktop-agent tasks asynchronously while continuing the conversation; the Thinker combines autoregressive and block-diffusion objectives for self-speculative decoding (vendor-reported 2.63 tokens per forward). Vendor-reported results include 94.3 on Conv Dynamics and 53.0% Pass@1 on FDB v3, with 600ms interruption stop and 990ms resume in FDB v1.5. Inference code and Thinker weights are Apache-2.0; third-party reports say the Talker speech-synthesizer weights have no separately stated licence.</span></small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/dt-ocr-1-0.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
+<b><span data-zh="">蚂蚁数科 DT-OCR-1.0 开源：0.8B 文档解析模型，正文/公式/表格统一转 Markdown</span><span data-en="">Ant Digital open-sources DT-OCR-1.0: a 0.8B document parser for text, formulas and tables in Markdown</span></b>
+<small><span data-zh="">蚂蚁数科 12-28 在 GitHub（ant-research/DT-OCR）与 Hugging Face（inclusionAI/DT-OCR-1.0）以 Apache-2.0 开源 DT-OCR-1.0：Qwen3.5 微调的 0.8B 识别模型，配 PP-DocLayoutV4 做版面定位与分类，按阅读顺序组装为 Markdown（公式 LaTeX、表格 OTSL→HTML）或带坐标 JSON；支持多页 PDF 与 PNG/JPEG/WebP/BMP/TIFF。作者自报 OmniDocBench v1.6（1,651 页）97.83，在该 README 对比模型中排第一；Real5-OmniDocBench 94.07，在 18 个模型中排第二；单张 A800、并发 160 时 4.09 页/秒，HPS 可到 6.77 页/秒。训练数据、完整参数与技术报告尚未完全公开。</span><span data-en="">Ant Digital open-sourced DT-OCR-1.0 on 28 December under Apache-2.0 on GitHub (ant-research/DT-OCR) and Hugging Face (inclusionAI/DT-OCR-1.0): a 0.8B recognition model fine-tuned from Qwen3.5, paired with PP-DocLayoutV4 layout detection/classification, assembled in reading order into Markdown (LaTeX formulas, tables as OTSL→HTML) or JSON with coordinates; supports multi-page PDF and PNG/JPEG/WebP/BMP/TIFF. The authors report 97.83 on OmniDocBench v1.6 (1,651 pages), first among models compared in the README, and 94.07 on Real5-OmniDocBench, second of 18; one A800 at concurrency 160 reaches 4.09 pages/s, or 6.77 pages/s with HPS. Training data, full parameter details and a technical report are not yet fully public.</span></small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="news/tinyasr-apache.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
@@ -148,29 +238,9 @@
 <small><span data-zh="">摩尔线程 12-29 在北京 MDC 2026 正式发布 12-28 公告的四线产品并披露系统规格：旗舰 GPU MTT S6000 原生 FP4–FP64，官方称 AI 算力为 S5000 的 3 倍、显存带宽 2.7 倍、显存容量 1.8 倍、互联带宽 1.7 倍、能效比 1.5 倍；SGX6000H 服务器单机 16 颗芯片、2.3TB 显存、整机训练性能为 SGX5000 的 5 倍；C256 超节点单层全互联 256 颗 S6000、8,192 根铜缆、37TB 统一编址显存，官方称在 Kimi K3.1 Pro 训练中吞吐达国际旗舰超节点的 106%；KUAE 3.0 十万卡集群方案 240 EFLOPS、25PB 内存、350PB 存储、稳定性预计 95%+。推理侧 MTT T1000（PCIe、原生 FP4）与 C32（32 卡、28 PFLOPS、6TB 显存）；个人侧 MTT S180（96GB、920 TFLOPS 稠密 AI、57.6 TFLOPS 渲染）；MUSA 6 称兼容 Top 500 CUDA 开源项目，开发者破 100 万；并启动全国产化「庐山」工程。</span><span data-en="">Moore Threads formally launched the four product lines flagged in its 28 December filing at MDC 2026 in Beijing on 29 December and disclosed system specifications: flagship GPU MTT S6000 natively supports FP4–FP64, with vendor claims of 3× S5000 AI compute, 2.7× memory bandwidth, 1.8× memory capacity, 1.7× interconnect bandwidth and 1.5× energy efficiency; SGX6000H holds 16 chips and 2.3TB of memory with 5× the training performance of SGX5000; C256 connects 256 S6000 chips in one full-mesh layer with 8,192 copper cables and 37TB unified memory, and the vendor claims 106% of an unnamed international flagship supernode’s throughput on Kimi K3.1 Pro training; the KUAE 3.0 100,000-card design claims 240 EFLOPS, 25PB memory, 350PB storage and 95%+ projected stability. Inference brings MTT T1000 (PCIe, native FP4) and C32 (32 cards, 28 PFLOPS, 6TB memory); S180 has 96GB, 920 TFLOPS dense AI and 57.6 TFLOPS rendering; MUSA 6 claims compatibility with the top 500 CUDA open-source projects and over 1 million developers, alongside the all-domestic “Lushan” initiative.</span></small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="chain" href="news/allium-agent-payments-q3.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain"><span data-zh="">chain</span><span data-en="">chain</span></span></span>
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain"><span data-zh="">链</span><span data-en="">Chain</span></span></span>
 <b><span data-zh="">Allium：Q3 稳定币代理支付 6,830 万笔，但平均单笔降至约 0.054 美元、笔数含噪音</span><span data-en="">Allium: 68.3M stablecoin agent payments in Q3, but average ticket falls to ~$0.054 and counts include noise</span></b>
 <small><span data-zh="">Allium 12-28 发布的 Q3 报告经 Jay Yu 等 12-29 传播：AI Agent 相关稳定币支付约 6,830 万笔，较 Q1 约 1,340 万笔增长逾三倍；活跃 Agent 钱包超过 3.8 万个，8 月一度达约 5.2 万个；单笔平均金额从 Q1 的 0.23 美元降至 0.054 美元，显示交易更碎片化、更像高频微支付，而非大额结算。Base 以 2,043 万笔领先，BNB Chain 879 万笔、Polygon 753 万笔、Solana 390 万笔；USDC 仍是主要计价资产。报告同时提醒统计含内部划转、刷量机器人与失败交易，不能等同于经核验的「AI Agent 真实消费」。</span><span data-en="">Allium’s Q3 report, published on 28 December and circulated by Jay Yu and others on 29 December, counted about 68.3 million AI-agent-related stablecoin payments, more than three times Q1’s roughly 13.4 million; active agent wallets exceeded 38,000 and peaked near 52,000 in August; the average ticket fell from $0.23 in Q1 to $0.054, pointing to fragmented, high-frequency micropayments rather than large settlements. Base led with 20.43 million payments, ahead of BNB Chain (8.79M), Polygon (7.53M) and Solana (3.9M); USDC remained the main unit. The report warns that counts include internal transfers, grid bots and failed transactions and are not equivalent to verified real purchases by AI agents.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/magi-2-open-weights.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">Sand.ai 开源 MAGI-2：482B MoE 音视频生成模型，约 27B 激活，16 步无 CFG 出 720p 有声视频</span><span data-en="">Sand.ai open-sources MAGI-2: a 482B MoE audio-video model with ~27B active and 16-step CFG-free 720p generation</span></b>
-<small><span data-zh="">Sand.ai 12-28 晚间在 GitHub 与 Hugging Face 开放 MAGI-2 权重：482B 总参、约 27B 激活的单模型同时生成视频与同步立体声音频；README 给出 540p/720p、12.5/25fps、44.1kHz 立体声，支持文生视频、图生视频与参考生视频，16 步无 CFG 采样；BF16 权重约 965GB，官方推理需要 8 张显存 ≥240GB 的 GPU。权重采用非商业 MAGI-2 License，不是 OSI 开源许可。</span><span data-en="">Sand.ai published MAGI-2 weights on GitHub and Hugging Face on the evening of 28 December: a 482B-parameter, ~27B-active single model that jointly generates video and synchronised stereo audio. The README lists 540p/720p at 12.5/25fps and 44.1kHz stereo, text-, image- and reference-to-video inputs, and 16-step CFG-free sampling; BF16 weights are about 965GB and official inference needs eight GPUs with at least 240GB memory each. The weights use the non-commercial MAGI-2 License, not an OSI licence.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="oss" href="news/llverim-lean4.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-oss"><span data-zh="">开源</span><span data-en="">OSS</span></span></span>
-<b><span data-zh="">Mistral Formal 开源 LLVeriM：在 Lean 4 里给 LLVM IR 写可执行形式语义</span><span data-en="">Mistral Formal open-sources LLVeriM: executable formal semantics for LLVM IR in Lean 4</span></b>
-<small><span data-zh="">Mistral Formal 在 GitHub 以 Apache-2.0 公开 LLVeriM（12-23 最后推送，12-29 技术媒体报道）：用 Lean 4 为 LLVM IR 建立可执行形式语义，供 Lean 端到端验证 LLVM 优化；首个公开工具 LLVM2Lean 0.4.1 仍属 WIP——README 列出 49 个已知错误答案与约 30 个误报未定义行为，项目称不完整、未证明与 Vellvm 在全部片段上等价，失败不反推任意 LLVM IR 行为；当前不接受 PR，欢迎 issue。</span><span data-en="">Mistral Formal published LLVeriM on GitHub under Apache-2.0 (last push 23 December, technical press coverage 29 December): executable formal LLVM IR semantics in Lean 4 for end-to-end Lean verification of LLVM optimisations. Its first public tool, LLVM2Lean 0.4.1, is still work in progress — the README lists 49 known wrong answers and about 30 false undefined-behaviour reports, says the semantics are incomplete, does not claim equivalence with Vellvm on all fragments, and a failure does not imply arbitrary LLVM IR behaviour; it is not accepting PRs yet but welcomes issues.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/llada3-live.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">LLaDA3.0-Live 开源：7.9B MoE + 流式语音解码器，边听边说还能把任务交给后台 Agent</span><span data-en="">LLaDA3.0-Live goes open source: a 7.9B MoE speech model that listens while speaking and delegates to agents</span></b>
-<small><span data-zh="">蚂蚁集团 inclusionAI 12-28 通过官方博客、arXiv 2612.44721 与 Hugging Face / ModelScope 开放 LLaDA3.0-Live：中英文全双工语音到语音，流式音频编码器每 400ms 把 16kHz 单声道音频压成 5 个 embedding，送入 7.9B MoE 的 Thinker（每 token 激活 1.3B）决定听/沉默/回应/确认，Talker 以 80ms 帧、24kHz 流式输出语音（首帧约 10ms）。它可把搜索、computer-use、桌面 Agent 任务异步委派，后台工作时继续对话；Thinker 用自回归+块扩散做自推测解码（官方称平均 2.63 token/次前向）。官方自报 Conv Dynamics 94.3、FDB v3 Pass@1 53.0%，FDB v1.5 打断停止 600ms、恢复 990ms。推理代码与 Thinker 权重 Apache-2.0；第三方报道称 Talker 语音合成器权重未单独标注许可。</span><span data-en="">Ant Group inclusionAI released LLaDA3.0-Live on 28 December through its official blog, arXiv 2612.44721 and Hugging Face / ModelScope: Chinese-English full-duplex speech-to-speech. A streaming encoder turns each 400ms chunk of 16kHz mono audio into five embeddings for a 7.9B MoE Thinker (1.3B active per token) that decides whether to listen, stay silent, answer or acknowledge, while a Talker streams 24kHz speech in 80ms frames (about 10ms first frame). It can delegate search, computer-use and desktop-agent tasks asynchronously while continuing the conversation; the Thinker combines autoregressive and block-diffusion objectives for self-speculative decoding (vendor-reported 2.63 tokens per forward). Vendor-reported results include 94.3 on Conv Dynamics and 53.0% Pass@1 on FDB v3, with 600ms interruption stop and 990ms resume in FDB v1.5. Inference code and Thinker weights are Apache-2.0; third-party reports say the Talker speech-synthesizer weights have no separately stated licence.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/dt-ocr-1-0.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">蚂蚁数科 DT-OCR-1.0 开源：0.8B 文档解析模型，正文/公式/表格统一转 Markdown</span><span data-en="">Ant Digital open-sources DT-OCR-1.0: a 0.8B document parser for text, formulas and tables in Markdown</span></b>
-<small><span data-zh="">蚂蚁数科 12-28 在 GitHub（ant-research/DT-OCR）与 Hugging Face（inclusionAI/DT-OCR-1.0）以 Apache-2.0 开源 DT-OCR-1.0：Qwen3.5 微调的 0.8B 识别模型，配 PP-DocLayoutV4 做版面定位与分类，按阅读顺序组装为 Markdown（公式 LaTeX、表格 OTSL→HTML）或带坐标 JSON；支持多页 PDF 与 PNG/JPEG/WebP/BMP/TIFF。作者自报 OmniDocBench v1.6（1,651 页）97.83，在该 README 对比模型中排第一；Real5-OmniDocBench 94.07，在 18 个模型中排第二；单张 A800、并发 160 时 4.09 页/秒，HPS 可到 6.77 页/秒。训练数据、完整参数与技术报告尚未完全公开。</span><span data-en="">Ant Digital open-sourced DT-OCR-1.0 on 28 December under Apache-2.0 on GitHub (ant-research/DT-OCR) and Hugging Face (inclusionAI/DT-OCR-1.0): a 0.8B recognition model fine-tuned from Qwen3.5, paired with PP-DocLayoutV4 layout detection/classification, assembled in reading order into Markdown (LaTeX formulas, tables as OTSL→HTML) or JSON with coordinates; supports multi-page PDF and PNG/JPEG/WebP/BMP/TIFF. The authors report 97.83 on OmniDocBench v1.6 (1,651 pages), first among models compared in the README, and 94.07 on Real5-OmniDocBench, second of 18; one A800 at concurrency 160 reaches 4.09 pages/s, or 6.77 pages/s with HPS. Training data, full parameter details and a technical report are not yet fully public.</span></small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="papers" href="news/llada3-live-arxiv.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-papers"><span data-zh="">论文</span><span data-en="">Papers</span></span></span>
@@ -182,78 +252,9 @@
 <b><span data-zh="">论文：Reelvolve 让代码-视频 Agent 递归自我进化，MiniMax H3 / Seedance 2.5 综合分 +7.1% / +6.0%</span><span data-en="">Paper: Reelvolve lets code-video agents recursively self-evolve, +7.1% / +6.0% with MiniMax H3 / Seedance 2.5</span></b>
 <small><span data-zh="">12-28 提交的 arXiv 2612.45391《Reelvolve: Recursively Self-Evolving Code-Video Agents》研究代码-视频 Agent 的「跟得不够/跟得太死」问题：3D 代码搭景并渲染代理视频引导视频模型，但视频可能偏离交互时序或照搬粗糙外观。Reelvolve 让代码从单场景表达升级为受控实验与可跨任务复用的生产策略，Agent 在层级程序演化空间内按实验证据选择修订粒度（改指令、造工具或重构工作流），并用程序+知识双重继承保留已验证能力；同时提出 CVRSI-Bench。作者自报综合分较初始 Agent 在 MiniMax H3 高 7.1%、在 Seedance 2.5 高 6.0%。</span><span data-en="">arXiv 2612.45391, submitted on 28 December, “Reelvolve: Recursively Self-Evolving Code-Video Agents”, studies under-following and over-following in code-video agents: 3D code stages scenes and renders proxy videos to guide video models, but the video may drift from interaction timing or copy the crude proxy look. Reelvolve upgrades code from per-scene intent to controlled experiments and reusable production strategies; inside a hierarchical program-evolution space the agent uses experimental evidence to choose revision granularity (instructions, reusable tools or workflows) and keeps validated know-how through dual program-and-knowledge inheritance, alongside a new CVRSI-Bench. The authors report overall scores 7.1% above the initial agent with MiniMax H3 and 6.0% above it with Seedance 2.5.</span></small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/duo-1-2.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">蚂蚁 inclusionAI 开源 Duo 1.2：全双工音视频世界模型，154.1GB 基础权重 + 4 步蒸馏 2.8GB</span><span data-en="">Ant inclusionAI open-sources Duo 1.2: a full-duplex audio-video world model with 154.1GB base weights and a 2.8GB 4-step distill</span></b>
-<small><span data-zh="">inclusionAI 12-28 更新 Duo 1.2：面向实时双向交互的全双工音视频世界模型，支持视频生成、交错式视觉问答与实时回应，官方 3 小时连续交互演示展示长程一致性；causal base 权重 154.1GB、4 步蒸馏版 2.8GB、FP8 约 47GB。代码 Apache-2.0，权重采用 MiniMax H3 Community License：排除欧盟、英国、韩国、美国，达到大型企业营收门槛需单独授权。GitHub 模型表 12-29 仍把 distill 标为 Coming soon，但 Hugging Face 权重已可访问。</span><span data-en="">inclusionAI updated Duo to v1.2 on 28 December: a full-duplex audio-video world model for real-time two-way interaction, covering video generation, interleaved visual question answering and live responses, with an official three-hour continuous demo showing long-horizon consistency. The causal base weighs 154.1GB, the four-step distill 2.8GB and the FP8 version about 47GB. Code is Apache-2.0; weights use the MiniMax H3 Community License, excluding the EU, UK, South Korea and United States, with separate permission above the licence’s large-company revenue threshold. On 29 December the GitHub table still marks distill as Coming soon although Hugging Face weights are accessible.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/dexmal-dm1-flash.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">Dexmal 开源 DM1-Flash：5.4B 机器人基础模型，Apache-2.0，单张 RTX 4090 可跑</span><span data-en="">Dexmal open-sources DM1-Flash: a 5.4B robot foundation model under Apache-2.0 that runs on one RTX 4090</span></b>
-<small><span data-zh="">原力灵机 Dexmal 12-28 开源 DM1-Flash：5.4B（Hugging Face 计 5,399,509,568 参数，Qwen3.5-4B 基座）通用机器人基础模型，权重与 OpenDM 运行代码 Apache-2.0；BF16 约 10.8GB、Hugging Face 下载约 21.6GB，官方称单张 RTX 4090 24GB 可跑，支持 Thinking / Non-Thinking 双模式。作者自报真实世界 178 任务 534 次试验零样本成功率 62.92%（Thinking）与 54.87%（默认 Non-Thinking），跨 8 种本体 78 任务均值 51.1%；SFT 代码尚未发布。</span><span data-en="">Dexmal open-sourced DM1-Flash on 28 December: a 5.4B general robot foundation model (5,399,509,568 parameters on Hugging Face, built on Qwen3.5-4B) with weights and OpenDM runtime code under Apache-2.0. BF16 is about 10.8GB and the Hugging Face download about 21.6GB; Dexmal says one 24GB RTX 4090 runs it, with Thinking and Non-Thinking modes. The authors report 62.92% zero-shot success with Thinking and 54.87% with default Non-Thinking on 534 real-world trials across 178 tasks, and 51.1% mean across 78 tasks and eight embodiments; SFT code is not yet released.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="news/tencent-hunyuan-hypa.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-tools"><span data-zh="">工具</span><span data-en="">Tools</span></span></span>
-<b><span data-zh="">腾讯混元发布物理世界智能体 Hypa：复用 Claude Code/Codex 五接口操控机器人，仿真成功率 34.0%→64.7%</span><span data-en="">Tencent Hunyuan unveils Hypa: a physical-world agent that reuses five Claude Code/Codex interfaces and lifts simulated success from 34.0% to 64.7%</span></b>
-<small><span data-zh="">腾讯混元 12-28 发布 Hy4-Hypa：基于 Hy4 Base，用 30 万条通用 Agent 轨迹 + 10 万条机器人操作轨迹训练，直接复用 Claude Code/Codex 的 shell 式 Agent harness，只通过 /spec、/status、/observe、/act、/finish 五个接口操作机器人，不读取相机位姿、关节角或成功标记等特权信息；官方自报 RoboDojo 与 RoboTwin 2.0 C2R 平均成功率从 34.0% 升到 64.7%，token 消耗降 66%，RoboCasa365 未见厨房场景 23%→46%；真实机器人验证与运行时开源计划在下一步。</span><span data-en="">Tencent Hunyuan released Hy4-Hypa on 28 December: built on Hy4 Base, trained with 300k general agent trajectories plus 100k robot-operation trajectories, and reusing the shell-style Claude Code/Codex agent harness through only five interfaces — /spec, /status, /observe, /act and /finish — without privileged camera poses, joint angles or success labels. Hunyuan reports RoboDojo and RoboTwin 2.0 C2R average success rising from 34.0% to 64.7%, token use down 66%, and RoboCasa365 unseen kitchen tasks from 23% to 46%; real-robot validation and an open runtime are next.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="news/aws-bedrock-managed-agents-openai.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-tools"><span data-zh="">工具</span><span data-en="">Tools</span></span></span>
-<b><span data-zh="">AWS 推出 Bedrock Managed Agents for OpenAI 预览：在 Bedrock 上托管 Codex Harness</span><span data-en="">AWS launches Amazon Bedrock Managed Agents for OpenAI preview: a managed Codex harness on Bedrock</span></b>
-<small><span data-zh="">AWS 12-28 发布 Amazon Bedrock Managed Agents for OpenAI（BMA）预览：把 OpenAI Codex 的 Agent harness 作为 Amazon Bedrock 托管能力运行，API 跟随 OpenAI Agents API；AWS 托管 Agent 循环、会话状态与压缩、子代理并行编排、技能与工具协调，工具执行留在客户自管环境（自托管主机或 AgentCore Runtime），通过出站 exec server 连接，支持本地 MCP 与 AgentCore gateway、IAM/SigV4/CloudTrail、VPC/子网安全组与 CloudWatch 日志转发。</span><span data-en="">AWS launched Amazon Bedrock Managed Agents for OpenAI (BMA) in preview on 28 December. It runs OpenAI’s Codex harness as a managed capability on Amazon Bedrock, with an API following OpenAI’s Agents API: AWS runs the agent loop, session state and compaction, subagent orchestration, skills and tool coordination, while tool execution stays in a customer-controlled environment (self-hosted or AgentCore Runtime) over an outbound exec server. It supports local MCP and AgentCore gateway, IAM/SigV4/CloudTrail, VPC/subnet security groups and CloudWatch log forwarding.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="news/sk-hynix-hbm4e-mass-production.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-hardware"><span data-zh="">硬件</span><span data-en="">Compute</span></span></span>
-<b><span data-zh="">SK hynix 启动 HBM4E 量产：8 层 32GB、单引脚超 16Gbps，能效较 HBM4 提升 20%</span><span data-en="">SK hynix starts HBM4E mass production: 8-high 32GB, over 16Gbps per pin and 20% better power efficiency than HBM4</span></b>
-<small><span data-zh="">SK hynix 12-27 宣布完成 HBM4E 开发并启动早期量产：首发为 8 层 32GB（8 颗 32Gb DRAM 堆叠），单引脚数据处理速度超过 16Gbps，能效较 HBM4 提升 20% 以上；采用第六代 10nm 级（1c）32Gb DRAM、12nm 基础裸片与 Advanced MR-MUF 封装。公司称 12 层 48GB 版本已于 6 月送样，8 层版本提前量产以供应客户认证；未披露客户、价格、产量或良率。</span><span data-en="">SK hynix announced on 27 December that it completed HBM4E development and began early mass production. The first product is 8-high 32GB (eight 32Gb DRAM dies), with over 16Gbps per pin and more than 20% better power efficiency than HBM4, using 32Gb 1c DRAM, a 12nm base die and Advanced MR-MUF packaging. SK hynix says a 12-high 48GB version was sampled in June while the 8-high version was pulled forward for customer qualification; customers, pricing, volume and yield were not disclosed.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="news/moore-threads-mtt-2026.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-hardware"><span data-zh="">硬件</span><span data-en="">Compute</span></span></span>
-<b><span data-zh="">摩尔线程拟发 MTT S6000 / T1000 / S180 / X500：旗舰训练 GPU、推理 GPU 与专业显卡四线齐发</span><span data-en="">Moore Threads plans MTT S6000, T1000, S180 and X500: flagship training GPU, inference GPU and pro cards</span></b>
-<small><span data-zh="">12-28 晚间自愿性披露：摩尔线程拟在 2026 MUSA 开发者大会发布 MTT S6000（继 S5000 的旗舰 GPU，面向云端大模型训练/推理，可搭智算卡—智算服务器—超节点—智算集群的多层次方案，十万卡级方案以超节点为扩展单元）、MTT T1000（数据中心级 AI 推理 GPU，面向大语言模型、CV、视频生成）、MTT S180（全功能显卡，面向个人智算/创作/娱乐）、MTT X500（高性能专业显卡，面向 CAD/CAE/BIM/端侧推理）。截至公告日只处于客户技术对接与订单需求沟通阶段，尚未形成销售收入，十万卡级方案待商业化验证。</span><span data-en="">In a voluntary disclosure published on the evening of 28 December, Moore Threads said it plans to unveil MTT S6000, T1000, S180 and X500 at its 2026 MUSA developer conference. MTT S6000 is the flagship GPU after S5000 for cloud training and inference, with a hierarchy from cards and servers to supernodes and a 100,000-card-class cluster design; MTT T1000 is a data-centre inference GPU for LLMs, CV and video generation; S180 targets personal AI, creation and entertainment; X500 targets CAD/CAE/BIM and endpoint inference. As of the filing the products are still in customer technical and order discussions, have generated no revenue, and the 100,000-card design awaits commercial validation.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/neutrino-2.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">Fermion Neutrino-2 把 26.4B 推理模型压到 4.8GB：九基准保留 98.8%，M5 16GB 跑 102 tok/s</span><span data-en="">Fermion Neutrino-2 squeezes a 26.4B reasoning model into 4.8GB: 98.8% retention, 102 tok/s on a 16GB M5 Air</span></b>
-<small><span data-zh="">Fermion Research 发布 Neutrino-2：基于 Thinking Machines Inkling-2-Mini（26.4B 循环架构），权重压到 4.80GB（比 19.53GB 官方发布小 4.07×、比 52.14GB BF16 小 10.87×）；作者自报九项基准平均 86.97% vs 88.01%，保留 98.8%，4/9 持平或更高。16GB 无风扇 M5 MacBook Air 配 131MB 投机解码头达 102.1 tok/s（无头 44.4，纯 CPU 17.3）；单张 H100 batch 288 达 2,073 tok/s；Fermion-KV 把 131K 上下文总内存压到 6.3GB。权重为 Fermion Community License 1.1，Collider CLI 为 Apache-2.0。</span><span data-en="">Fermion Research released Neutrino-2, a 26.4B looped reasoning model derived from Thinking Machines’ Inkling-2-Mini and compressed to 4.80GB — 4.07× smaller than the 19.53GB official release and 10.87× smaller than 52.14GB BF16 weights. The authors report 86.97% vs 88.01% across nine benchmarks, 98.8% retention, matching or beating the base on 4 of 9. A fanless 16GB M5 MacBook Air reaches 102.1 tok/s with a 131MB speculative head (44.4 without it, 17.3 on CPU alone); one H100 reaches 2,073 tok/s at batch 288; Fermion-KV fits a 131K context in 6.3GB total RAM. Weights use the Fermion Community License 1.1; the Collider CLI is Apache-2.0.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="news/deepseek-search-image.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-tools"><span data-zh="">工具</span><span data-en="">Tools</span></span></span>
-<b><span data-zh="">DeepSeek Search API 新增图片搜索：支持文搜图、图搜图与局部区域检索</span><span data-en="">DeepSeek Search API adds image search: text-to-image, image-to-image and region search</span></b>
-<small><span data-zh="">DeepSeek 12-25 更新 API 文档，在自研 Search API 中加入图片搜索：同一 POST /v1/tools/search 端点用 type=text_to_image 或 image_to_image 调用，继续使用 Bearer 鉴权。文搜图支持 1–10,000 字符 query 与 1–50 条结果；图搜图支持 URL 或 base64 图片、可选 query 与归一化 region 局部检索，返回原图/临时图链、缩略图、站点、摘要、正文与 rerank_score。</span><span data-en="">DeepSeek updated its API docs on 25 December to add image search to its self-developed Search API: the same POST /v1/tools/search endpoint takes type=text_to_image or image_to_image with Bearer auth. Text-to-image accepts a 1–10,000-character query and 1–50 results; image-to-image takes an image URL or base64, an optional query and a normalised region for local search, returning original/temporary image URLs, thumbnails, site, snippet, content and rerank_score.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/grok-4-8-looped.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">马斯克：Grok 4.8 改用 1.8T 循环模型，3.6T 循环模型已开训</span><span data-en="">Musk: Grok 4.8 switches to a 1.8T looped model as a 3.6T looped model starts training</span></b>
-<small><span data-zh="">马斯克 12-25 在 X 发文称，Grok 4.8 放弃原定 1.7T 非循环方案，改用原计划用于 Grok 4.9 的 1.8T 循环模型（Looped Model）；该模型目前处于强化学习阶段，计划圣诞节后不久至少推出一个测试版。他同时称 3.6T 循环模型已经开始训练，拥有更多不重复训练数据，预计约 20 天完成。xAI 尚未发布模型卡、基准、上下文或 API/开源时间表，1.7T 方案是否保留也未说明。</span><span data-en="">Elon Musk said on X on 25 December that Grok 4.8 has dropped the planned 1.7T unlooped model in favour of the 1.8T looped model originally intended for Grok 4.9; the 1.8T is now in reinforcement learning and at least a beta is planned shortly after Christmas. He also said a 3.6T looped model has begun training with more unique training data and should finish in about 20 days. xAI has published no model card, benchmarks, context length or API/open-source timeline, and has not said whether the 1.7T plan survives.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/ling-3-3-flash.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">蚂蚁 inclusionAI 开源 Ling-3.3-flash：560B 总参 / 25B 激活，1M 上下文</span><span data-en="">Ant inclusionAI open-sources Ling-3.3-flash: 560B total / 25B active with a 1M context</span></b>
-<small><span data-zh="">蚂蚁集团 inclusionAI 12-25 开源 Ling-3.3-flash，官方口径 560B 总参 / 25B 激活（模型表 564B），Hybrid-linear MoE（72 层、63 KDA + 9 CSA、512 routed + 1 shared，每 token 8 专家激活）；原生多模态文本/图像/视频，1M token 上下文，默认开启 thinking，MIT。AA Intelligence Index 41（Ling-3.2-flash 30）；Terminal-Bench-Science 39.0 vs 19.1、HLE Diamond 37.1 vs 18.5、AutomationBench-AA 78.7 vs 64.4、GDP.pdf 38.0 vs 24.8；AA-Omniscience 准确率 31.8%→34.0%、幻觉率 34.7%→20.8%。权重上 Hugging Face 与 ModelScope 官方镜像；SGLang 支持 1M（8×141GB H200/B200 或 4×GB300 TP4），另有 DSpark 草稿模型。</span><span data-en="">Ant Group inclusionAI open-sourced Ling-3.3-flash on 25 December: 560B total / 25B active (the model table sums to 564B), a hybrid-linear MoE with 72 layers, 63 KDA + 9 CSA blocks, 512 routed + 1 shared experts and 8 active experts per token; native text/image/video input, a 1M-token context, thinking on by default and an MIT licence. AA Intelligence Index is 41 versus 30 for Ling-3.2-flash; Terminal-Bench-Science 39.0 vs 19.1, HLE Diamond 37.1 vs 18.5, AutomationBench-AA 78.7 vs 64.4 and GDP.pdf 38.0 vs 24.8; AA-Omniscience accuracy rises from 31.8% to 34.0% while hallucination falls from 34.7% to 20.8%. Weights are on Hugging Face and an official ModelScope mirror; SGLang supports 1M with 8×141GB H200/B200 or 4×GB300 TP4, and a DSpark draft model is included.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/hunyuan-hy4-1-flash-open.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">腾讯混元开源 Hy4.1 flash：220B 总参 / 11.3B 激活，1M 上下文</span><span data-en="">Tencent Hunyuan open-sources Hy4.1 flash: 220B total / 11.3B active, 1M context</span></b>
-<small><span data-zh="">腾讯混元 12-24 正式发布并开源 Hy4.1 flash，权重与推理代码上 Hugging Face、GitHub、ModelScope。模型卡口径总参约 220.26B（含 63.5B Engram 记忆表），每 token 激活约 11.3B 文本参数与 0.43B 视觉参数，支持 1M token 上下文与原生 INT4；官方自报 OSWorld 2.1 74.9、AIME26 92.7、SWE-bench Verified 78.9，沿用 Tencent Hy License，商用范围需按许可原文核对。</span><span data-en="">Tencent Hunyuan formally released and open-sourced Hy4.1 flash on 24 December, with weights and inference code on Hugging Face, GitHub and ModelScope. Its model card sums to about 220.26B parameters including a 63.5B Engram memory table, with about 11.3B text and 0.43B vision parameters active per token, a 1M-token context and native INT4; Tencent reports OSWorld 2.1 74.9, AIME26 92.7 and SWE-bench Verified 78.9. It stays under the Tencent Hy Licence, whose commercial scope needs checking.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="news/claude-projects-messaging.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-tools"><span data-zh="">工具</span><span data-en="">Tools</span></span></span>
-<b><span data-zh="">Claude Projects 可互发消息：一个项目能直接询问并引用另一个项目的回复</span><span data-en="">Claude Projects can message each other: one project can ask another and cite its reply</span></b>
-<small><span data-zh="">Anthropic 12-22 在 Claude 更新日志中上线 Beta 功能：允许一个 Claude 项目给你的其他项目发消息并接收回复，回复中会标注来自哪个项目，请求项目可继续引用该结果；首次给其他项目发消息时会请求授权，提供「Allow once」与「Always allow」，也可在项目设置中关闭该项目的消息接收。目前面向 Claude 应用中的 Pro、Max 与 Ultra 方案 Beta 开放，可能随测试调整。</span><span data-en="">Anthropic added a beta feature to Claude on 22 December: one Claude project can message your other projects and receive a reply; the reply shows which project it came from and the requesting project can use the answer. The first time a project messages another, Claude asks for permission with Allow once and Always allow, and messaging can be turned off for a project in settings. It is beta for Pro, Max and Ultra plans in the Claude apps and may change during testing.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="news/luma-build-beta.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-tools"><span data-zh="">工具</span><span data-en="">Tools</span></span></span>
-<b><span data-zh="">Luma Build 公测：用自然语言在画布上生成、Remix 和串联创意小应用</span><span data-en="">Luma Build beta: generate, remix and chain creative canvas apps in natural language</span></b>
-<small><span data-zh="">Luma AI 12-21 推出 Luma Build 公测：位于 Luma 平台内的创意应用商店/工作台，应用直接打开在用户的画布旁，可查找、Remix、分享或串联（chain）；没有现成工具时可用自然语言描述，由 Luma Agents 生成首个可运行版本；初期应用来自 Luma Dream Lab（Motion Studio、Blockout Buddy 等），社区还出现 Shotroom 色彩灯光、Timeline Editor 剪辑与 Void 分层绘制等应用。早期访问自 12-21 起分波开放，企业工作区由管理员开启 Beta。</span><span data-en="">Luma AI launched Luma Build in beta on 21 December: a creative app store and workspace inside Luma where apps open next to the user’s canvas and can be found, remixed, shared or chained; when a tool does not exist, a plain-language brief lets Luma Agents build a first working version. Initial apps come from Luma Dream Lab (Motion Studio, Blockout Buddy, among others), with community examples such as Shotroom for colour/lighting, Timeline Editor and Void for layered painting. Early access began rolling out in waves on 21 December; enterprise workspaces enable beta via an admin.</span></small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="news/claude-opus-5-6-sonnet-5-6.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-models"><span data-zh="">模型</span><span data-en="">Models</span></span></span>
-<b><span data-zh="">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：编程、视觉与 3D 建模进位，高风险领域加严防护</span><span data-en="">Anthropic releases Claude Opus 5.6 and Sonnet 5.6: stronger coding, vision and 3D builds, tighter safeguards</span></b>
-<small><span data-zh="">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：编码、视觉与 3D 建模进阶，高风险领域加强防护，并更新 Claude 宪章与系统卡。</span><span data-en="">Anthropic releases Claude Opus 5.6 and Sonnet 5.6 with stronger coding, vision and 3D modeling, stricter safeguards in high-risk domains, plus an updated constitution and system card.</span></small>
-</a>
 </div>
-</div></section>
+</div>
+</section>
 <section aria-labelledby="shows-title" class="hm-shows">
 <div class="hm-c container">
 <header class="hm-shows-head">
@@ -366,38 +367,38 @@
 </main>
 <script defer="" src="home-shows-v2.js?v=926dd9099f78"></script>
 <!-- SPECUL:FOOTER:START -->
-<footer class="site-footer foot-single">
-<div class="container foot-line">
-<div class="foot-brand">
-<span class="foot-brand-main">
-<span aria-hidden="true" class="brand-dot"></span>
-<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
-</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
-</div>
-<nav aria-label="Footer site links" class="foot-sites">
-<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
-<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
-</nav>
-<nav aria-label="Legal and privacy" class="foot-legal">
-<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
-<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
-</nav>
-</div>
-</footer>
+  <footer class="site-footer foot-single">
+    <div class="container foot-line">
+      <div class="foot-brand">
+        <span class="foot-brand-main">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
+        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
+      </div>
+      <nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and privacy">
+        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
+        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
+      </nav>
+    </div>
+  </footer>
 <!-- SPECUL:FOOTER:END -->
 <!-- SPECUL:TABBAR:START -->
-<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
-<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
-<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
-<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
-<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
-<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
 </nav>
 <!-- SPECUL:TABBAR:END -->
 <script>

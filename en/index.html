@@ -25,8 +25,8 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="/brand.js?v=bdf305967330"></script>
-<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<script defer="" src="/brand.js?v=5d3638eae868"></script>
+<link href="/brand.css?v=5d3638eae868" rel="stylesheet"/>
 <link href="/home.css?v=438360873fac" rel="stylesheet"/>
 <link href="/home-news.css?v=d2df733e695a" rel="stylesheet"/>
 <script defer="" src="/home-news.js?v=d8ea5eb0453c"></script>
@@ -105,17 +105,107 @@
 <section aria-label="Latest updates and news" class="hm-news-sec" id="latest"><div class="hm-c container">
 <div class="hm-news-toolbar"><div aria-label="Filter news by category" class="hm-news-tabs" role="group">
 <button aria-pressed="true" class="hm-news-tab" data-news-filter="all" type="button">All <span class="hm-news-tab-n">28</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="models" type="button">Models <span class="hm-news-tab-n">14</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="models" type="button">Models <span class="hm-news-tab-n">11</span></button>
 <button aria-pressed="false" class="hm-news-tab" data-news-filter="oss" type="button">OSS <span class="hm-news-tab-n">2</span></button>
 <button aria-pressed="false" class="hm-news-tab" data-news-filter="hardware" type="button">Compute <span class="hm-news-tab-n">3</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="tools" type="button">Tools <span class="hm-news-tab-n">6</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="papers" type="button">Papers <span class="hm-news-tab-n">2</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="tools" type="button">Tools <span class="hm-news-tab-n">4</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="papers" type="button">Papers <span class="hm-news-tab-n">4</span></button>
 </div><a class="hm-news-all" href="/en/updates.html">All updates <span aria-hidden="true">→</span></a></div>
 <div class="hm-news-grid hm-news-grid--dense" data-news-grid="">
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/qwen-image-3-5.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Qwen-Image-3.5 launches with up to 10 reference images, 100+ round edits and native RGBA output</b>
+<small>Alibaba Cloud Model Studio launched Qwen-Image-3.5 on 30 December, unifying text-to-image, image-to-image and multi-turn editing: up to 10 person/product/background/style references per request, box/mask/brush inputs, pixel-level consistency over 100+ edit rounds, native RGBA output and text rendering in dozens of languages.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/qwen-audio-4.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Qwen-Audio-4 family launches: Live full-duplex, TTS and 153-language ASR</b>
+<small>Alibaba launched Qwen-Audio-4 on 30 December: Live is a native full-duplex model that listens while speaking and decides when to interject from pauses, tone and task context; TTS targets multilingual synthesis and voice cloning; ASR covers 153 languages, real-time speaker diarisation and visual-context hints. All three APIs are live on the Qwen platform.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/xiaomi-robotics-2.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Xiaomi-Robotics-2: one weight set handles 200+ open tasks and adapts to new ones with little data</b>
+<small>Xiaomi Robotics released Xiaomi-Robotics-2 on 30 December: one weight set completes 200+ open tasks in unseen scenes without task-specific fine-tuning, covering deformable objects, articulated mechanisms and tool use. Across 96 trials on 48 tasks it reports 78.1% mean progress and 54.2% success; with under 2 hours of data per new task it more than doubles the same-data baselines, and drove 20-hour factory and 25-minute home runs.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/llada3-air-preview.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Ant inclusionAI releases LLaDA3.0-Air-Preview: a 124B-A5.5B MoE vision-language model with Self-Spec decoding</b>
+<small>Ant Group inclusionAI released LLaDA3.0-Air-Preview on Hugging Face under MIT: a 124B-A5.5B hybrid-attention MoE vision-language model built on Ling-3.2-Air, trained with next-token prediction and masked block reconstruction. Self-Spec drafts in parallel with block diffusion and verifies in one AR pass, reporting 3.27× general, 2.44× agent and 2.58× vision-language end-to-end BF16 speedups.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/qwen-code-0-35-0.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Qwen Code v0.35.0 adds opt-in Swarm multi-session orchestration, runtime cleanup and rollbackable skills</b>
+<small>Qwen Code v0.35.0 shipped on 30 December: daemon-first multi-session Swarm orchestration behind a default-off experimental.swarm flag plus a Web Shell panel; searchable/sortable local runtimes with idle cleanup; send-now for queued Managed Agent messages; controlled, auditable, reversible install/rollback for learned SKILL.md drafts; and a read-only daemon log viewer.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/en/news/vllm-omni-torchtpu.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
+<b>vLLM-Omni lands on Cloud TPU: Ironwood backend covers FLUX, Qwen-Image, Wan and LTX-2</b>
+<small>Google and Inferact released vllm-omni-torchtpu 0.34.0 on 30 December, bringing vLLM-Omni image/video pipelines to Cloud TPU v7x (Ironwood) without model-code changes. FLUX, Qwen-Image, Wan and LTX-2 are validated for the diffusion stage, accelerated by Pallas attention kernels, opt-in compilation and up to 8 TPU v7x devices per host via an out-of-tree platform plugin.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/en/news/gigabyte-ai-top-atom-64gb.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
+<b>GIGABYTE AI TOP ATOM 64GB goes on sale: DGX Spark platform with four-unit clustering</b>
+<small>GIGABYTE announced availability of the 64GB unified-memory AI TOP ATOM on 30 December, sharing the compact desktop chassis and NVIDIA DGX Spark platform with the existing 128GB model. The 64GB version offers 1TB/2TB M.2 NVMe PCIe 4.0 SSD options, built-in ConnectX-7 and NVIDIA Sync clustering of up to four units; AI TOP Utility handles model download, inference and local RAG.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="chain" href="/en/news/genius-act-final-rule.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-chain">Chain</span></span>
+<b>GENIUS Act state-supervision final rule takes effect 30 December: state path for issuers up to $10B, 12-month safe harbour</b>
+<small>The U.S. Treasury GENIUS Act final rule was published at 91 FR 88050–88117 and took effect on 30 December: it sets broad-based principles for whether a state stablecoin regime is substantially similar to the federal framework and provides up to a 12-month transitional safe harbour for certain existing state-licensed issuers. Issuers with up to $10 billion in consolidated outstanding issuance may use a state pathway, with the state later certifying substantial similarity to the Stablecoin Certification Review Committee.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/seedworld-1-0-preview.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>ByteDance Seed launches SeedWorld 1.0 Preview: a programmable world model with 4D world, camera and event control</b>
+<small>ByteDance Seed launched SeedWorld on 29 December as a programmable world model: it builds interactive 4D worlds from images, video, sketches or 3D layouts; camera, object motion, event logic and audio are independently controllable via keyboard/mouse, natural language or a coding agent, including bullet-time freeze-and-orbit views. SeedWorld 1.0 Preview opens first to invited enterprise partners with a waitlist.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="demos" href="/en/news/seedworld-programmable-world-demo.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain">Demos</span></span>
+<b>SeedWorld official demos: keyboard roaming, dragged trajectories and bullet time</b>
+<small>The SeedWorld project page collects interactive samples from the 1.0 Preview: keyboard/mouse moves a character while natural language adds actions mid-run, objects can be dragged along paths, the camera can follow new trajectories, and bullet time freezes a moment for orbiting. All demos are official page videos; access remains invite-only.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/flywheel-open-source-agent-teams.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Hindsight AI open-sources Flywheel: an agent team owns a KPI and revises its plan from memory</b>
+<small>Hindsight AI released Flywheel on 29 December under MIT (v0.1.1): users set a business goal and KPIs, a lead agent proposes a plan and metrics with human approval, and the team runs local Claude Code or Codex CLI workers on review cycles. Completed work is reviewed into Hindsight memory and searched on later jobs; the stack includes local Postgres, approval history and 16 ready-made teams, with data local by default but prompts flowing to chosen model providers and connected tools.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/opencode-2-7-0.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>OpenCode v2.7.0 lets Code Mode call internal APIs and folds web fetching into fetch()</b>
+<small>OpenCode v2.7.0 shipped on 29 December: Code Mode scripts can call allowlisted internal routes via fetch("opencode:///api/...") under a new opencode_api permission; standalone webfetch is removed and fetching folds into Code Mode fetch(), still gated by webfetch permission; subagents wait for background work before reporting, compaction checkpoints retain subagents and active jobs, and Desktop improves Markdown tables and footprint.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/en/news/pixelworld-pixel-programming.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>PixelWorld: LLMs write Python to compute RGB pixels, beating diffusion and hybrid baselines on 9 benchmarks</b>
+<small>A CUHK/ByteDance-led team submitted arXiv 2612.47147 on 29 December: PixelWorld is a training-free pixel programming framework in which an LLM writes and executes Python to compute scene dynamics and emit raw RGB frames directly, without physics engines, 3D renderers or diffusion models. With GPT-6.3-Astra it beats all compared diffusion and hybrid baselines on primary metrics across nine physical-video, embodied-video and image benchmarks.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="demos" href="/en/news/pixelworld-official-demo.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain">Demos</span></span>
+<b>PixelWorld official demo: inspect Python-generated physics videos with full code</b>
+<small>The PixelWorld project page hosts an interactive demo gallery grouped by embodied, Physics-IQ, Last Exam, PCVE Edit and PhyGenBench T2V tasks. Each card names the LLM and benchmark, and opens the video alongside the complete generate.py that produced it; an overview video and GitHub repo are also linked.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/en/news/memresidue-agent-memory.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
+<b>MemResidue: risk retained in agent memory propagates across tasks; 18 models, 191 cases show carrier retention raises residue</b>
+<small>arXiv 2612.47006 (submitted 29 December, accepted at ICLR 2027) introduces MemResidue: persistent memory reuses experience across tasks but can also let risk travel through memory updates. Across three-task chains on Answer and Execution tracks, 18 models and 191 cases, formation averages 65.1% (Answer) and 32.6% (Execution); keeping the generated memory carrier raises second-generation residue by 12.2 and 5.8 points respectively. A-MEM, A-MemGuard, Mem0 and SafePrompt are also tested.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/en/news/moore-threads-s180-x500.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
+<b>Moore Threads unveils MTT S180 and X500: 96GB / 192GB VRAM for personal AI and pro graphics</b>
+<small>Moore Threads used MDC 2026 on 29 December to unveil more than ten products, including the MTT S180 full-function card for personal AI, creation and gaming and the MTT X500 professional card for manufacturing CAD/CAE, BIM and edge inference. A voluntary company disclosure confirms both are new products and cautions that they are still in customer technical engagement and order discussions, with no sales revenue yet.</small>
+</a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/minicpm-o-5-5-open-weights.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models">Models</span></span>
 <b>MiniCPM-o 5.5 releases open weights: a 35B-A3B native full-duplex omni-modal agent under Apache-2.0</b>
 <small>ModelBest OpenBMB released MiniCPM-o 5.5 weights and code on Hugging Face / ModelScope on 29 December under Apache-2.0: a 35B-A3B MoE with a 262,144 context, natively full-duplex audio-visual input, speech output, thinking and tool calls. OmniAgent-Flow puts continuous audio-visual input, speech, reasoning and tool calls on one timeline; DuFlex customises interaction and LES 2.0 accelerates on-device use. Weights ship as BF16 (about 71.9GB), GGUF, GPTQ, AWQ and a vision-only DSpark build; the official real-time duplex tool-calling guide uses 2×H100 80GB. Vendor-reported scores include OmniStreamingEval 76.6, FDB v3 60.0, OmniPro 38.5 and OmniInteract 54.4, and its comparison table shows it is not first on every item; vLLM-Omni and SGLang-Omni both claim day-0 support.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/llada3-live.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>LLaDA3.0-Live goes open source: a 7.9B MoE speech model that listens while speaking and delegates to agents</b>
+<small>Ant Group inclusionAI released LLaDA3.0-Live on 28 December through its official blog, arXiv 2612.44721 and Hugging Face / ModelScope: Chinese-English full-duplex speech-to-speech. A streaming encoder turns each 400ms chunk of 16kHz mono audio into five embeddings for a 7.9B MoE Thinker (1.3B active per token) that decides whether to listen, stay silent, answer or acknowledge, while a Talker streams 24kHz speech in 80ms frames (about 10ms first frame). It can delegate search, computer-use and desktop-agent tasks asynchronously while continuing the conversation; the Thinker combines autoregressive and block-diffusion objectives for self-speculative decoding (vendor-reported 2.63 tokens per forward). Vendor-reported results include 94.3 on Conv Dynamics and 53.0% Pass@1 on FDB v3, with 600ms interruption stop and 990ms resume in FDB v1.5. Inference code and Thinker weights are Apache-2.0; third-party reports say the Talker speech-synthesizer weights have no separately stated licence.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/dt-ocr-1-0.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Ant Digital open-sources DT-OCR-1.0: a 0.8B document parser for text, formulas and tables in Markdown</b>
+<small>Ant Digital open-sourced DT-OCR-1.0 on 28 December under Apache-2.0 on GitHub (ant-research/DT-OCR) and Hugging Face (inclusionAI/DT-OCR-1.0): a 0.8B recognition model fine-tuned from Qwen3.5, paired with PP-DocLayoutV4 layout detection/classification, assembled in reading order into Markdown (LaTeX formulas, tables as OTSL→HTML) or JSON with coordinates; supports multi-page PDF and PNG/JPEG/WebP/BMP/TIFF. The authors report 97.83 on OmniDocBench v1.6 (1,651 pages), first among models compared in the README, and 94.07 on Real5-OmniDocBench, second of 18; one A800 at concurrency 160 reaches 4.09 pages/s, or 6.77 pages/s with HPS. Training data, full parameter details and a technical report are not yet fully public.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/tinyasr-apache.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models">Models</span></span>
@@ -148,29 +238,9 @@
 <small>Moore Threads formally launched the four product lines flagged in its 28 December filing at MDC 2026 in Beijing on 29 December and disclosed system specifications: flagship GPU MTT S6000 natively supports FP4–FP64, with vendor claims of 3× S5000 AI compute, 2.7× memory bandwidth, 1.8× memory capacity, 1.7× interconnect bandwidth and 1.5× energy efficiency; SGX6000H holds 16 chips and 2.3TB of memory with 5× the training performance of SGX5000; C256 connects 256 S6000 chips in one full-mesh layer with 8,192 copper cables and 37TB unified memory, and the vendor claims 106% of an unnamed international flagship supernode’s throughput on Kimi K3.1 Pro training; the KUAE 3.0 100,000-card design claims 240 EFLOPS, 25PB memory, 350PB storage and 95%+ projected stability. Inference brings MTT T1000 (PCIe, native FP4) and C32 (32 cards, 28 PFLOPS, 6TB memory); S180 has 96GB, 920 TFLOPS dense AI and 57.6 TFLOPS rendering; MUSA 6 claims compatibility with the top 500 CUDA open-source projects and over 1 million developers, alongside the all-domestic “Lushan” initiative.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="chain" href="/en/news/allium-agent-payments-q3.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain">chain</span></span>
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain">Chain</span></span>
 <b>Allium: 68.3M stablecoin agent payments in Q3, but average ticket falls to ~$0.054 and counts include noise</b>
 <small>Allium’s Q3 report, published on 28 December and circulated by Jay Yu and others on 29 December, counted about 68.3 million AI-agent-related stablecoin payments, more than three times Q1’s roughly 13.4 million; active agent wallets exceeded 38,000 and peaked near 52,000 in August; the average ticket fell from $0.23 in Q1 to $0.054, pointing to fragmented, high-frequency micropayments rather than large settlements. Base led with 20.43 million payments, ahead of BNB Chain (8.79M), Polygon (7.53M) and Solana (3.9M); USDC remained the main unit. The report warns that counts include internal transfers, grid bots and failed transactions and are not equivalent to verified real purchases by AI agents.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/magi-2-open-weights.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Sand.ai open-sources MAGI-2: a 482B MoE audio-video model with ~27B active and 16-step CFG-free 720p generation</b>
-<small>Sand.ai published MAGI-2 weights on GitHub and Hugging Face on the evening of 28 December: a 482B-parameter, ~27B-active single model that jointly generates video and synchronised stereo audio. The README lists 540p/720p at 12.5/25fps and 44.1kHz stereo, text-, image- and reference-to-video inputs, and 16-step CFG-free sampling; BF16 weights are about 965GB and official inference needs eight GPUs with at least 240GB memory each. The weights use the non-commercial MAGI-2 License, not an OSI licence.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/en/news/llverim-lean4.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
-<b>Mistral Formal open-sources LLVeriM: executable formal semantics for LLVM IR in Lean 4</b>
-<small>Mistral Formal published LLVeriM on GitHub under Apache-2.0 (last push 23 December, technical press coverage 29 December): executable formal LLVM IR semantics in Lean 4 for end-to-end Lean verification of LLVM optimisations. Its first public tool, LLVM2Lean 0.4.1, is still work in progress — the README lists 49 known wrong answers and about 30 false undefined-behaviour reports, says the semantics are incomplete, does not claim equivalence with Vellvm on all fragments, and a failure does not imply arbitrary LLVM IR behaviour; it is not accepting PRs yet but welcomes issues.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/llada3-live.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>LLaDA3.0-Live goes open source: a 7.9B MoE speech model that listens while speaking and delegates to agents</b>
-<small>Ant Group inclusionAI released LLaDA3.0-Live on 28 December through its official blog, arXiv 2612.44721 and Hugging Face / ModelScope: Chinese-English full-duplex speech-to-speech. A streaming encoder turns each 400ms chunk of 16kHz mono audio into five embeddings for a 7.9B MoE Thinker (1.3B active per token) that decides whether to listen, stay silent, answer or acknowledge, while a Talker streams 24kHz speech in 80ms frames (about 10ms first frame). It can delegate search, computer-use and desktop-agent tasks asynchronously while continuing the conversation; the Thinker combines autoregressive and block-diffusion objectives for self-speculative decoding (vendor-reported 2.63 tokens per forward). Vendor-reported results include 94.3 on Conv Dynamics and 53.0% Pass@1 on FDB v3, with 600ms interruption stop and 990ms resume in FDB v1.5. Inference code and Thinker weights are Apache-2.0; third-party reports say the Talker speech-synthesizer weights have no separately stated licence.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/dt-ocr-1-0.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Ant Digital open-sources DT-OCR-1.0: a 0.8B document parser for text, formulas and tables in Markdown</b>
-<small>Ant Digital open-sourced DT-OCR-1.0 on 28 December under Apache-2.0 on GitHub (ant-research/DT-OCR) and Hugging Face (inclusionAI/DT-OCR-1.0): a 0.8B recognition model fine-tuned from Qwen3.5, paired with PP-DocLayoutV4 layout detection/classification, assembled in reading order into Markdown (LaTeX formulas, tables as OTSL→HTML) or JSON with coordinates; supports multi-page PDF and PNG/JPEG/WebP/BMP/TIFF. The authors report 97.83 on OmniDocBench v1.6 (1,651 pages), first among models compared in the README, and 94.07 on Real5-OmniDocBench, second of 18; one A800 at concurrency 160 reaches 4.09 pages/s, or 6.77 pages/s with HPS. Training data, full parameter details and a technical report are not yet fully public.</small>
 </a>
 <a class="hm-news-card hm-news-card--dense" data-site="papers" href="/en/news/llada3-live-arxiv.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
@@ -182,78 +252,9 @@
 <b>Paper: Reelvolve lets code-video agents recursively self-evolve, +7.1% / +6.0% with MiniMax H3 / Seedance 2.5</b>
 <small>arXiv 2612.45391, submitted on 28 December, “Reelvolve: Recursively Self-Evolving Code-Video Agents”, studies under-following and over-following in code-video agents: 3D code stages scenes and renders proxy videos to guide video models, but the video may drift from interaction timing or copy the crude proxy look. Reelvolve upgrades code from per-scene intent to controlled experiments and reusable production strategies; inside a hierarchical program-evolution space the agent uses experimental evidence to choose revision granularity (instructions, reusable tools or workflows) and keeps validated know-how through dual program-and-knowledge inheritance, alongside a new CVRSI-Bench. The authors report overall scores 7.1% above the initial agent with MiniMax H3 and 6.0% above it with Seedance 2.5.</small>
 </a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/duo-1-2.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Ant inclusionAI open-sources Duo 1.2: a full-duplex audio-video world model with 154.1GB base weights and a 2.8GB 4-step distill</b>
-<small>inclusionAI updated Duo to v1.2 on 28 December: a full-duplex audio-video world model for real-time two-way interaction, covering video generation, interleaved visual question answering and live responses, with an official three-hour continuous demo showing long-horizon consistency. The causal base weighs 154.1GB, the four-step distill 2.8GB and the FP8 version about 47GB. Code is Apache-2.0; weights use the MiniMax H3 Community License, excluding the EU, UK, South Korea and United States, with separate permission above the licence’s large-company revenue threshold. On 29 December the GitHub table still marks distill as Coming soon although Hugging Face weights are accessible.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/dexmal-dm1-flash.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Dexmal open-sources DM1-Flash: a 5.4B robot foundation model under Apache-2.0 that runs on one RTX 4090</b>
-<small>Dexmal open-sourced DM1-Flash on 28 December: a 5.4B general robot foundation model (5,399,509,568 parameters on Hugging Face, built on Qwen3.5-4B) with weights and OpenDM runtime code under Apache-2.0. BF16 is about 10.8GB and the Hugging Face download about 21.6GB; Dexmal says one 24GB RTX 4090 runs it, with Thinking and Non-Thinking modes. The authors report 62.92% zero-shot success with Thinking and 54.87% with default Non-Thinking on 534 real-world trials across 178 tasks, and 51.1% mean across 78 tasks and eight embodiments; SFT code is not yet released.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/tencent-hunyuan-hypa.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>Tencent Hunyuan unveils Hypa: a physical-world agent that reuses five Claude Code/Codex interfaces and lifts simulated success from 34.0% to 64.7%</b>
-<small>Tencent Hunyuan released Hy4-Hypa on 28 December: built on Hy4 Base, trained with 300k general agent trajectories plus 100k robot-operation trajectories, and reusing the shell-style Claude Code/Codex agent harness through only five interfaces — /spec, /status, /observe, /act and /finish — without privileged camera poses, joint angles or success labels. Hunyuan reports RoboDojo and RoboTwin 2.0 C2R average success rising from 34.0% to 64.7%, token use down 66%, and RoboCasa365 unseen kitchen tasks from 23% to 46%; real-robot validation and an open runtime are next.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/aws-bedrock-managed-agents-openai.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>AWS launches Amazon Bedrock Managed Agents for OpenAI preview: a managed Codex harness on Bedrock</b>
-<small>AWS launched Amazon Bedrock Managed Agents for OpenAI (BMA) in preview on 28 December. It runs OpenAI’s Codex harness as a managed capability on Amazon Bedrock, with an API following OpenAI’s Agents API: AWS runs the agent loop, session state and compaction, subagent orchestration, skills and tool coordination, while tool execution stays in a customer-controlled environment (self-hosted or AgentCore Runtime) over an outbound exec server. It supports local MCP and AgentCore gateway, IAM/SigV4/CloudTrail, VPC/subnet security groups and CloudWatch log forwarding.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/en/news/sk-hynix-hbm4e-mass-production.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>SK hynix starts HBM4E mass production: 8-high 32GB, over 16Gbps per pin and 20% better power efficiency than HBM4</b>
-<small>SK hynix announced on 27 December that it completed HBM4E development and began early mass production. The first product is 8-high 32GB (eight 32Gb DRAM dies), with over 16Gbps per pin and more than 20% better power efficiency than HBM4, using 32Gb 1c DRAM, a 12nm base die and Advanced MR-MUF packaging. SK hynix says a 12-high 48GB version was sampled in June while the 8-high version was pulled forward for customer qualification; customers, pricing, volume and yield were not disclosed.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/en/news/moore-threads-mtt-2026.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>Moore Threads plans MTT S6000, T1000, S180 and X500: flagship training GPU, inference GPU and pro cards</b>
-<small>In a voluntary disclosure published on the evening of 28 December, Moore Threads said it plans to unveil MTT S6000, T1000, S180 and X500 at its 2026 MUSA developer conference. MTT S6000 is the flagship GPU after S5000 for cloud training and inference, with a hierarchy from cards and servers to supernodes and a 100,000-card-class cluster design; MTT T1000 is a data-centre inference GPU for LLMs, CV and video generation; S180 targets personal AI, creation and entertainment; X500 targets CAD/CAE/BIM and endpoint inference. As of the filing the products are still in customer technical and order discussions, have generated no revenue, and the 100,000-card design awaits commercial validation.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/neutrino-2.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-27</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Fermion Neutrino-2 squeezes a 26.4B reasoning model into 4.8GB: 98.8% retention, 102 tok/s on a 16GB M5 Air</b>
-<small>Fermion Research released Neutrino-2, a 26.4B looped reasoning model derived from Thinking Machines’ Inkling-2-Mini and compressed to 4.80GB — 4.07× smaller than the 19.53GB official release and 10.87× smaller than 52.14GB BF16 weights. The authors report 86.97% vs 88.01% across nine benchmarks, 98.8% retention, matching or beating the base on 4 of 9. A fanless 16GB M5 MacBook Air reaches 102.1 tok/s with a 131MB speculative head (44.4 without it, 17.3 on CPU alone); one H100 reaches 2,073 tok/s at batch 288; Fermion-KV fits a 131K context in 6.3GB total RAM. Weights use the Fermion Community License 1.1; the Collider CLI is Apache-2.0.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/deepseek-search-image.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>DeepSeek Search API adds image search: text-to-image, image-to-image and region search</b>
-<small>DeepSeek updated its API docs on 25 December to add image search to its self-developed Search API: the same POST /v1/tools/search endpoint takes type=text_to_image or image_to_image with Bearer auth. Text-to-image accepts a 1–10,000-character query and 1–50 results; image-to-image takes an image URL or base64, an optional query and a normalised region for local search, returning original/temporary image URLs, thumbnails, site, snippet, content and rerank_score.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/grok-4-8-looped.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Musk: Grok 4.8 switches to a 1.8T looped model as a 3.6T looped model starts training</b>
-<small>Elon Musk said on X on 25 December that Grok 4.8 has dropped the planned 1.7T unlooped model in favour of the 1.8T looped model originally intended for Grok 4.9; the 1.8T is now in reinforcement learning and at least a beta is planned shortly after Christmas. He also said a 3.6T looped model has begun training with more unique training data and should finish in about 20 days. xAI has published no model card, benchmarks, context length or API/open-source timeline, and has not said whether the 1.7T plan survives.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/ling-3-3-flash.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-25</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Ant inclusionAI open-sources Ling-3.3-flash: 560B total / 25B active with a 1M context</b>
-<small>Ant Group inclusionAI open-sourced Ling-3.3-flash on 25 December: 560B total / 25B active (the model table sums to 564B), a hybrid-linear MoE with 72 layers, 63 KDA + 9 CSA blocks, 512 routed + 1 shared experts and 8 active experts per token; native text/image/video input, a 1M-token context, thinking on by default and an MIT licence. AA Intelligence Index is 41 versus 30 for Ling-3.2-flash; Terminal-Bench-Science 39.0 vs 19.1, HLE Diamond 37.1 vs 18.5, AutomationBench-AA 78.7 vs 64.4 and GDP.pdf 38.0 vs 24.8; AA-Omniscience accuracy rises from 31.8% to 34.0% while hallucination falls from 34.7% to 20.8%. Weights are on Hugging Face and an official ModelScope mirror; SGLang supports 1M with 8×141GB H200/B200 or 4×GB300 TP4, and a DSpark draft model is included.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/hunyuan-hy4-1-flash-open.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Tencent Hunyuan open-sources Hy4.1 flash: 220B total / 11.3B active, 1M context</b>
-<small>Tencent Hunyuan formally released and open-sourced Hy4.1 flash on 24 December, with weights and inference code on Hugging Face, GitHub and ModelScope. Its model card sums to about 220.26B parameters including a 63.5B Engram memory table, with about 11.3B text and 0.43B vision parameters active per token, a 1M-token context and native INT4; Tencent reports OSWorld 2.1 74.9, AIME26 92.7 and SWE-bench Verified 78.9. It stays under the Tencent Hy Licence, whose commercial scope needs checking.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/claude-projects-messaging.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-22</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>Claude Projects can message each other: one project can ask another and cite its reply</b>
-<small>Anthropic added a beta feature to Claude on 22 December: one Claude project can message your other projects and receive a reply; the reply shows which project it came from and the requesting project can use the answer. The first time a project messages another, Claude asks for permission with Allow once and Always allow, and messaging can be turned off for a project in settings. It is beta for Pro, Max and Ultra plans in the Claude apps and may change during testing.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/luma-build-beta.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>Luma Build beta: generate, remix and chain creative canvas apps in natural language</b>
-<small>Luma AI launched Luma Build in beta on 21 December: a creative app store and workspace inside Luma where apps open next to the user’s canvas and can be found, remixed, shared or chained; when a tool does not exist, a plain-language brief lets Luma Agents build a first working version. Initial apps come from Luma Dream Lab (Motion Studio, Blockout Buddy, among others), with community examples such as Shotroom for colour/lighting, Timeline Editor and Void for layered painting. Early access began rolling out in waves on 21 December; enterprise workspaces enable beta via an admin.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/claude-opus-5-6-sonnet-5-6.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-21</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Anthropic releases Claude Opus 5.6 and Sonnet 5.6: stronger coding, vision and 3D builds, tighter safeguards</b>
-<small>Anthropic releases Claude Opus 5.6 and Sonnet 5.6 with stronger coding, vision and 3D modeling, stricter safeguards in high-risk domains, plus an updated constitution and system card.</small>
-</a>
 </div>
-</div></section>
+</div>
+</section>
 <section aria-labelledby="shows-title" class="hm-shows">
 <div class="hm-c container">
 <header class="hm-shows-head">
@@ -296,13 +297,13 @@
 <section aria-labelledby="harness-spot-title" class="bench-spot harness-spot" data-scope="outer">
 <div class="bs-inner">
 <div class="qs-inner">
-<a aria-label="打开 Agent Harness 四维综合判定交互大图" class="qs-figure" href="https://tools.specul.com/harness/"><img alt="12 个 Agent Harness 四维综合判定气泡散点图" decoding="async" height="720" loading="eager" src="https://tools.specul.com/assets/harness-overview-dark.png" width="1320"/><span class="qs-zoom">点击查看交互大图 →</span></a>
+<a aria-label="Open the Agent Harness four-dimension composite interactive chart" class="qs-figure" href="https://tools.specul.com/en/harness/"><img alt="Bubble scatter chart of 12 Agent Harness options across four dimensions" decoding="async" height="720" loading="eager" src="https://tools.specul.com/assets/harness-overview-en-dark.png" width="1320"/><span class="qs-zoom">Open the interactive chart →</span></a>
 <div class="qs-copy">
-<span class="bs-kicker">Agent Harness · 四维综合判定 · tools.specul.com/harness/</span>
-<h2 id="harness-spot-title">Agent Harness，怎么选？</h2>
-<p class="qs-lead">一张气泡散点图看清 12 个 Harness 候选的能力、成本、速度与数据覆盖度：只用可再发布的第三方公开数据，权重公开、可复算。</p>
-<ul class="qs-points"><li><b>只用第三方公开数据</b>：3 个 Apache-2.0 来源（HF Harness Leaderboard v0.1.24、Terminal-Bench 2.1 / 4.1 官方榜），权重 0.4 / 0.4 / 0.2，缺失按可用权重归一，不造数据</li><li><b>四个维度一张图</b>：纵轴能力指数（95% CI）、横轴单次 trial 成本、气泡大小 = 速度、颜色 = 覆盖度（80% / 100%）；浅紫 = 优先区，虚线十字 = 中位数</li><li><b>点开看大图</b>：12 个候选的精确数值、来源与许可能查，加权方法与 8 维对照矩阵、16 份 Harness 档案都在同一页</li></ul>
-<p class="bs-foot"><a class="qs-btn" href="https://tools.specul.com/harness/">打开交互大图 →</a><a href="https://tools.specul.com/harness/#third-party">方法与来源 →</a></p>
+<span class="bs-kicker">Agent Harness · Four-dimension composite · tools.specul.com/en/harness/</span>
+<h2 id="harness-spot-title">Which Agent Harness should you pick?</h2>
+<p class="qs-lead">One bubble scatter chart shows capability, cost, speed and data coverage for 12 harness candidates: built only on redistributable third-party public data, with weights published and reproducible.</p>
+<ul class="qs-points"><li><b>Third-party public data only</b>: 3 Apache-2.0 sources (HF Harness Leaderboard v0.1.24, official Terminal-Bench 2.1 / 4.1 leaderboards), weights 0.4 / 0.4 / 0.2, missing values normalised by available weights; no invented data</li><li><b>Four dimensions in one chart</b>: y-axis capability index (95% CI), x-axis cost per trial, bubble size = speed, colour = coverage (80% / 100%); light purple = priority zone, dashed crosshair = median</li><li><b>Open the chart</b>: exact values, sources and licences for all 12 candidates, plus the weighting method, 8-dimension matrix and 16 harness profiles on one page</li></ul>
+<p class="bs-foot"><a class="qs-btn" href="https://tools.specul.com/en/harness/">Open the interactive chart →</a><a href="https://tools.specul.com/en/harness/#third-party">Method and sources →</a></p>
 </div>
 </div>
 </div>

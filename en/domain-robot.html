@@ -5,22 +5,24 @@
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Robotics and embodied AI: make one action repeatable first…</title>
-<meta content="The humanoid in the video folds laundry. Yours cannot put a block in a box without retuning. A robot is not one large model; body, sensors, control…" name="description"/>
+<meta content="Specul field guide to robotics and embodied AI: make one action repeatable with perception, control and evaluation loops." name="description"/>
 <link href="https://specul.com/en/domain-robot.html" rel="canonical"/>
 <link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
 <meta content="article" property="og:type"/>
 <meta content="Specul" property="og:site_name"/>
 <meta content="https://specul.com/en/domain-robot.html" property="og:url"/>
 <meta content="Robotics and embodied AI: make one action repeatable first…" property="og:title"/>
-<meta content="The humanoid in the video folds laundry. Yours cannot put a block in a box without retuning. A robot is not one large model; body, sensors, control…" property="og:description"/>
+<meta content="Specul field guide to robotics and embodied AI: make one action repeatable with perception, control and evaluation loops." property="og:description"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script defer="" src="/brand.js?v=bdf305967330"></script>
-<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=5d3638eae868"></script>
+<link href="/brand.css?v=5d3638eae868" rel="stylesheet"/>
 <link href="/site.css?v=0dcd60686930" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人与具身：先跑通一个能重复的动作","description":"The humanoid in the video folds laundry. Yours cannot put a block in a box without retuning. A robot is not one large model; body, sensors, control…","url":"https://specul.com/en/domain-robot.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人与具身：先跑通一个能重复的动作","description":"Specul field guide to robotics and embodied AI: make one action repeatable with perception, control and evaluation loops.","url":"https://specul.com/en/domain-robot.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
 <link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
-<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Robotics and embodied AI: make one action repeatable first…" name="twitter:title"/><meta content="The humanoid in the video folds laundry. Yours cannot put a block in a box without retuning. A robot is not one large model; body, sensors, control…" name="twitter:description"/><link href="https://specul.com/domain-robot.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/domain-robot.html" hreflang="en" rel="alternate"/><link href="https://specul.com/domain-robot.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="Specul field guide to robotics and embodied AI: make one action repeatable with perception, control and evaluation loops." name="twitter:description"/>
+</head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
 <!-- SPECUL:HEADER:START -->
@@ -96,27 +98,26 @@
 </nav>
 <p class="kicker">Field guide · Robotics &amp; embodied AI</p>
 <h1>Robotics and embodied AI: make one action repeatable first</h1>
-<figure class="cx cx-flow" id="w-06-domain-robot-layers" data-cx="w-06-domain-robot-layers" data-cx-kind="flow">
-<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<figure class="cx cx-flow" data-cx="w-06-domain-robot-layers" data-cx-kind="flow" id="w-06-domain-robot-layers">
+<figcaption class="cx-cap"><span class="cx-tag">Decision flow</span><b class="cx-title">5 layers to read this page: from judgement to action</b><span class="cx-meta">Layers merge the page’s numbered h2 sections; titles are verbatim</span></figcaption>
 <div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">01</span>
-  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>把四层拆开，不要混成一个「机器人模型」</span><span data-en>Separate four layers instead of one “robot model”</span></span>
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-k">Layer 1</span><span class="cx-step-t">Separate four layers instead of one “robot model”</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">02</span>
-  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>本体：先选任务，不要先选人形 → 传感器与时序：先问「什么时候拍的」，再问「看到了什么」</span><span data-en>Body: choose the task before the humanoid → Sensors and timing: ask “when was this captured” before “what is in it”</span></span>
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-k">Layer 2</span><span class="cx-step-t">Body: choose the task before the humanoid → Sensors and timing: ask “when was this captured” before “what is in it”</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">03</span>
-  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>控制与中间件：实时性不是「跑得快」，是「每次都在截止时间前」 → 模型与策略：VLA 是接口，不是魔法</span><span data-en>Control and middleware: real time means meeting every deadline, not running fast → Models and policies: VLA is an interface, not magic</span></span>
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-k">Layer 3</span><span class="cx-step-t">Control and middleware: real time means meeting every deadline, not running fast → Models and policies: VLA is an interface, not magic</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">04</span>
-  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>仿真与评测：先证明「会失败」，再证明「能成功」</span><span data-en>Simulation and evaluation: prove it can fail before proving it can succeed</span></span>
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-k">Layer 4</span><span class="cx-step-t">Simulation and evaluation: prove it can fail before proving it can succeed</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">05</span>
-  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>安全与合规：标准是底线，风险评估才是起点 → 最小落地路径</span><span data-en>Safety and compliance: standards are a floor, risk assessment is the start → A minimum path to deployment</span></span>
+<span aria-hidden="true" class="cx-step-n">05</span>
+<span class="cx-step-k">Layer 5</span><span class="cx-step-t">Safety and compliance: standards are a floor, risk assessment is the start → A minimum path to deployment</span>
 </li></ol></div>
-<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>把四层拆开，不要混成一个「机器人模型」</span><span data-en>Separate four layers instead of one “robot model”</span></td></tr><tr><th scope="row">2</th><td><span data-zh>本体：先选任务，不要先选人形 → 传感器与时序：先问「什么时候拍的」，再问「看到了什么」</span><span data-en>Body: choose the task before the humanoid → Sensors and timing: ask “when was this captured” before “what is in it”</span></td></tr><tr><th scope="row">3</th><td><span data-zh>控制与中间件：实时性不是「跑得快」，是「每次都在截止时间前」 → 模型与策略：VLA 是接口，不是魔法</span><span data-en>Control and middleware: real time means meeting every deadline, not running fast → Models and policies: VLA is an interface, not magic</span></td></tr><tr><th scope="row">4</th><td><span data-zh>仿真与评测：先证明「会失败」，再证明「能成功」</span><span data-en>Simulation and evaluation: prove it can fail before proving it can succeed</span></td></tr><tr><th scope="row">5</th><td><span data-zh>安全与合规：标准是底线，风险评估才是起点 → 最小落地路径</span><span data-en>Safety and compliance: standards are a floor, risk assessment is the start → A minimum path to deployment</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+<details class="cx-data"><summary>View data table</summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col">Step</th><th scope="col">What</th></tr></thead><tbody><tr><th scope="row">1</th><td>Separate four layers instead of one “robot model”</td></tr><tr><th scope="row">2</th><td>Body: choose the task before the humanoid → Sensors and timing: ask “when was this captured” before “what is in it”</td></tr><tr><th scope="row">3</th><td>Control and middleware: real time means meeting every deadline, not running fast → Models and policies: VLA is an interface, not magic</td></tr><tr><th scope="row">4</th><td>Simulation and evaluation: prove it can fail before proving it can succeed</td></tr><tr><th scope="row">5</th><td>Safety and compliance: standards are a floor, risk assessment is the start → A minimum path to deployment</td></tr></tbody></table></div></details><p class="cx-note">Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</p>
 </figure>
-
 <p class="domain-lead">The humanoid in the video folds laundry. Yours cannot put a block in a box without retuning. A robot is not one large model; body, sensors, control stack, policy, simulation and evaluation work together. Make one action repeat 100 times in the real world before talking about humanoids or generality.</p>
 <p class="domain-meta domain-advance">Go deeper: <a href="/en/hubs/">topic hubs</a> → <a href="/en/playbooks/">task playbooks</a> → <a href="/en/comparisons/">comparison tables</a> → <a href="/en/deep-reads/">deep reads</a></p>
 <p class="domain-readmeta">

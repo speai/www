@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=5d3638eae868"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>LLaDA3.0-Air-Preview：124B-A5.5B MoE 与 Self-Spec · Specul</title>
+<meta content="蚂蚁集团 inclusionAI 12-30 在 Hugging Face 放出 LLaDA3.0-Air-Preview（MIT）：基于 Ling-3.2-Air 的 124B-A5.5B 混合注意力 MoE 视觉语言模型，联合 next-token 与 masked block reconstr" name="description"/>
+<link href="https://specul.com/news/llada3-air-preview.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/llada3-air-preview.html" property="og:url"/>
+<meta content="蚂蚁 inclusionAI 开放 LLaDA3.0-Air-Preview：124B-A5.5B MoE 视觉语言模型，Self-Spec 解码" property="og:title"/>
+<meta content="蚂蚁集团 inclusionAI 12-30 在 Hugging Face 放出 LLaDA3.0-Air-Preview（MIT）：基于 Ling-3.2-Air 的 124B-A5.5B 混合注意力 MoE 视觉语言模型，联合 next-token 与 masked block reconstruction 训练；Self-Spec 用块扩散并行草稿 + 单次 AR 校验，官方称 BF16 同模型下通用任务端到端加速 3.27×、Agent 2.44×、视觉语言 2.58×。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=5d3638eae868" rel="stylesheet"/>
+<link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "LLaDA3.0-Air-Preview：124B-A5.5B MoE 与 Self-Spec · Specul", "description": "蚂蚁集团 inclusionAI 12-30 在 Hugging Face 放出 LLaDA3.0-Air-Preview（MIT）：基于 Ling-3.2-Air 的 124B-A5.5B 混合注意力 MoE 视觉语言模型，联合 next-token 与 masked block reconstr", "url": "https://specul.com/news/llada3-air-preview.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/llada3-air-preview.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/llada3-air-preview.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/llada3-air-preview.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/llada3-air-preview.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-30</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">蚂蚁 inclusionAI 开放 LLaDA3.0-Air-Preview：124B-A5.5B MoE 视觉语言模型，Self-Spec 解码</span><span data-en="">Ant inclusionAI releases LLaDA3.0-Air-Preview: a 124B-A5.5B MoE vision-language model with Self-Spec decoding</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="llada3-air-preview">
+<div class="u26-meta"><span class="u26-badge">2026-12-30</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">蚂蚁集团 inclusionAI 12-30 在 Hugging Face 放出 LLaDA3.0-Air-Preview（MIT）：基于 Ling-3.2-Air 的 124B-A5.5B 混合注意力 MoE 视觉语言模型，联合 next-token 与 masked block reconstruction 训练；Self-Spec 用块扩散并行草稿 + 单次 AR 校验，官方称 BF16 同模型下通用任务端到端加速 3.27×、Agent 2.44×、视觉语言 2.58×。</span><span data-en="">Ant Group inclusionAI released LLaDA3.0-Air-Preview on Hugging Face under MIT: a 124B-A5.5B hybrid-attention MoE vision-language model built on Ling-3.2-Air, trained with next-token prediction and masked block reconstruction. Self-Spec drafts in parallel with block diffusion and verifies in one AR pass, reporting 3.27× general, 2.44× agent and 2.58× vision-language end-to-end BF16 speedups.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">架构 / architecture</span><span data-en="">Architecture</span></dt><dd><span data-zh="">124B 总参、A5.5B 激活的 MoE，基于 Ling-3.2-Air，采用 KDA + Gated MLA 混合注意力。</span><span data-en="">124B total / 5.5B active MoE built on Ling-3.2-Air with KDA + Gated MLA hybrid attention.</span></dd><dt><span data-zh="">训练 / training</span><span data-en="">Training</span></dt><dd><span data-zh="">继续训练阶段联合优化 next-token prediction 与 masked block reconstruction。</span><span data-en="">Continued training jointly optimises next-token prediction and masked block reconstruction.</span></dd><dt><span data-zh="">Self-Spec</span><span data-en="">Self-Spec</span></dt><dd><span data-zh="">块扩散并行草稿 token，再用单次自回归前向校验，无需独立草稿模型。</span><span data-en="">Block diffusion drafts tokens in parallel and a single autoregressive pass verifies them, with no separate draft model.</span></dd><dt><span data-zh="">加速 / speedups</span><span data-en="">Speedups</span></dt><dd><span data-zh="">官方同模型 BF16 对比：通用 3.27×、Agent 2.44×、视觉语言 2.58× 端到端加速。</span><span data-en="">Vendor BF16 same-model comparison: 3.27× general, 2.44× agentic and 2.58× vision-language end-to-end speedups.</span></dd><dt><span data-zh="">能力分数 / scores</span><span data-en="">Scores</span></dt><dd><span data-zh="">官方自报 AIME 2026 93.33、GPQA Diamond 86.11、Terminal-Bench 2.1 73.03、OmniDocBench 1.5 90.82。</span><span data-en="">Vendor-reported scores: AIME 2026 93.33, GPQA Diamond 86.11, Terminal-Bench 2.1 73.03, OmniDocBench 1.5 90.82.</span></dd><dt><span data-zh="">运行 / serving</span><span data-en="">Serving</span></dt><dd><span data-zh="">模型卡给出 SGLang 分支与 4×BF16 GPU 配置，完整快照约 233 GiB；支持 262,144 原生上下文与可选 4× YaRN 扩到 1M。</span><span data-en="">Model card provides an SGLang branch and 4×BF16 GPU recipe; full snapshot about 233 GiB; 262,144 native context with optional 4× YaRN to 1M.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把扩散式并行草稿与 MoE 视觉语言模型合在可下载权重里，MIT 许可且给出 SGLang 配方；对想评估非纯 AR 解码加速与 Agent/文档视觉任务的团队，是可复现的起点。</span><span data-en="">It combines diffusion-style parallel drafting with an MoE vision-language model in downloadable weights under MIT, with an SGLang recipe — a concrete starting point for teams evaluating non-pure-AR decoding and agent/document vision tasks.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">加速比与分数为官方在特定硬件/设置下自报，未独立复测；模型卡称测评设置因模型而异、质量和速度分开测量；多模态在约 1M token 附近尚未验证；部署需 4 张支持 BF16/FlashAttention-3 的 GPU。</span><span data-en="">Speedups and scores are vendor-reported under specific hardware/settings and not independently reproduced; the card says evaluation settings vary and quality/speed were measured separately; multimodal accuracy near 1M tokens is unverified; serving needs four BF16/FlashAttention-3 GPUs.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://models.specul.com/2026.html#llada3-air-preview" rel="noopener" target="_blank"><span data-zh="">模型站 2026 增补（models.specul.com）</span><span data-en="">Models 2026 hub (models.specul.com)</span></a> · <a href="https://oss.specul.com/2026.html#llada3-air-preview" rel="noopener" target="_blank"><span data-zh="">开源站 2026 增补（oss.specul.com）</span><span data-en="">OSS 2026 hub (oss.specul.com)</span></a></p></div></section>
+<p class="u26-src"><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview" rel="noopener" target="_blank"><span data-zh="">Hugging Face：LLaDA3.0-Air-Preview 模型卡（12-30）</span><span data-en="">Hugging Face: LLaDA3.0-Air-Preview model card (30 Dec)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#llada3-air-preview" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
+</nav>
+</body>
+</html>

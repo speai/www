@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=5d3638eae868"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Xiaomi-Robotics-2：200+ 开放任务与小时级适配 · Specul</title>
+<meta content="小米机器人 12-30 发布通用机器人基座模型 Xiaomi-Robotics-2：无需微调即可在未见场景完成柔性物体、铰链机构、工具使用等 200+ 开放任务；在 48 项开放任务 96 次测试中平均进度 78.1%、成功率 54.2%；新任务适配平均每项不足 2 小时数据时平均成功率超过同数据基" name="description"/>
+<link href="https://specul.com/news/xiaomi-robotics-2.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/xiaomi-robotics-2.html" property="og:url"/>
+<meta content="小米发布 Xiaomi-Robotics-2：单套权重完成 200+ 开放任务，少量数据适配新任务" property="og:title"/>
+<meta content="小米机器人 12-30 发布通用机器人基座模型 Xiaomi-Robotics-2：无需微调即可在未见场景完成柔性物体、铰链机构、工具使用等 200+ 开放任务；在 48 项开放任务 96 次测试中平均进度 78.1%、成功率 54.2%；新任务适配平均每项不足 2 小时数据时平均成功率超过同数据基线 2 倍，并在真实工厂连续 20 小时折料箱、家庭 25 分钟送洗衣物。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=5d3638eae868" rel="stylesheet"/>
+<link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Xiaomi-Robotics-2：200+ 开放任务与小时级适配 · Specul", "description": "小米机器人 12-30 发布通用机器人基座模型 Xiaomi-Robotics-2：无需微调即可在未见场景完成柔性物体、铰链机构、工具使用等 200+ 开放任务；在 48 项开放任务 96 次测试中平均进度 78.1%、成功率 54.2%；新任务适配平均每项不足 2 小时数据时平均成功率超过同数据基", "url": "https://specul.com/news/xiaomi-robotics-2.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/xiaomi-robotics-2.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/xiaomi-robotics-2.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/xiaomi-robotics-2.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/xiaomi-robotics-2.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-30</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">小米发布 Xiaomi-Robotics-2：单套权重完成 200+ 开放任务，少量数据适配新任务</span><span data-en="">Xiaomi-Robotics-2: one weight set handles 200+ open tasks and adapts to new ones with little data</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="xiaomi-robotics-2">
+<div class="u26-meta"><span class="u26-badge">2026-12-30</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">小米机器人 12-30 发布通用机器人基座模型 Xiaomi-Robotics-2：无需微调即可在未见场景完成柔性物体、铰链机构、工具使用等 200+ 开放任务；在 48 项开放任务 96 次测试中平均进度 78.1%、成功率 54.2%；新任务适配平均每项不足 2 小时数据时平均成功率超过同数据基线 2 倍，并在真实工厂连续 20 小时折料箱、家庭 25 分钟送洗衣物。</span><span data-en="">Xiaomi Robotics released Xiaomi-Robotics-2 on 30 December: one weight set completes 200+ open tasks in unseen scenes without task-specific fine-tuning, covering deformable objects, articulated mechanisms and tool use. Across 96 trials on 48 tasks it reports 78.1% mean progress and 54.2% success; with under 2 hours of data per new task it more than doubles the same-data baselines, and drove 20-hour factory and 25-minute home runs.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">开放任务 / open tasks</span><span data-en="">Open tasks</span></dt><dd><span data-zh="">一个模型、一套权重，无额外微调完成 200+ 开放任务，含柔性物体、铰链机构与工具使用。</span><span data-en="">One model and one set of weights completes 200+ open tasks without extra fine-tuning, including deformable objects, articulated mechanisms and tool use.</span></dd><dt><span data-zh="">定量评测 / eval</span><span data-en="">Quantitative eval</span></dt><dd><span data-zh="">48 项开放任务、96 次独立测试：平均任务进度 78.1%，任务成功率 54.2%。</span><span data-en="">48 open tasks, 96 independent trials: 78.1% mean task progress and 54.2% task success.</span></dd><dt><span data-zh="">类别差异 / breakdown</span><span data-en="">Breakdown</span></dt><dd><span data-zh="">物体移位成功率 70.8%、关节机构 70.0%、形态调整 66.7%、位置对齐 50.0%、姿态调整 50.0%、工具使用 27.8%。</span><span data-en="">Success by category: relocation 70.8%, articulation 70.0%, reshaping 66.7%, alignment 50.0%, reorientation 50.0%, tool use 27.8%.</span></dd><dt><span data-zh="">少量适配 / adaptation</span><span data-en="">Low-data adaptation</span></dt><dd><span data-zh="">六项复杂任务上，平均每项不足 2 小时数据时平均成功率超过同数据最优基线 2 倍，并与基线全量数据训练持平。</span><span data-en="">On six complex tasks with under 2 hours of data each, mean success is more than 2× the best same-data baseline and on par with full-data baselines.</span></dd><dt><span data-zh="">真实部署 / field run</span><span data-en="">Field runs</span></dt><dd><span data-zh="">真实工厂连续 20 小时不间断折叠料箱；家庭环境自主完成超过 25 分钟的送洗与收纳。</span><span data-en="">20 hours of continuous tote folding in a real factory; over 25 minutes of autonomous laundry pickup and storage in a home.</span></dd><dt><span data-zh="">评测设置 / protocol</span><span data-en="">Protocol</span></dt><dd><span data-zh="">定量评测借鉴 Dream-1 思路，每项任务两次独立测试；分数为官方自报。</span><span data-en="">The quantitative protocol follows Dream-1 idea with two independent trials per task; scores are vendor-reported.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把「一个基座模型直接上开放任务」与「小时级数据适配新任务」放在同一份报告里；工具使用 27.8% 的短板也明确列出，给做机器人应用选型与数据准备的团队可核对的边界。</span><span data-en="">It puts one foundation model for open tasks alongside hour-scale adaptation, and openly lists the tool-use gap at 27.8% — useful boundaries for teams evaluating robotics stacks and data needs.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">全部数据来自小米机器人官方发布页，未独立复现；评测任务与环境由官方选取，不能外推为任意场景通用成功率；模型权重/代码是否开放及具体许可需以官方开源入口为准，本文不替其下结论。</span><span data-en="">All numbers are from Xiaomi official page without independent reproduction; tasks and settings were selected by the vendor and do not imply general success rates; weight/code availability and licence should be checked at the official release, not assumed here.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://models.specul.com/2026.html#xiaomi-robotics-2" rel="noopener" target="_blank"><span data-zh="">模型站 2026 增补（models.specul.com）</span><span data-en="">Models 2026 hub (models.specul.com)</span></a></p></div></section>
+<p class="u26-src"><a href="https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html" rel="noopener" target="_blank"><span data-zh="">小米机器人：Xiaomi-Robotics-2 官方发布页（12-30）</span><span data-en="">Xiaomi Robotics: Xiaomi-Robotics-2 official page (30 Dec)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#xiaomi-robotics-2" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
+</nav>
+</body>
+</html>

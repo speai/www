@@ -5,22 +5,24 @@
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>AI safety and compliance: from data flow to a launch gate…</title>
-<meta content="Many teams add “do not leak user data” to a support bot and call safety done. When something goes wrong, the problem is rarely that sentence. It is which…" name="description"/>
+<meta content="Specul field guide to AI safety and compliance: trace data flows, set review gates and prepare evidence for launch." name="description"/>
 <link href="https://specul.com/en/domain-safety.html" rel="canonical"/>
 <link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
 <meta content="article" property="og:type"/>
 <meta content="Specul" property="og:site_name"/>
 <meta content="https://specul.com/en/domain-safety.html" property="og:url"/>
 <meta content="AI safety and compliance: from data flow to a launch gate…" property="og:title"/>
-<meta content="Many teams add “do not leak user data” to a support bot and call safety done. When something goes wrong, the problem is rarely that sentence. It is which…" property="og:description"/>
+<meta content="Specul field guide to AI safety and compliance: trace data flows, set review gates and prepare evidence for launch." property="og:description"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script defer="" src="/brand.js?v=bdf305967330"></script>
-<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=5d3638eae868"></script>
+<link href="/brand.css?v=5d3638eae868" rel="stylesheet"/>
 <link href="/site.css?v=0dcd60686930" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 安全与合规：从数据流到上线门禁","description":"Many teams add “do not leak user data” to a support bot and call safety done. When something goes wrong, the problem is rarely that sentence. It is which…","url":"https://specul.com/en/domain-safety.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 安全与合规：从数据流到上线门禁","description":"Specul field guide to AI safety and compliance: trace data flows, set review gates and prepare evidence for launch.","url":"https://specul.com/en/domain-safety.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
 <link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
-<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="AI safety and compliance: from data flow to a launch gate…" name="twitter:title"/><meta content="Many teams add “do not leak user data” to a support bot and call safety done. When something goes wrong, the problem is rarely that sentence. It is which…" name="twitter:description"/><link href="https://specul.com/domain-safety.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/domain-safety.html" hreflang="en" rel="alternate"/><link href="https://specul.com/domain-safety.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="Specul field guide to AI safety and compliance: trace data flows, set review gates and prepare evidence for launch." name="twitter:description"/>
+</head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
 <!-- SPECUL:HEADER:START -->
@@ -96,27 +98,26 @@
 </nav>
 <p class="kicker">Field guide · Safety and compliance</p>
 <h1>AI safety and compliance: from data flow to a launch gate</h1>
-<figure class="cx cx-flow" id="w-06-domain-safety-layers" data-cx="w-06-domain-safety-layers" data-cx-kind="flow">
-<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<figure class="cx cx-flow" data-cx="w-06-domain-safety-layers" data-cx-kind="flow" id="w-06-domain-safety-layers">
+<figcaption class="cx-cap"><span class="cx-tag">Decision flow</span><b class="cx-title">5 layers to read this page: from judgement to action</b><span class="cx-meta">Layers merge the page’s numbered h2 sections; titles are verbatim</span></figcaption>
 <div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">01</span>
-  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>先定保护对象：人、数据、钱、可用性、声誉、法律责任</span><span data-en>Define what to protect: people, data, money, availability, reputation, legal exposure</span></span>
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-k">Layer 1</span><span class="cx-step-t">Define what to protect: people, data, money, availability, reputation, legal exposure</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">02</span>
-  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>画数据流：数据从哪进、经过谁、存到哪、谁还能读 → 威胁模型：按场景列，不按“模型好坏”列</span><span data-en>Draw the data flow: where data enters, who sees it, where it rests, who can still read it → Threat model: enumerate by scenario, not by model quality</span></span>
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-k">Layer 2</span><span class="cx-step-t">Draw the data flow: where data enters, who sees it, where it rests, who can still read it → Threat model: enumerate by scenario, not by model quality</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">03</span>
-  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>权限与工具：默认不给，逐项开口子 → 护栏：输入、输出、检索、工具四层，各有边界</span><span data-en>Permissions and tools: deny by default, open one scope at a time → Guardrails: input, output, retrieval and tools each have limits</span></span>
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-k">Layer 3</span><span class="cx-step-t">Permissions and tools: deny by default, open one scope at a time → Guardrails: input, output, retrieval and tools each have limits</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">04</span>
-  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>评测与红队：用可复跑的题集，不用一次性演示</span><span data-en>Evaluation and red teaming: a rerunnable set, not a one-off demo</span></span>
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-k">Layer 4</span><span class="cx-step-t">Evaluation and red teaming: a rerunnable set, not a one-off demo</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">05</span>
-  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>监控、日志与事件响应：先能发现，再谈止损 → 供应商与模型变更：把“能力”与“义务”分开核</span><span data-en>Monitoring, logs and incident response: detect before containing → Vendors and model changes: check capability and obligation separately</span></span>
+<span aria-hidden="true" class="cx-step-n">05</span>
+<span class="cx-step-k">Layer 5</span><span class="cx-step-t">Monitoring, logs and incident response: detect before containing → Vendors and model changes: check capability and obligation separately</span>
 </li></ol></div>
-<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>先定保护对象：人、数据、钱、可用性、声誉、法律责任</span><span data-en>Define what to protect: people, data, money, availability, reputation, legal exposure</span></td></tr><tr><th scope="row">2</th><td><span data-zh>画数据流：数据从哪进、经过谁、存到哪、谁还能读 → 威胁模型：按场景列，不按“模型好坏”列</span><span data-en>Draw the data flow: where data enters, who sees it, where it rests, who can still read it → Threat model: enumerate by scenario, not by model quality</span></td></tr><tr><th scope="row">3</th><td><span data-zh>权限与工具：默认不给，逐项开口子 → 护栏：输入、输出、检索、工具四层，各有边界</span><span data-en>Permissions and tools: deny by default, open one scope at a time → Guardrails: input, output, retrieval and tools each have limits</span></td></tr><tr><th scope="row">4</th><td><span data-zh>评测与红队：用可复跑的题集，不用一次性演示</span><span data-en>Evaluation and red teaming: a rerunnable set, not a one-off demo</span></td></tr><tr><th scope="row">5</th><td><span data-zh>监控、日志与事件响应：先能发现，再谈止损 → 供应商与模型变更：把“能力”与“义务”分开核</span><span data-en>Monitoring, logs and incident response: detect before containing → Vendors and model changes: check capability and obligation separately</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+<details class="cx-data"><summary>View data table</summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col">Step</th><th scope="col">What</th></tr></thead><tbody><tr><th scope="row">1</th><td>Define what to protect: people, data, money, availability, reputation, legal exposure</td></tr><tr><th scope="row">2</th><td>Draw the data flow: where data enters, who sees it, where it rests, who can still read it → Threat model: enumerate by scenario, not by model quality</td></tr><tr><th scope="row">3</th><td>Permissions and tools: deny by default, open one scope at a time → Guardrails: input, output, retrieval and tools each have limits</td></tr><tr><th scope="row">4</th><td>Evaluation and red teaming: a rerunnable set, not a one-off demo</td></tr><tr><th scope="row">5</th><td>Monitoring, logs and incident response: detect before containing → Vendors and model changes: check capability and obligation separately</td></tr></tbody></table></div></details><p class="cx-note">Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</p>
 </figure>
-
 <p class="domain-lead">Many teams add “do not leak user data” to a support bot and call safety done. When something goes wrong, the problem is rarely that sentence. It is which orders the bot can read, who it can send what to, and how long the logs keep it. Draw the assets and data flow before talking about guardrails.</p>
 <p class="domain-meta domain-advance">Go deeper: <a href="/en/hubs/">topic hubs</a> → <a href="/en/playbooks/">task playbooks</a> → <a href="/en/comparisons/">comparison tables</a> → <a href="/en/deep-reads/">deep reads</a></p>
 <p class="domain-readmeta">

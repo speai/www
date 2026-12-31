@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=5d3638eae868"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Qwen-Image-3.5：10 张参考图、百轮编辑与原生 RGBA · Specul</title>
+<meta content="阿里云百炼 12-30 上线 Qwen-Image-3.5，统一文生图、图生图与多轮编辑：单次最多融合 10 张人物/商品/背景/风格参考，支持圈选、掩码、涂抹输入，并可在上百轮连续编辑中保持未改区域像素级一致；新增原生 RGBA 四通道输出与数十种语言文字生成。" name="description"/>
+<link href="https://specul.com/news/qwen-image-3-5.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/qwen-image-3-5.html" property="og:url"/>
+<meta content="Qwen-Image-3.5 发布：单次最多 10 张参考图、百轮连续编辑与原生 RGBA 透明图" property="og:title"/>
+<meta content="阿里云百炼 12-30 上线 Qwen-Image-3.5，统一文生图、图生图与多轮编辑：单次最多融合 10 张人物/商品/背景/风格参考，支持圈选、掩码、涂抹输入，并可在上百轮连续编辑中保持未改区域像素级一致；新增原生 RGBA 四通道输出与数十种语言文字生成。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=5d3638eae868" rel="stylesheet"/>
+<link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Qwen-Image-3.5：10 张参考图、百轮编辑与原生 RGBA · Specul", "description": "阿里云百炼 12-30 上线 Qwen-Image-3.5，统一文生图、图生图与多轮编辑：单次最多融合 10 张人物/商品/背景/风格参考，支持圈选、掩码、涂抹输入，并可在上百轮连续编辑中保持未改区域像素级一致；新增原生 RGBA 四通道输出与数十种语言文字生成。", "url": "https://specul.com/news/qwen-image-3-5.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/qwen-image-3-5.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/qwen-image-3-5.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/qwen-image-3-5.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/qwen-image-3-5.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-30</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">Qwen-Image-3.5 发布：单次最多 10 张参考图、百轮连续编辑与原生 RGBA 透明图</span><span data-en="">Qwen-Image-3.5 launches with up to 10 reference images, 100+ round edits and native RGBA output</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="qwen-image-3-5">
+<div class="u26-meta"><span class="u26-badge">2026-12-30</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">阿里云百炼 12-30 上线 Qwen-Image-3.5，统一文生图、图生图与多轮编辑：单次最多融合 10 张人物/商品/背景/风格参考，支持圈选、掩码、涂抹输入，并可在上百轮连续编辑中保持未改区域像素级一致；新增原生 RGBA 四通道输出与数十种语言文字生成。</span><span data-en="">Alibaba Cloud Model Studio launched Qwen-Image-3.5 on 30 December, unifying text-to-image, image-to-image and multi-turn editing: up to 10 person/product/background/style references per request, box/mask/brush inputs, pixel-level consistency over 100+ edit rounds, native RGBA output and text rendering in dozens of languages.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">模型 / model</span><span data-en="">Model</span></dt><dd><span data-zh="">集图像生成与编辑于一体的 Qwen 图像模型，支持文生图、图生图。</span><span data-en="">Qwen image model combining generation and editing, with text-to-image and image-to-image.</span></dd><dt><span data-zh="">参考图 / references</span><span data-en="">References</span></dt><dd><span data-zh="">单次最多 10 张参考图，可同时指定人物、商品、背景与风格；支持圈选、掩码、涂抹。</span><span data-en="">Up to 10 reference images per call for subject, product, background and style; supports boxes, masks and brush strokes.</span></dd><dt><span data-zh="">连续编辑 / editing</span><span data-en="">Editing</span></dt><dd><span data-zh="">官方称可在超过 100 轮编辑中保持未编辑区域像素级一致。</span><span data-en="">The official page says unedited regions stay pixel-consistent across more than 100 edit rounds.</span></dd><dt><span data-zh="">透明输出 / RGBA</span><span data-en="">RGBA output</span></dt><dd><span data-zh="">原生输出带 Alpha 通道的 RGBA 四通道图像，可直接做透明商品图、Logo、图标与精灵图。</span><span data-en="">Native four-channel RGBA output with alpha, for transparent product shots, logos, icons and sprites.</span></dd><dt><span data-zh="">文字渲染 / text</span><span data-en="">Text rendering</span></dt><dd><span data-zh="">支持数十种语言的文字生成，面向多语言海报、包装与本地化素材。</span><span data-en="">Text generation in dozens of languages for multilingual posters, packaging and localisation assets.</span></dd><dt><span data-zh="">获取方式 / access</span><span data-en="">Access</span></dt><dd><span data-zh="">已上架阿里云百炼/千问平台；帮助中心更新于 2026-12-30。</span><span data-en="">Available via Alibaba Cloud Model Studio / Qwen; help page updated 30 December 2026.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">图像编辑最常见的生产痛点是改到第十几轮就跑偏；百轮一致性、10 图融合与直接透明底输出，分别对上电商改稿、多素材合成和图标/商品图工作流。</span><span data-en="">The practical pain in image editing is drift after repeated rounds; 100+ round consistency, 10-reference fusion and direct alpha output map onto ecommerce revisions, multi-asset composition and icon/product workflows.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">能力与轮数来自阿里云官方文档/官方发布口径，未独立复测；本文不涉及商业条款或榜单排名；透明图仍需检查边缘与语义细节，多语言文字错字需人工校对。</span><span data-en="">Capabilities and round counts come from Alibaba Cloud documentation/official launch material without independent repro; no commercial terms or leaderboard rankings are asserted here; alpha edges and multilingual text still need human review.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://models.specul.com/2026.html#qwen-image-3-5" rel="noopener" target="_blank"><span data-zh="">模型站 2026 增补（models.specul.com）</span><span data-en="">Models 2026 hub (models.specul.com)</span></a></p></div></section>
+<p class="u26-src"><a href="https://help.aliyun.com/zh/model-studio/qwen-image-3-5" rel="noopener" target="_blank"><span data-zh="">阿里云百炼：qwen-image-3.5 模型文档（12-30）</span><span data-en="">Alibaba Cloud Model Studio: qwen-image-3.5 doc (30 Dec)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#qwen-image-3-5" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
+</nav>
+</body>
+</html>

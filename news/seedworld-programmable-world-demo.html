@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=5d3638eae868"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>SeedWorld 官方演示：可编程世界怎么交互 · Specul</title>
+<meta content="SeedWorld 项目主页把 1.0 Preview 的交互样例集中展示：用键盘/鼠标移动角色并随时用自然语言追加动作，直接拖动物体指定运动路径，镜头沿新轨迹绕行，以及把时间定格后环绕观看的「子弹时间」；所有示例以官方页内视频呈现，当前仅受邀企业可申请体验。" name="description"/>
+<link href="https://specul.com/news/seedworld-programmable-world-demo.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/seedworld-programmable-world-demo.html" property="og:url"/>
+<meta content="SeedWorld 官方交互演示：键盘漫游、拖拽轨迹与「子弹时间」" property="og:title"/>
+<meta content="SeedWorld 项目主页把 1.0 Preview 的交互样例集中展示：用键盘/鼠标移动角色并随时用自然语言追加动作，直接拖动物体指定运动路径，镜头沿新轨迹绕行，以及把时间定格后环绕观看的「子弹时间」；所有示例以官方页内视频呈现，当前仅受邀企业可申请体验。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=5d3638eae868" rel="stylesheet"/>
+<link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "SeedWorld 官方演示：可编程世界怎么交互 · Specul", "description": "SeedWorld 项目主页把 1.0 Preview 的交互样例集中展示：用键盘/鼠标移动角色并随时用自然语言追加动作，直接拖动物体指定运动路径，镜头沿新轨迹绕行，以及把时间定格后环绕观看的「子弹时间」；所有示例以官方页内视频呈现，当前仅受邀企业可申请体验。", "url": "https://specul.com/news/seedworld-programmable-world-demo.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/seedworld-programmable-world-demo.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/seedworld-programmable-world-demo.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/seedworld-programmable-world-demo.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/seedworld-programmable-world-demo.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-29</span><span>·</span><span data-zh="演示">演示</span><span data-en="Demos">Demos</span></p>
+<h1><span data-zh="">SeedWorld 官方交互演示：键盘漫游、拖拽轨迹与「子弹时间」</span><span data-en="">SeedWorld official demos: keyboard roaming, dragged trajectories and bullet time</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="seedworld-programmable-world-demo">
+<div class="u26-meta"><span class="u26-badge">2026-12-29</span><span class="u26-tag"><span data-zh="">演示</span><span data-en="">Demos</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">SeedWorld 项目主页把 1.0 Preview 的交互样例集中展示：用键盘/鼠标移动角色并随时用自然语言追加动作，直接拖动物体指定运动路径，镜头沿新轨迹绕行，以及把时间定格后环绕观看的「子弹时间」；所有示例以官方页内视频呈现，当前仅受邀企业可申请体验。</span><span data-en="">The SeedWorld project page collects interactive samples from the 1.0 Preview: keyboard/mouse moves a character while natural language adds actions mid-run, objects can be dragged along paths, the camera can follow new trajectories, and bullet time freezes a moment for orbiting. All demos are official page videos; access remains invite-only.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">演示入口 / entry</span><span data-en="">Entry</span></dt><dd><span data-zh="">官方项目页 seed.bytedance.com/seedworld，含世界配置、控制、基准与候补入口。</span><span data-en="">Official project page at seed.bytedance.com/seedworld with world setup, controls, benchmarks and waitlist entry.</span></dd><dt><span data-zh="">键鼠交互 / keyboard</span><span data-en="">Keyboard</span></dt><dd><span data-zh="">键盘与鼠标可实时移动角色/相机，世界状态逐步更新并渲染新视角。</span><span data-en="">Keyboard and mouse move the character/camera in real time while world state updates and new views are rendered.</span></dd><dt><span data-zh="">自然语言 / language</span><span data-en="">Language</span></dt><dd><span data-zh="">可在同一段交互中用自然语言追加动作，与键鼠控制衔接。</span><span data-en="">Natural-language actions can be added mid-interaction alongside keyboard/mouse control.</span></dd><dt><span data-zh="">拖拽 / drag</span><span data-en="">Drag</span></dt><dd><span data-zh="">在画面中选中物体并拖出运动路径，世界响应并推演后续交互。</span><span data-en="">Select an object in the frame and drag a motion path; the world responds and rolls out following interactions.</span></dd><dt><span data-zh="">子弹时间 / bullet time</span><span data-en="">Bullet time</span></dt><dd><span data-zh="">冻结某一瞬间并让相机绕场景移动，保持几何与时刻一致。</span><span data-en="">Freeze a chosen moment and orbit the camera around the scene while preserving geometry and time consistency.</span></dd><dt><span data-zh="">体验方式 / access</span><span data-en="">Access</span></dt><dd><span data-zh="">1.0 Preview 先面向受邀企业合作伙伴，通过页面候补表单申请；无公开权重下载。</span><span data-en="">1.0 Preview is limited to invited enterprise partners via the page waitlist; no public weights download.</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把「可编程世界」从术语变成能直接看到的交互：尤其是拖拽指定轨迹和定格环绕，能帮助判断这类世界模型是否适合自己的分镜、预演或机器人仿真工作流。</span><span data-en="">It turns programmable world into visible interactions; dragged trajectories and freeze-and-orbit views are quick tests for whether this class of world model fits storyboard previz or robot simulation workflows.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">所见均为官方演示剪辑，不是可公开访问的在线可玩环境；不把演示效果当实时性/物理精度的独立验收，交互延迟官方也列为下一步目标。</span><span data-en="">Everything shown is an official demo clip, not a public playable environment; demo quality is not independent validation of real-time latency or physics accuracy, and the team lists interaction latency as a next step.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://demos.specul.com/2026.html#seedworld-programmable-world-demo" rel="noopener" target="_blank"><span data-zh="">演示站 2026 增补（demos.specul.com）</span><span data-en="">Demos 2026 hub (demos.specul.com)</span></a></p></div></section>
+<p class="u26-src"><a href="https://seed.bytedance.com/seedworld" rel="noopener" target="_blank"><span data-zh="">SeedWorld 官方项目页（12-29）</span><span data-en="">SeedWorld official project page (29 Dec)</span></a><span aria-hidden="true"> · </span><a href="https://demos.specul.com/2026.html#seedworld-programmable-world-demo" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
+</nav>
+</body>
+</html>

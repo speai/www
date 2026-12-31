@@ -5,22 +5,24 @@
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Agents: write down what it may and may not do | Specul</title>
-<meta content="You ask an agent to “handle the ticket”. It looks up the order, changes the address and sends an email. In a demo that looks smart. In production the…" name="description"/>
+<meta content="Specul field guide to AI agents: define permissions, tools, memory and stopping rules before you let an agent act." name="description"/>
 <link href="https://specul.com/en/domain-agent.html" rel="canonical"/>
 <link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
 <meta content="article" property="og:type"/>
 <meta content="Specul" property="og:site_name"/>
 <meta content="https://specul.com/en/domain-agent.html" property="og:url"/>
 <meta content="Agents: write down what it may and may not do | Specul" property="og:title"/>
-<meta content="You ask an agent to “handle the ticket”. It looks up the order, changes the address and sends an email. In a demo that looks smart. In production the…" property="og:description"/>
+<meta content="Specul field guide to AI agents: define permissions, tools, memory and stopping rules before you let an agent act." property="og:description"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script defer="" src="/brand.js?v=bdf305967330"></script>
-<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=5d3638eae868"></script>
+<link href="/brand.css?v=5d3638eae868" rel="stylesheet"/>
 <link href="/site.css?v=0dcd60686930" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"智能体：先写清它能做什么、不能做什么","description":"You ask an agent to “handle the ticket”. It looks up the order, changes the address and sends an email. In a demo that looks smart. In production the…","url":"https://specul.com/en/domain-agent.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"智能体：先写清它能做什么、不能做什么","description":"Specul field guide to AI agents: define permissions, tools, memory and stopping rules before you let an agent act.","url":"https://specul.com/en/domain-agent.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
 <link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
-<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Agents: write down what it may and may not do | Specul" name="twitter:title"/><meta content="You ask an agent to “handle the ticket”. It looks up the order, changes the address and sends an email. In a demo that looks smart. In production the…" name="twitter:description"/><link href="https://specul.com/domain-agent.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/domain-agent.html" hreflang="en" rel="alternate"/><link href="https://specul.com/domain-agent.html" hreflang="x-default" rel="alternate"/></head>
+<meta content="Specul field guide to AI agents: define permissions, tools, memory and stopping rules before you let an agent act." name="twitter:description"/>
+</head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
 <!-- SPECUL:HEADER:START -->
@@ -96,27 +98,26 @@
 </nav>
 <p class="kicker">Field guide · Agents</p>
 <h1>Agents: write down what it may and may not do</h1>
-<figure class="cx cx-flow" id="w-06-domain-agent-layers" data-cx="w-06-domain-agent-layers" data-cx-kind="flow">
-<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<figure class="cx cx-flow" data-cx="w-06-domain-agent-layers" data-cx-kind="flow" id="w-06-domain-agent-layers">
+<figcaption class="cx-cap"><span class="cx-tag">Decision flow</span><b class="cx-title">5 layers to read this page: from judgement to action</b><span class="cx-meta">Layers merge the page’s numbered h2 sections; titles are verbatim</span></figcaption>
 <div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">01</span>
-  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>五个部件：模型、工具、状态、循环、权限</span><span data-en>Five parts: model, tools, state, loop, permissions</span></span>
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-k">Layer 1</span><span class="cx-step-t">Five parts: model, tools, state, loop, permissions</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">02</span>
-  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>任务边界：一件事、一个负责人、一个完成定义 → 工具与权限：能调用不等于该调用</span><span data-en>Task boundary: one job, one owner, one definition of done → Tools and permissions: can call does not mean should call</span></span>
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-k">Layer 2</span><span class="cx-step-t">Task boundary: one job, one owner, one definition of done → Tools and permissions: can call does not mean should call</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">03</span>
-  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>状态与记忆：先能回放，再谈长期记忆 → 控制循环：继续、重试、停止都要有上限</span><span data-en>State and memory: replay first, long-term memory later → Control loop: continuing, retrying and stopping all need limits</span></span>
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-k">Layer 3</span><span class="cx-step-t">State and memory: replay first, long-term memory later → Control loop: continuing, retrying and stopping all need limits</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">04</span>
-  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>评测：看任务、轨迹、工具和安全，不只看最终一句话</span><span data-en>Evaluation: task, trajectory, tools and safety, not just the final sentence</span></span>
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-k">Layer 4</span><span class="cx-step-t">Evaluation: task, trajectory, tools and safety, not just the final sentence</span>
 </li><li class="cx-step">
-  <span class="cx-step-n" aria-hidden="true">05</span>
-  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>失败分支：先让系统停得住 → 最小落地路径</span><span data-en>Failure branches: make the system able to stop → A minimum path to deployment</span></span>
+<span aria-hidden="true" class="cx-step-n">05</span>
+<span class="cx-step-k">Layer 5</span><span class="cx-step-t">Failure branches: make the system able to stop → A minimum path to deployment</span>
 </li></ol></div>
-<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>五个部件：模型、工具、状态、循环、权限</span><span data-en>Five parts: model, tools, state, loop, permissions</span></td></tr><tr><th scope="row">2</th><td><span data-zh>任务边界：一件事、一个负责人、一个完成定义 → 工具与权限：能调用不等于该调用</span><span data-en>Task boundary: one job, one owner, one definition of done → Tools and permissions: can call does not mean should call</span></td></tr><tr><th scope="row">3</th><td><span data-zh>状态与记忆：先能回放，再谈长期记忆 → 控制循环：继续、重试、停止都要有上限</span><span data-en>State and memory: replay first, long-term memory later → Control loop: continuing, retrying and stopping all need limits</span></td></tr><tr><th scope="row">4</th><td><span data-zh>评测：看任务、轨迹、工具和安全，不只看最终一句话</span><span data-en>Evaluation: task, trajectory, tools and safety, not just the final sentence</span></td></tr><tr><th scope="row">5</th><td><span data-zh>失败分支：先让系统停得住 → 最小落地路径</span><span data-en>Failure branches: make the system able to stop → A minimum path to deployment</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+<details class="cx-data"><summary>View data table</summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col">Step</th><th scope="col">What</th></tr></thead><tbody><tr><th scope="row">1</th><td>Five parts: model, tools, state, loop, permissions</td></tr><tr><th scope="row">2</th><td>Task boundary: one job, one owner, one definition of done → Tools and permissions: can call does not mean should call</td></tr><tr><th scope="row">3</th><td>State and memory: replay first, long-term memory later → Control loop: continuing, retrying and stopping all need limits</td></tr><tr><th scope="row">4</th><td>Evaluation: task, trajectory, tools and safety, not just the final sentence</td></tr><tr><th scope="row">5</th><td>Failure branches: make the system able to stop → A minimum path to deployment</td></tr></tbody></table></div></details><p class="cx-note">Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</p>
 </figure>
-
 <p class="domain-lead">You ask an agent to “handle the ticket”. It looks up the order, changes the address and sends an email. In a demo that looks smart. In production the questions arrive: who allowed the address change, who owns the mistake, and can we replay it? Write the task, permissions, state and stop conditions before talking about multi-agent systems.</p>
 <p class="domain-meta domain-advance">Go deeper: <a href="/en/hubs/">topic hubs</a> → <a href="/en/playbooks/">task playbooks</a> → <a href="/en/comparisons/">comparison tables</a> → <a href="/en/deep-reads/">deep reads</a></p>
 <p class="domain-readmeta">
