@@ -270,7 +270,7 @@ html body .hm-news-featured { margin-bottom: 20px; }
   .hm-news-more { padding-top: 10px; }
 }
 /* 2026-12-27 — Home news 3.1: no header; filters and all-updates link share one row; dense editorial card grid (4 cols desktop / 2 tablet / 1 mobile) */
-html body .hm-news-sec { padding: 8px 0 32px; }
+html body .hm-news-sec { padding: 10px 0 26px; }
 html body .hm-news-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; margin: 0 0 12px; min-height: 30px; }
 html body .hm-news-toolbar .hm-news-tabs { flex: 1 1 auto; min-width: 0; gap: 6px; }
 html body .hm-news-toolbar .hm-news-all { flex: none; height: 30px; padding: 0 12px; font-size: var(--fs-micro); line-height: 1; white-space: nowrap; }
@@ -292,7 +292,7 @@ html body .hm-news-grid--dense .hm-news-card small { min-width: 0; color: var(--
   html body .hm-news-grid.hm-news-grid--dense { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  html body .hm-news-sec { padding: 5px 0 26px; }
+  html body .hm-news-sec { padding: 5px 0 22px; }
   html body .hm-news-toolbar { gap: 8px; margin-bottom: 9px; }
   html body .hm-news-toolbar .hm-news-tabs { gap: 4px; }
   html body .hm-news-toolbar .hm-news-tab { padding: 0 8px; }
