@@ -96,6 +96,27 @@
 </nav>
 <p class="kicker"><span data-zh="">领域深度 · 评测</span><span data-en="">Field guide · Evaluation</span></p>
 <h1><span data-zh="">评测：这个分数到底能说明什么</span><span data-en="">Evaluation: what does this score actually tell you?</span></h1>
+<figure class="cx cx-flow" id="w-06-domain-eval-layers" data-cx="w-06-domain-eval-layers" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>先定决策问题：这个分数要帮谁做什么决定</span><span data-en>Fix the decision question: whose decision does this score support</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>题集：先防泄漏，再谈规模 → 评分器：谁在打分，凭什么</span><span data-en>Item set: prevent leakage before scaling → Scorer: who scores, and on what basis</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>Agent 评测：最终答案对，不代表过程对 → 复跑：把模型、版本、环境和成本一起记录</span><span data-en>Agent evaluation: a correct final answer does not mean a correct process → Reproduction: record model, version, environment and cost together</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>读榜：先看测什么，再看谁在测</span><span data-en>Reading a leaderboard: what is measured, then who measured it</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>发布门禁：把评测变成能执行的阈值 → 失败分支：分数好看时，先怀疑题集</span><span data-en>Release gate: turn evaluation into an executable threshold → Failure branches: when scores look good, suspect the item set first</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>先定决策问题：这个分数要帮谁做什么决定</span><span data-en>Fix the decision question: whose decision does this score support</span></td></tr><tr><th scope="row">2</th><td><span data-zh>题集：先防泄漏，再谈规模 → 评分器：谁在打分，凭什么</span><span data-en>Item set: prevent leakage before scaling → Scorer: who scores, and on what basis</span></td></tr><tr><th scope="row">3</th><td><span data-zh>Agent 评测：最终答案对，不代表过程对 → 复跑：把模型、版本、环境和成本一起记录</span><span data-en>Agent evaluation: a correct final answer does not mean a correct process → Reproduction: record model, version, environment and cost together</span></td></tr><tr><th scope="row">4</th><td><span data-zh>读榜：先看测什么，再看谁在测</span><span data-en>Reading a leaderboard: what is measured, then who measured it</span></td></tr><tr><th scope="row">5</th><td><span data-zh>发布门禁：把评测变成能执行的阈值 → 失败分支：分数好看时，先怀疑题集</span><span data-en>Release gate: turn evaluation into an executable threshold → Failure branches: when scores look good, suspect the item set first</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+</figure>
+
 <p class="domain-lead"><span data-zh="">榜单上 82 分，你的业务里却答错一半。问题通常不在模型，而在评测没有回答你的决策问题：题集从哪来、评分器凭什么、环境是否一样、失败样本有没有看。先写清楚“这个分数要帮谁做什么决定”，再选题集。</span><span data-en="">The leaderboard says 82, but half the answers are wrong in your business. The problem is usually not the model. The evaluation never answered your decision question: where the items came from, who scored them, whether the environment matched, and which failures were inspected. Write the decision first; choose the item set second.</span></p>
 <p class="domain-meta domain-advance"><span data-zh="">进阶入口：</span><span data-en="">Go deeper: </span><a href="/hubs/"><span data-zh="">主题聚合</span><span data-en="">topic hubs</span></a> → <a href="/playbooks/"><span data-zh="">任务方案</span><span data-en="">task playbooks</span></a> → <a href="/comparisons/"><span data-zh="">选型对照</span><span data-en="">comparison tables</span></a> → <a href="/deep-reads/"><span data-zh="">深读</span><span data-en="">deep reads</span></a></p>
 <p class="domain-readmeta">

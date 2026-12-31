@@ -96,6 +96,27 @@
 </nav>
 <p class="kicker">Field guide · Data and datasets</p>
 <h1>Data and datasets: from a pile of files to trainable material</h1>
+<figure class="cx cx-flow" id="w-06-domain-data-layers" data-cx="w-06-domain-data-layers" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>先定用途：预训练、微调、偏好、评测、RAG 要的数据不一样</span><span data-en>Fix the purpose: pretraining, fine-tuning, preference, evaluation and RAG need different data</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>权利不是一列：版权、合同、隐私、肖像分开核 → 来源凭证：每一批数据都要能回到“哪一版、哪一天、什么许可”</span><span data-en>Rights are not one column: copyright, contract, privacy and likeness are separate → Provenance: every batch must trace to a version, a date and a licence</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>清洗：先定保留规则，再谈过滤强度 → 标注：指南、试标、双标、裁决、漂移</span><span data-en>Cleaning: define what to keep before how hard to filter → Labelling: guideline, pilot, double annotation, adjudication, drift</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>切分与污染：训练集、验证集、测试集不能只按随机切</span><span data-en>Splits and contamination: train, validation and test are not a random cut</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>版本与复现：数据、代码、配置、环境一起锁 → 隐私与删除：先最小化，再谈“删得掉”</span><span data-en>Versions and reproduction: lock data, code, config and environment together → Privacy and deletion: minimise first, then discuss deletion</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>先定用途：预训练、微调、偏好、评测、RAG 要的数据不一样</span><span data-en>Fix the purpose: pretraining, fine-tuning, preference, evaluation and RAG need different data</span></td></tr><tr><th scope="row">2</th><td><span data-zh>权利不是一列：版权、合同、隐私、肖像分开核 → 来源凭证：每一批数据都要能回到“哪一版、哪一天、什么许可”</span><span data-en>Rights are not one column: copyright, contract, privacy and likeness are separate → Provenance: every batch must trace to a version, a date and a licence</span></td></tr><tr><th scope="row">3</th><td><span data-zh>清洗：先定保留规则，再谈过滤强度 → 标注：指南、试标、双标、裁决、漂移</span><span data-en>Cleaning: define what to keep before how hard to filter → Labelling: guideline, pilot, double annotation, adjudication, drift</span></td></tr><tr><th scope="row">4</th><td><span data-zh>切分与污染：训练集、验证集、测试集不能只按随机切</span><span data-en>Splits and contamination: train, validation and test are not a random cut</span></td></tr><tr><th scope="row">5</th><td><span data-zh>版本与复现：数据、代码、配置、环境一起锁 → 隐私与删除：先最小化，再谈“删得掉”</span><span data-en>Versions and reproduction: lock data, code, config and environment together → Privacy and deletion: minimise first, then discuss deletion</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+</figure>
+
 <p class="domain-lead">You pull 200,000 conversations from a shared drive and call it “enough data”. Training starts and the problems appear: some customers never consented, some fields contain phone numbers, train and test share the same samples, and nobody can delete a bad batch cleanly. Whether data is usable is not a size question. It has to answer: where it came from, why you may use it, how it was processed, how to reproduce it and how to delete it.</p>
 <p class="domain-meta domain-advance">Go deeper: <a href="/en/hubs/">topic hubs</a> → <a href="/en/playbooks/">task playbooks</a> → <a href="/en/comparisons/">comparison tables</a> → <a href="/en/deep-reads/">deep reads</a></p>
 <p class="domain-readmeta">

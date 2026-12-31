@@ -96,6 +96,27 @@
 </nav>
 <p class="kicker">Field guide · Safety and compliance</p>
 <h1>AI safety and compliance: from data flow to a launch gate</h1>
+<figure class="cx cx-flow" id="w-06-domain-safety-layers" data-cx="w-06-domain-safety-layers" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>先定保护对象：人、数据、钱、可用性、声誉、法律责任</span><span data-en>Define what to protect: people, data, money, availability, reputation, legal exposure</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>画数据流：数据从哪进、经过谁、存到哪、谁还能读 → 威胁模型：按场景列，不按“模型好坏”列</span><span data-en>Draw the data flow: where data enters, who sees it, where it rests, who can still read it → Threat model: enumerate by scenario, not by model quality</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>权限与工具：默认不给，逐项开口子 → 护栏：输入、输出、检索、工具四层，各有边界</span><span data-en>Permissions and tools: deny by default, open one scope at a time → Guardrails: input, output, retrieval and tools each have limits</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>评测与红队：用可复跑的题集，不用一次性演示</span><span data-en>Evaluation and red teaming: a rerunnable set, not a one-off demo</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>监控、日志与事件响应：先能发现，再谈止损 → 供应商与模型变更：把“能力”与“义务”分开核</span><span data-en>Monitoring, logs and incident response: detect before containing → Vendors and model changes: check capability and obligation separately</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>先定保护对象：人、数据、钱、可用性、声誉、法律责任</span><span data-en>Define what to protect: people, data, money, availability, reputation, legal exposure</span></td></tr><tr><th scope="row">2</th><td><span data-zh>画数据流：数据从哪进、经过谁、存到哪、谁还能读 → 威胁模型：按场景列，不按“模型好坏”列</span><span data-en>Draw the data flow: where data enters, who sees it, where it rests, who can still read it → Threat model: enumerate by scenario, not by model quality</span></td></tr><tr><th scope="row">3</th><td><span data-zh>权限与工具：默认不给，逐项开口子 → 护栏：输入、输出、检索、工具四层，各有边界</span><span data-en>Permissions and tools: deny by default, open one scope at a time → Guardrails: input, output, retrieval and tools each have limits</span></td></tr><tr><th scope="row">4</th><td><span data-zh>评测与红队：用可复跑的题集，不用一次性演示</span><span data-en>Evaluation and red teaming: a rerunnable set, not a one-off demo</span></td></tr><tr><th scope="row">5</th><td><span data-zh>监控、日志与事件响应：先能发现，再谈止损 → 供应商与模型变更：把“能力”与“义务”分开核</span><span data-en>Monitoring, logs and incident response: detect before containing → Vendors and model changes: check capability and obligation separately</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+</figure>
+
 <p class="domain-lead">Many teams add “do not leak user data” to a support bot and call safety done. When something goes wrong, the problem is rarely that sentence. It is which orders the bot can read, who it can send what to, and how long the logs keep it. Draw the assets and data flow before talking about guardrails.</p>
 <p class="domain-meta domain-advance">Go deeper: <a href="/en/hubs/">topic hubs</a> → <a href="/en/playbooks/">task playbooks</a> → <a href="/en/comparisons/">comparison tables</a> → <a href="/en/deep-reads/">deep reads</a></p>
 <p class="domain-readmeta">

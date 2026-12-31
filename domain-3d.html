@@ -96,6 +96,27 @@
 </nav>
 <p class="kicker"><span data-zh="">领域深度 · 3D 与数字人</span><span data-en="">Field guide · 3D and digital humans</span></p>
 <h1><span data-zh="">3D 与数字人：从概念图到能进引擎的资产</span><span data-en="">3D and digital humans: from concept art to an asset that imports</span></h1>
+<figure class="cx cx-flow" id="w-06-domain-3d-layers" data-cx="w-06-domain-3d-layers" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>四种交付形态，四套验收表</span><span data-en>Four deliverables, four acceptance tables</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>几何从哪来：生成、重建、扫描、手工 → 拓扑、UV 与法线：决定能不能动、能不能贴</span><span data-en>Where geometry comes from: generation, reconstruction, scanning, manual → Topology, UVs and normals: whether it can move and texture</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>材质与贴图：先定材质模型，再定分辨率 → 绑定与动作：拓扑不对，权重救不了</span><span data-en>Materials and textures: fix the material model before resolution → Rigging and motion: weights cannot rescue bad topology</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>渲染与实时：先锁设备和帧率</span><span data-en>Rendering and real time: lock the device and frame rate first</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>数字人专项：脸、口型、眼睛和长时间稳定 → 导出与导入：格式对了，场景还可能错</span><span data-en>Digital humans: face, lip sync, eyes and long-run stability → Export and import: the format can be right and the scene still wrong</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>四种交付形态，四套验收表</span><span data-en>Four deliverables, four acceptance tables</span></td></tr><tr><th scope="row">2</th><td><span data-zh>几何从哪来：生成、重建、扫描、手工 → 拓扑、UV 与法线：决定能不能动、能不能贴</span><span data-en>Where geometry comes from: generation, reconstruction, scanning, manual → Topology, UVs and normals: whether it can move and texture</span></td></tr><tr><th scope="row">3</th><td><span data-zh>材质与贴图：先定材质模型，再定分辨率 → 绑定与动作：拓扑不对，权重救不了</span><span data-en>Materials and textures: fix the material model before resolution → Rigging and motion: weights cannot rescue bad topology</span></td></tr><tr><th scope="row">4</th><td><span data-zh>渲染与实时：先锁设备和帧率</span><span data-en>Rendering and real time: lock the device and frame rate first</span></td></tr><tr><th scope="row">5</th><td><span data-zh>数字人专项：脸、口型、眼睛和长时间稳定 → 导出与导入：格式对了，场景还可能错</span><span data-en>Digital humans: face, lip sync, eyes and long-run stability → Export and import: the format can be right and the scene still wrong</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+</figure>
+
 <p class="domain-lead"><span data-zh="">你拿到一个看着不错的 3D 模型，先别急着交付。把它拖进 Unity，可能尺寸不对。绑上骨骼，弯一下肘就塌。放进手机，帧率掉一半。它最后能不能用，看三件事：进得去、动得起来、跑得动。先写清楚它要在哪用，再决定哪些步骤让 AI 生成、哪些必须人工收尾。</span><span data-en="">You have a 3D model that looks good. Do not deliver it yet. Import it into Unity and the scale may be wrong; rig it and the elbow collapses; put it on a phone and the frame rate halves. Three things decide whether it works: it imports, it animates, and it runs. Write where it will be used before deciding which steps AI can generate and which need a human finish.</span></p>
 <p class="domain-meta domain-advance"><span data-zh="">进阶入口：</span><span data-en="">Go deeper: </span><a href="/hubs/"><span data-zh="">主题聚合</span><span data-en="">topic hubs</span></a> → <a href="/playbooks/"><span data-zh="">任务方案</span><span data-en="">task playbooks</span></a> → <a href="/comparisons/"><span data-zh="">选型对照</span><span data-en="">comparison tables</span></a> → <a href="/deep-reads/"><span data-zh="">深读</span><span data-en="">deep reads</span></a></p>
 <p class="domain-readmeta">

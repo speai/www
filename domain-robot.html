@@ -96,6 +96,27 @@
 </nav>
 <p class="kicker"><span data-zh="">领域深度 · 机器人与具身</span><span data-en="">Field guide · Robotics &amp; embodied AI</span></p>
 <h1><span data-zh="">机器人与具身：先跑通一个能重复的动作</span><span data-en="">Robotics and embodied AI: make one action repeatable first</span></h1>
+<figure class="cx cx-flow" id="w-06-domain-robot-layers" data-cx="w-06-domain-robot-layers" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>把四层拆开，不要混成一个「机器人模型」</span><span data-en>Separate four layers instead of one “robot model”</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>本体：先选任务，不要先选人形 → 传感器与时序：先问「什么时候拍的」，再问「看到了什么」</span><span data-en>Body: choose the task before the humanoid → Sensors and timing: ask “when was this captured” before “what is in it”</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>控制与中间件：实时性不是「跑得快」，是「每次都在截止时间前」 → 模型与策略：VLA 是接口，不是魔法</span><span data-en>Control and middleware: real time means meeting every deadline, not running fast → Models and policies: VLA is an interface, not magic</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>仿真与评测：先证明「会失败」，再证明「能成功」</span><span data-en>Simulation and evaluation: prove it can fail before proving it can succeed</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>安全与合规：标准是底线，风险评估才是起点 → 最小落地路径</span><span data-en>Safety and compliance: standards are a floor, risk assessment is the start → A minimum path to deployment</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>把四层拆开，不要混成一个「机器人模型」</span><span data-en>Separate four layers instead of one “robot model”</span></td></tr><tr><th scope="row">2</th><td><span data-zh>本体：先选任务，不要先选人形 → 传感器与时序：先问「什么时候拍的」，再问「看到了什么」</span><span data-en>Body: choose the task before the humanoid → Sensors and timing: ask “when was this captured” before “what is in it”</span></td></tr><tr><th scope="row">3</th><td><span data-zh>控制与中间件：实时性不是「跑得快」，是「每次都在截止时间前」 → 模型与策略：VLA 是接口，不是魔法</span><span data-en>Control and middleware: real time means meeting every deadline, not running fast → Models and policies: VLA is an interface, not magic</span></td></tr><tr><th scope="row">4</th><td><span data-zh>仿真与评测：先证明「会失败」，再证明「能成功」</span><span data-en>Simulation and evaluation: prove it can fail before proving it can succeed</span></td></tr><tr><th scope="row">5</th><td><span data-zh>安全与合规：标准是底线，风险评估才是起点 → 最小落地路径</span><span data-en>Safety and compliance: standards are a floor, risk assessment is the start → A minimum path to deployment</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+</figure>
+
 <p class="domain-lead"><span data-zh="">视频里的人形机器人会叠衣服，你买回一台，连把方块放进盒子都要重调。机器人不是“一个大模型”，而是本体、传感器、控制栈、策略、仿真和评测一起工作。先让一个动作在真实环境里重复 100 次，再谈人形和通用。</span><span data-en="">The humanoid in the video folds laundry. Yours cannot put a block in a box without retuning. A robot is not one large model; body, sensors, control stack, policy, simulation and evaluation work together. Make one action repeat 100 times in the real world before talking about humanoids or generality.</span></p>
 <p class="domain-meta domain-advance"><span data-zh="">进阶入口：</span><span data-en="">Go deeper: </span><a href="/hubs/"><span data-zh="">主题聚合</span><span data-en="">topic hubs</span></a> → <a href="/playbooks/"><span data-zh="">任务方案</span><span data-en="">task playbooks</span></a> → <a href="/comparisons/"><span data-zh="">选型对照</span><span data-en="">comparison tables</span></a> → <a href="/deep-reads/"><span data-zh="">深读</span><span data-en="">deep reads</span></a></p>
 <p class="domain-readmeta">

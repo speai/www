@@ -96,6 +96,27 @@
 </nav>
 <p class="kicker"><span data-zh="">领域深度 · 语音与配音</span><span data-en="">Field guide · Speech and voice</span></p>
 <h1><span data-zh="">语音与配音：从录音到一条能用的语音链路</span><span data-en="">Speech and voice: from a recording to a usable voice chain</span></h1>
+<figure class="cx cx-flow" id="w-06-domain-speech-layers" data-cx="w-06-domain-speech-layers" data-cx-kind="flow">
+<figcaption class="cx-cap"><span class="cx-tag"><span data-zh>决策流</span><span data-en>Decision flow</span></span><b class="cx-title"><span data-zh>5 层读完这一页：从判断到行动</span><span data-en>5 layers to read this page: from judgement to action</span></b><span class="cx-meta"><span data-zh>层次按本页编号小节合并，标题原文取自 h2</span><span data-en>Layers merge the page’s numbered h2 sections; titles are verbatim</span></span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">01</span>
+  <span class="cx-step-k"><span data-zh>第 1 层</span><span data-en>Layer 1</span></span><span class="cx-step-t"><span data-zh>一条语音链路的六个环节</span><span data-en>Six stages in one speech chain</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">02</span>
+  <span class="cx-step-k"><span data-zh>第 2 层</span><span data-en>Layer 2</span></span><span class="cx-step-t"><span data-zh>先分三种场景：转写、实时对话、配音 → 采集与前端：先有干净输入，再谈模型</span><span data-en>Separate three use cases: transcription, real-time talk, dubbing → Capture and front end: clean input before model talk</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">03</span>
+  <span class="cx-step-k"><span data-zh>第 3 层</span><span data-en>Layer 3</span></span><span class="cx-step-t"><span data-zh>实时对话：延迟是五段相加 → 模型与格式：ASR、TTS、克隆不是一件事</span><span data-en>Real-time talk: latency is five segments added together → Models and formats: ASR, TTS and cloning are different jobs</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">04</span>
+  <span class="cx-step-k"><span data-zh>第 4 层</span><span data-en>Layer 4</span></span><span class="cx-step-t"><span data-zh>评测：WER、CER、MOS、RTF 各回答什么</span><span data-en>Evaluation: what WER, CER, MOS and RTF actually answer</span></span>
+</li><li class="cx-step">
+  <span class="cx-step-n" aria-hidden="true">05</span>
+  <span class="cx-step-k"><span data-zh>第 5 层</span><span data-en>Layer 5</span></span><span class="cx-step-t"><span data-zh>声音的权利：同意、标识、用途 → 失败分支：先看现象，再查链路</span><span data-en>Rights in a voice: consent, labelling, use → Failure branches: symptom first, then the chain</span></span>
+</li></ol></div>
+<details class="cx-data"><summary><span data-zh>看数据表</span><span data-en>View data table</span></summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col"><span data-zh>步骤</span><span data-en>Step</span></th><th scope="col"><span data-zh>内容</span><span data-en>What</span></th></tr></thead><tbody><tr><th scope="row">1</th><td><span data-zh>一条语音链路的六个环节</span><span data-en>Six stages in one speech chain</span></td></tr><tr><th scope="row">2</th><td><span data-zh>先分三种场景：转写、实时对话、配音 → 采集与前端：先有干净输入，再谈模型</span><span data-en>Separate three use cases: transcription, real-time talk, dubbing → Capture and front end: clean input before model talk</span></td></tr><tr><th scope="row">3</th><td><span data-zh>实时对话：延迟是五段相加 → 模型与格式：ASR、TTS、克隆不是一件事</span><span data-en>Real-time talk: latency is five segments added together → Models and formats: ASR, TTS and cloning are different jobs</span></td></tr><tr><th scope="row">4</th><td><span data-zh>评测：WER、CER、MOS、RTF 各回答什么</span><span data-en>Evaluation: what WER, CER, MOS and RTF actually answer</span></td></tr><tr><th scope="row">5</th><td><span data-zh>声音的权利：同意、标识、用途 → 失败分支：先看现象，再查链路</span><span data-en>Rights in a voice: consent, labelling, use → Failure branches: symptom first, then the chain</span></td></tr></tbody></table></div></details><p class="cx-note"><span data-zh>每层就是把相邻小节合并成一步，不新增观点；每层的完整论证、表和出处见下方对应小节。</span><span data-en>Each layer groups adjacent sections into one step with no new claims; full arguments, tables and sources are in the sections below.</span></p>
+</figure>
+
 <p class="domain-lead"><span data-zh="">你把会议录音丢给模型，转出来的纪要缺人名、断句乱、还把两个人说的话接在一起。语音不是“一个模型”，而是一条链：采集、降噪、断句、识别、改写、合成、播放。先分清你是要转写、实时对话还是配音，再谈像不像真人。</span><span data-en="">You feed a meeting recording to a model. The notes lose names, break sentences in the wrong place and merge two speakers. Speech is not one model; it is a chain: capture, denoise, segmentation, recognition, rewriting, synthesis and playback. Decide whether you need transcription, real-time dialogue or voice-over before chasing a human-sounding voice.</span></p>
 <p class="domain-meta domain-advance"><span data-zh="">进阶入口：</span><span data-en="">Go deeper: </span><a href="/hubs/"><span data-zh="">主题聚合</span><span data-en="">topic hubs</span></a> → <a href="/playbooks/"><span data-zh="">任务方案</span><span data-en="">task playbooks</span></a> → <a href="/comparisons/"><span data-zh="">选型对照</span><span data-en="">comparison tables</span></a> → <a href="/deep-reads/"><span data-zh="">深读</span><span data-en="">deep reads</span></a></p>
 <p class="domain-readmeta">
