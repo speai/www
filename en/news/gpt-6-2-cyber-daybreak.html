@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>OpenAI launches GPT-6.2 Cyber: 82.7% on ExploitBench Plus…</title>
+<meta content="OpenAI formally introduced GPT-6.2 Cyber on 21 December and widened access to cyber-critical models in its Daybreak program. GPT-6.2 Cyber is its…" name="description"/>
+<link href="https://specul.com/en/news/gpt-6-2-cyber-daybreak.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/en/news/gpt-6-2-cyber-daybreak.html" property="og:url"/>
+<meta content="OpenAI launches GPT-6.2 Cyber: 82.7% on ExploitBench Plus…" property="og:title"/>
+<meta content="OpenAI formally introduced GPT-6.2 Cyber on 21 December and widened access to cyber-critical models in its Daybreak program. GPT-6.2 Cyber is its…" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"OpenAI 正式发布 GPT-6.2 Cyber：ExploitBench Plus 82.7%，二进制直补 · Specul","description":"OpenAI formally introduced GPT-6.2 Cyber on 21 December and widened access to cyber-critical models in its Daybreak program. GPT-6.2 Cyber is its…","url":"https://specul.com/en/news/gpt-6-2-cyber-daybreak.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="OpenAI launches GPT-6.2 Cyber: 82.7% on ExploitBench Plus…" name="twitter:title"/><meta content="OpenAI formally introduced GPT-6.2 Cyber on 21 December and widened access to cyber-critical models in its Daybreak program. GPT-6.2 Cyber is its…" name="twitter:description"/><link href="https://specul.com/news/gpt-6-2-cyber-daybreak.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/gpt-6-2-cyber-daybreak.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/gpt-6-2-cyber-daybreak.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main">Skip to main content</a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/news/gpt-6-2-cyber-daybreak.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span>Models</p>
+<h1>OpenAI launches GPT-6.2 Cyber: 82.7% on ExploitBench Plus and direct patching of source-less binaries</h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="/en/updates.html"><span aria-hidden="true">←</span>Back to updates</a>
+<article class="u26-card news-card" id="gpt-6-2-cyber-daybreak">
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag">Models</span></div>
+<p class="u26-p news-lead">OpenAI formally introduced GPT-6.2 Cyber on 21 December and widened access to cyber-critical models in its Daybreak program. GPT-6.2 Cyber is its strongest model at finding exploit chains, patching the flaws involved and red-teaming its own patches: it scores 82.7% on ExploitBench Plus (GPT-6.3 Astra 71.2%, Gemini Titanium 63.5%, Claude Mythos 5.2 36.5%) using roughly one-fifth of Gemini’s mean output tokens, can analyse compiled software and firmware without source and patch binaries directly, and can stand up emulators or use real hardware to verify fixes. On RemoteExploitBench it finishes 100% of runs at max reasoning effort (GPT-6.3 Astra is at 0% because of refusals). Access: GPT-6.2 Cyber is limited to Daybreak Red customers, including via Amazon Bedrock; all Red customers can also use GPT-6.3 Astra with fewer refusals; Blue expands invitations for GPT-6 Astra and GPT-6.1 Sol; and a Daybreak for Cryptography pilot plus private-preview binary scanning with OpenAI security researchers launch alongside.</p>
+<section class="news-sec news-facts"><h2 class="news-h2">Key facts</h2><dl class="u26-dl"><dt>Release</dt><dd>Introduced 21 Dec alongside expanded access to cyber-critical models in Daybreak and a system card; earlier listed as coming soon in the 1 Dec AWS partnership post</dd><dt>Benchmarks</dt><dd>ExploitBench Plus 82.7% (GPT-6.3 Astra 71.2%, Gemini Titanium 63.5%, GPT-6.2 Astra 40.4%, Claude Mythos 5.2 36.5%) at about one-fifth of Gemini’s mean output tokens; ExploitGym 78.3% standard and 75.4% hardened (a 2.9-point drop vs 13.7 for GPT-6 Cyber); RemoteExploitBench 100% at max reasoning effort (GPT-6.3 Astra 0%)</dd><dt>Binaries</dt><dd>Analyses compiled software and firmware without source, patches binaries directly (e.g. a router firmware patch) and verifies fixes on real devices or self-built emulators—giving teams a “scan what they ship” view without source</dd><dt>Access</dt><dd>GPT-6.2 Cyber is limited to Daybreak Red customers (including via Amazon Bedrock); all Red customers get GPT-6.3 Astra with fewer refusals; Blue opens to more testers of GPT-6 Astra and GPT-6.1 Sol; a Daybreak for Cryptography pilot and private-preview binary scanning with OpenAI researchers also launch</dd><dt>Findings</dt><dd>Internal testing surfaced high-impact issues: root on enterprise firewalls without credentials, guest Wi-Fi to root on an enterprise access point, code execution in a privileged mobile-OS process, router takeover within Wi-Fi range and a six-flaw chain in a security appliance’s firmware—all in coordinated disclosure with maintainers</dd><dt>Safeguards</dt><dd>Tighter account security and misuse monitoring, blocking high-risk activity even for approved users; the UK AI Security Institute’s Zero Energy evaluation was solved in every completed run by GPT-6 Astra and GPT-6.2 Astra with safeguards off; OpenAI says cryptography safeguards can hinder legitimate mathematics or security research and will widen trusted access iteratively</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2">Why it matters</h2><div class="news-prose"><p>Closing the loop from finding a vulnerability to patching it to attacking its own patch—and bringing source-less binaries and firmware into pre-release scanning—gives defenders real leverage. But this is packaged as a gated, heavily monitored capability for vetted customers, not a default upgrade to general models. Attack and defence pace will converge further; for ordinary software teams the practical things to watch are the private-preview binary scanning and the widening of Daybreak Blue.</p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2">Boundary / what it does not claim</h2><div class="news-prose"><p>Benchmarks, case studies and access rules come from OpenAI’s official blog and system card—official accounts, partly from internal testing and sanitised, with no third-party reproduction. ExploitBench Plus and similar comparisons use each model’s own maximum reasoning effort; the model is not public and only available to approved Daybreak customers, with misuse-monitoring details undisclosed. OpenAI acknowledges safeguards misfire on some legitimate mathematics and security research. No price numbers are included.</p></div></section>
+<p class="u26-src"><a href="https://openai.com/index/introducing-gpt-6-2-cyber/" rel="noopener" target="_blank">OpenAI blog: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak (21 Dec)</a><span aria-hidden="true"> · </span><a href="https://models.specul.com/en/2026.html#gpt-6-2-cyber-daybreak" rel="noopener" target="_blank">Open original entry</a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
+</nav>
+</body>
+</html>

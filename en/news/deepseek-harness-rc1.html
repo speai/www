@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>DeepSeek Harness 0.3.0-rc.1: code review page, office…</title>
+<meta content="12-12 · Tools · Agent harness / open source" name="description"/>
+<link href="https://specul.com/en/news/deepseek-harness-rc1.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/en/news/deepseek-harness-rc1.html" property="og:url"/>
+<meta content="DeepSeek Harness 0.3.0-rc.1: code review page, office…" property="og:title"/>
+<meta content="12-12 · Tools · Agent harness / open source" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"DeepSeek Harness 0.3.0-rc.1：代码审阅页 + 办公连接器 + QQ/飞书群聊派活 · Specul","description":"12-12 · Tools · Agent harness / open source","url":"https://specul.com/en/news/deepseek-harness-rc1.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="DeepSeek Harness 0.3.0-rc.1: code review page, office…" name="twitter:title"/><meta content="12-12 · Tools · Agent harness / open source" name="twitter:description"/><link href="https://specul.com/news/deepseek-harness-rc1.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/deepseek-harness-rc1.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/deepseek-harness-rc1.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar">
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/news/deepseek-harness-rc1.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<a class="t-skip" href="#main">Skip to main content</a>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-12</span><span>·</span>Tools<span>·</span>Agent harness / open source</p>
+<h1>DeepSeek Harness 0.3.0-rc.1: code review page, office connectors, QQ/Feishu tasking</h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="/en/updates.html"><span aria-hidden="true">←</span>Back to updates</a>
+<article class="u26-card news-card" id="deepseek-harness-rc1">
+<p class="u26-p news-lead">DeepSeek released dsh 0.3.0-rc.1 on 12 December: a code-review page for PRs with an agent, MCP/CLI connector management (Linear, Notion, Tencent Docs, Feishu, WeCom, Tencent Meeting, DingTalk), and experimental IM plugins for QQ/Telegram/Feishu/Lark group and private tasking. MIT-licensed, still a developer preview.</p>
+<section class="news-sec news-facts"><h2 class="news-h2">Key facts</h2><dl class="u26-dl"><dt>Version</dt><dd>0.3.0-rc.1（12-12）</dd><dt>New</dt><dd>Code Review Page / Connector Management / IM Plugin</dd><dt>Licence</dt><dd>MIT (unaudited developer preview)</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2">Why it matters</h2><div class="news-prose"><p>Moving the agent from an editor chat box to an office-and-group-chat workbench — QR-bound bots, group-chat tasking and unified office connectors give domestic workflows (QQ/Feishu/WeCom/DingTalk) a low-friction entry path.</p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2">Boundary · what it does not claim</h2><div class="news-prose"><p>The RC still has compatibility changes; SAFETY.md marks it unaudited — connector grants and plugin permissions must be reviewed like production systems; IM plugins are experimental.</p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2">Primary sources</h2><ul class="news-source-list"><li><a href="https://github.com/deepseek-ai/deepseek-harness/releases" rel="noopener noreferrer" target="_blank">Official GitHub release</a></li><li><a href="https://www.ithome.com/1/041/036.htm" rel="noopener noreferrer" target="_blank">IT Home (12-12)</a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2">Related on Specul</h2><ul class="news-rel-list"><li><a href="https://tools.specul.com/2026.html#deepseek-harness-rc1">Full 2026 supplement entry</a></li><li><a href="https://tools.specul.com/en/">Tools home</a></li><li><a href="https://specul.com/en/updates.html">Specul update archive</a></li><li><a href="https://specul.com/en/">Specul home</a></li></ul></section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
+</nav>
+</body>
+</html>

@@ -1,59 +1,58 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Locally deployable models by resource tier · Selection matrix — Specul</title>
-<meta content="Locally deployable models by resource tier: Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem. Comp…" name="description"/>
+<title>Locally deployable models by resource tier | Specul</title>
+<meta content="Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem." name="description"/>
 <link href="https://specul.com/en/comparisons/local-models.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
-<meta content="Locally deployable models by resource tier · Selection matrix" property="og:site_name"/>
+<meta content="Specul" property="og:site_name"/>
 <meta content="https://specul.com/en/comparisons/local-models.html" property="og:url"/>
-<meta content="Locally deployable models by resource tier · Selection matrix — Specul" property="og:title"/>
-<meta content="Locally deployable models by resource tier: Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem. Comp…" property="og:description"/>
+<meta content="Locally deployable models by resource tier | Specul" property="og:title"/>
+<meta content="Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem." property="og:description"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
 <meta content="#16121f" name="theme-color"/>
-<link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
-<link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce1d4fefe239"></script>
-<link href="../../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
-<link href="../../site.css?v=0dcd60686930" rel="stylesheet"/>
-<link href="https://specul.com/comparisons/local-models.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/comparisons/local-models.html" hreflang="en" rel="alternate"/><link href="https://specul.com/comparisons/local-models.html" hreflang="x-default" rel="alternate"/><link href="../../hub.css?v=a6fb2997587d" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Locally deployable models by re… · Selection matrix — Specul","description":"Locally deployable models by resource tier: Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem. Comp…","url":"https://specul.com/en/comparisons/local-models.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
-<link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
-</head>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/site.css?v=0dcd60686930" rel="stylesheet"/>
+<link href="/hub.css?v=a6fb2997587d" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Locally deployable models by resource tier | Specul","description":"Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem.","url":"https://specul.com/en/comparisons/local-models.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="Locally deployable models by resource tier | Specul" name="twitter:title"/><meta content="Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem." name="twitter:description"/><link href="https://specul.com/comparisons/local-models.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/comparisons/local-models.html" hreflang="en" rel="alternate"/><link href="https://specul.com/comparisons/local-models.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="Specul">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Specul</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav class="nav-links" aria-label="Site navigation">
-        <a href="https://specul.com/en/" aria-current="page">Home</a>
-        <a href="https://learn.specul.com/en/">Learn</a>
-        <a href="https://tools.specul.com/en/">Tools</a>
-        <a href="https://models.specul.com/en/">Models</a>
-        <a href="https://demos.specul.com/en/">Playground</a>
-        <a href="https://oss.specul.com/en/">OSS</a>
-        <a href="https://hardware.specul.com/en/">Compute</a>
-        <a href="https://nav.specul.com/en/">AI Directory</a>
-      </nav>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="Search" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="Search the site"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/comparisons/local-models.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -67,72 +66,93 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/en/" aria-current="page"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
 <main id="main">
 <div class="hub-page">
 <header class="hub-hero">
-<p class="hub-eyebrow"><span data-zh="">选型对照 · 不含价格</span><span data-en="">Selection matrix · no pricing</span></p>
-<h1 class="hub-title"><span data-zh="">本地可部署模型：按资源档对照</span><span data-en="">Locally deployable models by resource tier</span></h1>
-<p class="hub-lede"><span data-zh="">按单卡、多卡与量化生态这些稳定维度，对照适合本地部署的开放权重模型。</span><span data-en="">Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem.</span></p>
-<p class="hub-meta"><span data-zh="">适用问题：在有限显存或单机条件下，哪些开放权重模型可以本地跑？ 最后核验：2026-12-19。</span><span data-en="">Question: Which open-weight models run locally under limited memory or a single machine? Last checked: 2026-12-19.</span></p>
+<p class="hub-eyebrow">Selection matrix · no pricing</p>
+<h1 class="hub-title">Locally deployable models by resource tier</h1>
+<p class="hub-lede">Compare open-weight models suitable for local deployment by single-card, multi-GPU and quantisation ecosystem.</p>
+<p class="hub-meta">Question: Which open-weight models run locally under limited memory or a single machine? Last checked: 2026-12-19.</p>
 </header>
-<nav aria-label="On this page" class="hub-toc"><a href="#answer"><span data-zh="">先看结论</span><span data-en="">Answer first</span></a><a href="#matrix"><span data-zh="">稳定维度对照</span><span data-en="">Stable-dimension matrix</span></a><a href="#choose"><span data-zh="">怎么按条件选</span><span data-en="">Choose by conditions</span></a><a href="#sources"><span data-zh="">来源</span><span data-en="">Sources</span></a></nav>
-<section class="hub-answer" id="answer"><h2><span data-zh="">先看结论</span><span data-en="">Answer first</span></h2><ul><li><span data-zh="">约 16GB 内可优先看 gpt-oss 20B（MXFP4）与 Gemma 4 小杯、 MiniCPM5。</span><span data-en="">Around 16GB look first at gpt-oss 20B (MXFP4), small Gemma 4 tiers and MiniCPM5.</span></li><li><span data-zh="">27B–32B 档适合单张数据中心卡或多卡消费级。</span><span data-en="">27B–32B suits one datacentre card or multi-consumer-GPU setups.</span></li><li><span data-zh="">超大 MoE 需多卡集群并按官方量化档部署。</span><span data-en="">Very large MoEs need multi-GPU clusters and official quantised builds.</span></li></ul></section>
-<section class="hub-section" id="matrix"><h2 class="hub-h2"><span data-zh="">稳定维度对照</span><span data-en="">Stable-dimension matrix</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh="">许可</span><span data-en="">Licence</span></th><th scope="col"><span data-zh="">典型资源档</span><span data-en="">Typical resource tier</span></th><th scope="col"><span data-zh="">量化/交付</span><span data-en="">Quantisation / delivery</span></th><th scope="col"><span data-zh="">适合场景</span><span data-en="">Fit</span></th></tr></thead><tbody><tr><td><span data-zh="">gpt-oss 20B / 120B</span><span data-en="">gpt-oss 20B / 120B</span></td><td><span data-zh="">Apache-2.0</span><span data-en="">Apache-2.0</span></td><td><span data-zh="">20B 单卡；120B 单卡服务器/多卡</span><span data-en="">20B single card; 120B server card or multi-GPU</span></td><td><span data-zh="">官方以 MXFP4 量化交付</span><span data-en="">Shipped MXFP4-quantised</span></td><td><span data-zh="">离线问答与教学</span><span data-en="">Offline Q&amp;A and teaching</span></td></tr><tr><td><span data-zh="">Gemma 4（E2B/E4B 到 31B）</span><span data-en="">Gemma 4 (E2B/E4B to 31B)</span></td><td><span data-zh="">Apache-2.0 + 使用政策</span><span data-en="">Apache-2.0 plus use policy</span></td><td><span data-zh="">端侧/笔电/单卡多档</span><span data-en="">On-device, laptop, single card tiers</span></td><td><span data-zh="">官方多档，GGUF 生态成熟</span><span data-en="">Many tiers, mature GGUF ecosystem</span></td><td><span data-zh="">端侧与私有助手</span><span data-en="">On-device and private assistants</span></td></tr><tr><td><span data-zh="">MiniCPM5 1B / 2B</span><span data-en="">MiniCPM5 1B / 2B</span></td><td><span data-zh="">Apache-2.0</span><span data-en="">Apache-2.0</span></td><td><span data-zh="">端侧小内存</span><span data-en="">Small on-device memory</span></td><td><span data-zh="">小杯密集，含训练数据开放</span><span data-en="">Small dense models with open training data</span></td><td><span data-zh="">边缘设备与中文小助手</span><span data-en="">Edge devices and Chinese mini assistants</span></td></tr><tr><td><span data-zh="">Phi-4 reasoning 系</span><span data-en="">Phi-4 reasoning line</span></td><td><span data-zh="">MIT</span><span data-en="">MIT</span></td><td><span data-zh="">4B–15B 单卡</span><span data-en="">4B–15B single card</span></td><td><span data-zh="">GGUF 生态较薄，需核对</span><span data-en="">Thin GGUF ecosystem; check</span></td><td><span data-zh="">小尺寸推理任务</span><span data-en="">Small reasoning tasks</span></td></tr><tr><td><span data-zh="">Qwen3.8 27B 密集</span><span data-en="">Qwen3.8 27B dense</span></td><td><span data-zh="">Apache-2.0</span><span data-en="">Apache-2.0</span></td><td><span data-zh="">27B 单张高显存卡或多卡</span><span data-en="">27B on a high-memory card or multi-GPU</span></td><td><span data-zh="">密集权重，量化路径清晰</span><span data-en="">Dense weights with clear quantisation</span></td><td><span data-zh="">中文与代码本地助手</span><span data-en="">Chinese and coding local assistant</span></td></tr><tr><td><span data-zh="">GLM-5.3-Flash</span><span data-en="">GLM-5.3-Flash</span></td><td><span data-zh="">MIT</span><span data-en="">MIT</span></td><td><span data-zh="">Flash 档，本地优先</span><span data-en="">Flash tier, local-first</span></td><td><span data-zh="">以模型卡为准</span><span data-en="">See model card</span></td><td><span data-zh="">中文 Agent</span><span data-en="">Chinese agents</span></td></tr></tbody></table></div></section>
-<section class="hub-section" id="choose"><h2 class="hub-h2"><span data-zh="">怎么按条件选</span><span data-en="">How to choose by conditions</span></h2><ol class="hub-steps"><li><span data-zh="">先量可用显存与内存，再按“权重 + KV 缓存 + 余量”筛掉跑不动的档。</span><span data-en="">Measure memory first and eliminate tiers that do not fit weights plus KV cache.</span></li><li><span data-zh="">端侧与笔电选 2B–15B；单卡服务器看 20B–32B；更大看多卡。</span><span data-en="">Pick 2B–15B for devices and laptops, 20B–32B for single server cards, multi-GPU beyond.</span></li><li><span data-zh="">确认推理引擎与量化格式在你选用的引擎里有维护。</span><span data-en="">Check your serving engine maintains the model and quantisation format.</span></li><li><span data-zh="">按许可核对商用与分发；不确定时优先 Apache-2.0 与 MIT。</span><span data-en="">Check commercial and redistribution terms; prefer Apache-2.0 or MIT.</span></li></ol></section>
-<aside class="hub-boundary"><h2><span data-zh="">边界与不适用</span><span data-en="">Boundaries and non-goals</span></h2><p><span data-zh="">不列出具体价格或硬件报价，也不承诺任何模型在特定设备上的速度；资源档是保守估算，实测为准。</span><span data-en="">No prices or quotes and no speed guarantees; tiers are conservative estimates.</span></p></aside>
-<section class="hub-section hub-related"><h2 class="hub-h2"><span data-zh="">延伸阅读</span><span data-en="">Further reading</span></h2><div class="hub-cards"><a class="hub-card" href="https://models.specul.com/guides/edge-deployment.html"><b><span data-zh="">端侧部署：带宽、量化与功耗的三重约束</span><span data-en="">Edge deployment: bandwidth, quantisation and power</span></b><span><span data-zh="">模型 · 端侧不是「小一号的服务器」。内存带宽、功耗和散热先于算力成为上限。选型要按 token/s、内存峰值和持续功耗…</span><span data-en="">Models · An edge device is not a small server: memory bandwidth, power and coo…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/quantization-formats-in-depth/"><b><span data-zh="">量化格式全解：GGUF、AWQ、GPTQ 与 FP8</span><span data-en="">Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</span></b><span><span data-zh="">学 AI · 压体积的门道。这一课讲量化格式全解：格式地图（GGUF 绑 llama.cpp/Ollama、AWQ/GPTQ…</span><span data-en="">Learn · The craft of compressing size. This lesson covers quantization format…</span></span></a><a class="hub-card" href="https://quant.specul.com/benchmark/"><b><span data-zh="">量化基准专栏</span><span data-en="">Quantization Benchmark Section</span></b><span><span data-zh="">量化选型 · 官方跑分 × 量化保真度 = 估算质量分。纵向比同一模型的不同档位，横向比不同模型、不同体积。</span><span data-en="">Quant selection · 官方跑分 × 量化保真度 = 估算质量分。纵向比同一模型的不同档位，横向比不同模型、不同体积。</span></span></a><a class="hub-card" href="https://quant.specul.com/"><b><span data-zh="">量化选型矩阵</span><span data-en="">Quantization Selection Matrix</span></b><span><span data-zh="">模型 · 点选你的显存预算与量化档，直接看这一档在指定基准上大约能跑多少分。官方分 × 保真度 = 估算分。</span><span data-en="">Models · 点选你的显存预算与量化档，直接看这一档在指定基准上大约能跑多少分。官方分 × 保真度 = 估算分。</span></span></a><a class="hub-card" href="https://oss.specul.com/en/repos/graphify.html"><b><span data-zh="">Graphify</span><span data-en="">Graphify</span></b><span><span data-zh="">开源库 · Graphify-Labs / graphify</span><span data-en="">OSS · Graphify-Labs / graphify</span></span></a><a class="hub-card" href="https://oss.specul.com/en/repos/llama-cpp.html"><b><span data-zh="">llama.cpp</span><span data-en="">llama.cpp</span></b><span><span data-zh="">开源库 · ggml-org / llama.cpp</span><span data-en="">OSS · ggml-org / llama.cpp</span></span></a></div></section>
-<section aria-label="Sources" class="hub-sources" id="sources"><h2><span data-zh="">来源与核验</span><span data-en="">Sources and verification</span></h2><p class="hub-meta"><span data-zh="">来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en="">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://huggingface.co/openai/gpt-oss-20b" rel="noopener" target="_blank">gpt-oss 模型卡</a></li><li><a href="https://ai.google.dev/gemma/docs" rel="noopener" target="_blank">Gemma 4 文档</a></li><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener" target="_blank">llama.cpp 仓库</a></li><li><a href="https://docs.ollama.com/" rel="noopener" target="_blank">Ollama 文档</a></li></ul></section>
+<nav aria-label="On this page" class="hub-toc"><a href="#answer">Answer first</a><a href="#matrix">Stable-dimension matrix</a><a href="#choose">Choose by conditions</a><a href="#sources">Sources</a></nav>
+<section class="hub-answer" id="answer"><h2>Answer first</h2><ul><li>Around 16GB look first at gpt-oss 20B (MXFP4), small Gemma 4 tiers and MiniCPM5.</li><li>27B–32B suits one datacentre card or multi-consumer-GPU setups.</li><li>Very large MoEs need multi-GPU clusters and official quantised builds.</li></ul></section>
+<section class="hub-section" id="matrix"><h2 class="hub-h2">Stable-dimension matrix</h2><figure class="cx cx-matrix" data-cx="w-01-local-models-matrix" data-cx-kind="matrix" id="w-01-local-models-matrix">
+<figcaption class="cx-cap"><span class="cx-tag">Glyph matrix</span><b class="cx-title">Gate check: 6 options × 4 gates</b><span class="cx-meta">Judged from this page’s own table only · 6 rows</span></figcaption>
+<div class="cx-body"><p class="cx-sr">Screen-reader note: ● yes, ◐ partial, ○ no, ? unknown, · not applicable.</p><div class="cx-scroll"><table class="cx-matrix"><thead><tr><th class="cx-mh-name">Option</th><th>OSI licence</th><th>Edge / single box</th><th>Official quant</th><th>Chinese use</th><th class="cx-mh-total">Cov.</th></tr></thead><tbody><tr><th class="cx-rowh">gpt-oss 20B / 120B<small>Key: 20B single card; 120B server card or multi-GPU</small></th><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="unknown">?</td><td class="cx-tot">3<span>/4</span></td></tr><tr><th class="cx-rowh">Gemma 4 (E2B/E4B to 31B)<small>Key: On-device, laptop, single card tiers</small></th><td data-v="partial">◐</td><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="unknown">?</td><td class="cx-tot">2.5<span>/4</span></td></tr><tr><th class="cx-rowh">MiniCPM5 1B / 2B<small>Key: Small on-device memory</small></th><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="yes">●</td><td class="cx-tot">3<span>/4</span></td></tr><tr><th class="cx-rowh">Phi-4 reasoning line<small>Key: 4B–15B single card</small></th><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="partial">◐</td><td data-v="unknown">?</td><td class="cx-tot">2.5<span>/4</span></td></tr><tr><th class="cx-rowh">Qwen3.8 27B dense<small>Key: 27B on a high-memory card or multi-GPU</small></th><td data-v="yes">●</td><td data-v="partial">◐</td><td data-v="yes">●</td><td data-v="yes">●</td><td class="cx-tot">3.5<span>/4</span></td></tr><tr><th class="cx-rowh">GLM-5.3-Flash<small>Key: Flash tier, local-first</small></th><td data-v="yes">●</td><td data-v="yes">●</td><td data-v="unknown">?</td><td data-v="yes">●</td><td class="cx-tot">3<span>/4</span></td></tr></tbody></table></div><div class="cx-legend" role="list"><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-yes">●</b>Yes</span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-partial">◐</b>Partial</span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-no">○</b>No</span><span class="cx-lg" role="listitem"><b aria-hidden="true" class="cx-g cx-g-unknown">?</b>Unknown</span></div></div>
+<p class="cx-note">The four columns are gate questions distilled from the page’s own four dimensions; ● stated yes, ◐ conditional or partial, ○ stated no, ? not stated in the original table. No outside facts, no scoring or ranking; exact wording stays in the table below.</p>
+</figure>
+<div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col">Licence</th><th scope="col">Typical resource tier</th><th scope="col">Quantisation / delivery</th><th scope="col">Fit</th></tr></thead><tbody><tr><td>gpt-oss 20B / 120B</td><td>Apache-2.0</td><td>20B single card; 120B server card or multi-GPU</td><td>Shipped MXFP4-quantised</td><td>Offline Q&amp;A and teaching</td></tr><tr><td>Gemma 4 (E2B/E4B to 31B)</td><td>Apache-2.0 plus use policy</td><td>On-device, laptop, single card tiers</td><td>Many tiers, mature GGUF ecosystem</td><td>On-device and private assistants</td></tr><tr><td>MiniCPM5 1B / 2B</td><td>Apache-2.0</td><td>Small on-device memory</td><td>Small dense models with open training data</td><td>Edge devices and Chinese mini assistants</td></tr><tr><td>Phi-4 reasoning line</td><td>MIT</td><td>4B–15B single card</td><td>Thin GGUF ecosystem; check</td><td>Small reasoning tasks</td></tr><tr><td>Qwen3.8 27B dense</td><td>Apache-2.0</td><td>27B on a high-memory card or multi-GPU</td><td>Dense weights with clear quantisation</td><td>Chinese and coding local assistant</td></tr><tr><td>GLM-5.3-Flash</td><td>MIT</td><td>Flash tier, local-first</td><td>See model card</td><td>Chinese agents</td></tr></tbody></table></div></section>
+<section class="hub-section" id="choose"><h2 class="hub-h2">How to choose by conditions</h2><figure class="cx cx-flow" data-cx="w-02-local-models-flow" data-cx-kind="flow" id="w-02-local-models-flow">
+<figcaption class="cx-cap"><span class="cx-tag">Decision flow</span><b class="cx-title">Eliminate by condition: 4 steps to a shortlist</b><span class="cx-meta">Original steps · judge in order</span></figcaption>
+<div class="cx-body"><ol class="cx-flow cx-flow-col"><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">01</span>
+<span class="cx-step-t">Measure memory first and eliminate tiers that do not fit weights plus KV cache.</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">02</span>
+<span class="cx-step-t">Pick 2B–15B for devices and laptops, 20B–32B for single server cards, multi-GPU beyond.</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">03</span>
+<span class="cx-step-t">Check your serving engine maintains the model and quantisation format.</span>
+</li><li class="cx-step">
+<span aria-hidden="true" class="cx-step-n">04</span>
+<span class="cx-step-t">Check commercial and redistribution terms; prefer Apache-2.0 or MIT.</span>
+</li></ol></div>
+<details class="cx-data"><summary>View data table</summary><div class="cx-data-wrap"><table class="cx-tbl"><thead><tr><th scope="col">Step</th><th scope="col">What</th></tr></thead><tbody><tr><th scope="row">1</th><td>Measure memory first and eliminate tiers that do not fit weights plus KV cache.</td></tr><tr><th scope="row">2</th><td>Pick 2B–15B for devices and laptops, 20B–32B for single server cards, multi-GPU beyond.</td></tr><tr><th scope="row">3</th><td>Check your serving engine maintains the model and quantisation format.</td></tr><tr><th scope="row">4</th><td>Check commercial and redistribution terms; prefer Apache-2.0 or MIT.</td></tr></tbody></table></div></details><p class="cx-note">Steps are the page’s original “How to choose by conditions” text, with no conditions added or removed; read top to bottom.</p>
+</figure></section>
+<aside class="hub-boundary"><h2>Boundaries and non-goals</h2><p>No prices or quotes and no speed guarantees; tiers are conservative estimates.</p></aside>
+<section class="hub-section hub-related"><h2 class="hub-h2">Further reading</h2><div class="hub-cards"><a class="hub-card" href="https://models.specul.com/en/guides/edge-deployment.html"><b>Edge deployment: bandwidth, quantisation and power</b><span>Models · An edge device is not a small server: memory bandwidth, power and coo…</span></a><a class="hub-card" href="https://learn.specul.com/en/course/quantization-formats-in-depth/"><b>Quantization formats in depth: GGUF, AWQ, GPTQ, and FP8</b><span>Learn · The craft of compressing size. This lesson covers quantization format…</span></a><a class="hub-card" href="https://quant.specul.com/benchmark/"><b>Quantization Benchmark Section</b><span>Quant selection · 官方跑分 × 量化保真度 = 估算质量分。纵向比同一模型的不同档位，横向比不同模型、不同体积。</span></a><a class="hub-card" href="https://quant.specul.com/"><b>量化选型矩阵</b><span>Models · 点选你的显存预算与量化档，直接看这一档在指定基准上大约能跑多少分。官方分 × 保真度 = 估算分。</span></a><a class="hub-card" href="https://oss.specul.com/en/repos/graphify.html"><b>Graphify</b><span>OSS · Graphify-Labs / graphify</span></a><a class="hub-card" href="https://oss.specul.com/en/repos/llama-cpp.html"><b>llama.cpp</b><span>OSS · ggml-org / llama.cpp</span></a></div></section>
+<section aria-label="Sources" class="hub-sources" id="sources"><h2>Sources and verification</h2><p class="hub-meta">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</p><ul><li><a href="https://huggingface.co/openai/gpt-oss-20b" rel="noopener" target="_blank">gpt-oss 模型卡</a></li><li><a href="https://ai.google.dev/gemma/docs" rel="noopener" target="_blank">Gemma 4 文档</a></li><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener" target="_blank">llama.cpp 仓库</a></li><li><a href="https://docs.ollama.com/" rel="noopener" target="_blank">Ollama 文档</a></li></ul></section>
 </div>
 </main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy">Specul · specul.com</span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener">Source</a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/en/legal.html">Legal</a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/en/legal.html#s8">Privacy</a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
-    <a href="https://specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◎</span>Home</a>
-    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
-    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
-    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
 </nav>
 </body>
 </html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Sui Agent Payments enters mainnet public beta: x402 with a…</title>
+<meta content="Sui launched Agent Payments in public beta on its mainnet on 17 December: using x402 as the payment standard, users deposit USDC into a self-custodied…" name="description"/>
+<link href="https://specul.com/en/news/sui-agent-payments.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/en/news/sui-agent-payments.html" property="og:url"/>
+<meta content="Sui Agent Payments enters mainnet public beta: x402 with a…" property="og:title"/>
+<meta content="Sui launched Agent Payments in public beta on its mainnet on 17 December: using x402 as the payment standard, users deposit USDC into a self-custodied…" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Sui Agent Payments 主网公测：x402 + USDC 自托管金库，链上合约强制执行预算 · Specul","description":"Sui launched Agent Payments in public beta on its mainnet on 17 December: using x402 as the payment standard, users deposit USDC into a self-custodied…","url":"https://specul.com/en/news/sui-agent-payments.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="https://specul.com/assets/updates/sui-agent-payments.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/sui-agent-payments.webp" name="twitter:image"/>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Sui Agent Payments enters mainnet public beta: x402 with a…" name="twitter:title"/><meta content="Sui launched Agent Payments in public beta on its mainnet on 17 December: using x402 as the payment standard, users deposit USDC into a self-custodied…" name="twitter:description"/><link href="https://specul.com/news/sui-agent-payments.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/sui-agent-payments.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/sui-agent-payments.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main">Skip to main content</a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/news/sui-agent-payments.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-17</span><span>·</span>Chain</p>
+<h1>Sui Agent Payments enters mainnet public beta: x402 with a self-custodied USDC vault and on-chain budget limits</h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="/en/updates.html"><span aria-hidden="true">←</span>Back to updates</a>
+<article class="u26-card news-card" id="sui-agent-payments">
+<figure class="u26-card-fig"><img alt="移动支付示意（非 Sui 产品界面）；Sui Agent Payments 用 USDC 与链上预算合约让 agent 按次付费。" decoding="async" height="450" loading="lazy" src="/assets/updates/sui-agent-payments.webp" width="800"/><figcaption><span class="u26-fig-cap">Mobile payment for illustration (not the Sui product UI); Sui Agent Payments uses USDC and on-chain budget contracts for pay-per-call agents.</span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Mobile_Payment.jpg" rel="noopener" target="_blank">Richard Tanzer Fotografie / VeroPay</a> · CC BY-SA 3.0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-17</span><span class="u26-tag">Chain</span></div>
+<p class="u26-p news-lead">Sui launched Agent Payments in public beta on its mainnet on 17 December: using x402 as the payment standard, users deposit USDC into a self-custodied vault and Sui smart contracts enforce total budget, per-transaction caps and expiry at settlement, with agents connecting through an MCP server; every payment produces an on-chain receipt and gas is sponsored. The launch catalogue lists 50+ pay-per-call services (54 named), including Alibaba Cloud Model Studio, Walrus, OpenRouter, Groq and Mistral. Third-party analysts caution that real agent purchasing is still a small share of x402 transactions, so actual usage on Sui needs continued observation.</p>
+<section class="news-sec news-facts"><h2 class="news-h2">Key facts</h2><dl class="u26-dl"><dt>Status</dt><dd>Sui mainnet public beta; built on the x402 standard</dd><dt>Funds</dt><dd>Self-custodied USDC vault; settled by Sui smart contracts</dd><dt>Limits</dt><dd>Contract-enforced total budget, per-payment cap and expiry</dd><dt>Access</dt><dd>MCP server; sponsored gas; on-chain receipt per payment</dd><dt>Catalogue</dt><dd>50+ pay-per-call services at launch (54 listed)</dd><dt>Examples</dt><dd>Alibaba Cloud Model Studio, Walrus, OpenRouter, Groq, Mistral and more</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2">Why it matters</h2><div class="news-prose"><p>It moves pay-per-call from prepaid API keys to on-chain authorisation: an agent can hold a budget credential with a total cap, per-payment limit and expiry, and merchants no longer need an account for every agent.</p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2">Boundary / what it does not claim</h2><div class="news-prose"><p>Public-beta volume and real demand are unproven; the x402 ecosystem faces wash-trading and Sybil concerns; mainland China strictly regulates virtual-currency business, so this pilot should not be treated as a compliant domestic payment scheme.</p></div></section>
+<p class="u26-src"><a href="https://tools.specul.com/chain/2026.html#sui-agent-payments" rel="noopener" target="_blank">Open original entry</a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
+</nav>
+</body>
+</html>

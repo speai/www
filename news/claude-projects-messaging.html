@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../brand.js?v=ce1d4fefe239"></script>
-
+<script defer="" src="../brand.js?v=bdf305967330"></script>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Claude Projects 互发消息 Beta 上线：项目间可直接问答 · Specul</title>
@@ -18,12 +17,11 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="../brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Claude Projects 互发消息 Beta 上线：项目间可直接问答 · Specul", "description": "Anthropic 12-22 在 Claude 更新日志中上线 Beta 功能：允许一个 Claude 项目给你的其他项目发消息并接收回复，回复中会标注来自哪个项目，请求项目可继续引用该结果；首次给其他项目发消息时会请求授权，提供「Allow once」与「Always allow」，也可在项目设", "url": "https://specul.com/news/claude-projects-messaging.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
-<link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
-</head>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/claude-projects-messaging.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/claude-projects-messaging.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/claude-projects-messaging.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
@@ -35,16 +33,16 @@
 <span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
 </span>
 </a>
-<nav class="nav-links" aria-label="站点导航">
-        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
-        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
-        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
-        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
-        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
-        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
-        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
-      </nav>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -52,7 +50,7 @@
 <span class="nav-tools">
 <a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/claude-projects-messaging.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -70,15 +68,15 @@
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
 <p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
@@ -89,7 +87,6 @@
 <div class="container">
 <p class="news-kicker"><span class="news-date">12-22</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
 <h1><span data-zh="">Claude Projects 可互发消息：一个项目能直接询问并引用另一个项目的回复</span><span data-en="">Claude Projects can message each other: one project can ask another and cite its reply</span></h1>
-
 </div>
 </section>
 <section class="news-body">
@@ -97,47 +94,45 @@
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
 <article class="u26-card news-card" id="claude-projects-messaging">
 <div class="u26-meta"><span class="u26-badge">2026-12-22</span><span class="u26-tag"><span data-zh="">工具</span><span data-en="">Tools</span></span></div>
-
 <p class="u26-p news-lead"><span data-zh="">Anthropic 12-22 在 Claude 更新日志中上线 Beta 功能：允许一个 Claude 项目给你的其他项目发消息并接收回复，回复中会标注来自哪个项目，请求项目可继续引用该结果；首次给其他项目发消息时会请求授权，提供「Allow once」与「Always allow」，也可在项目设置中关闭该项目的消息接收。目前面向 Claude 应用中的 Pro、Max 与 Ultra 方案 Beta 开放，可能随测试调整。</span><span data-en="">Anthropic added a beta feature to Claude on 22 December: one Claude project can message your other projects and receive a reply; the reply shows which project it came from and the requesting project can use the answer. The first time a project messages another, Claude asks for permission with Allow once and Always allow, and messaging can be turned off for a project in settings. It is beta for Pro, Max and Ultra plans in the Claude apps and may change during testing.</span></p>
 <section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">能力 / capability</span><span data-en="">Capability</span></dt><dd><span data-zh="">一个项目可给其他项目发消息并收到回复，回复标注来源项目，请求项目可引用结果。</span><span data-en="">One project can message other projects, receive a reply that names the source project and cite the result.</span></dd><dt><span data-zh="">权限 / permissions</span><span data-en="">Permissions</span></dt><dd><span data-zh="">首次跨项目发消息需授权（Allow once / Always allow）；可在项目设置中关闭接收消息。</span><span data-en="">First cross-project message asks permission (Allow once / Always allow); receiving can be disabled in project settings.</span></dd><dt><span data-zh="">状态 / status</span><span data-en="">Status</span></dt><dd><span data-zh="">Beta；Claude 应用中的 Pro / Max / Ultra 方案；测试期间可能变动。</span><span data-en="">Beta; Pro / Max / Ultra plans in the Claude apps; may change during beta.</span></dd><dt><span data-zh="">边界 / boundary</span><span data-en="">Boundary</span></dt><dd><span data-zh="">不是后台自治 Agent 编排或跨账号通信；只在同一账号的项目之间工作。</span><span data-en="">Not autonomous background agent orchestration or cross-account messaging; works between projects of the same account.</span></dd></dl></section>
 <section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">这是把「项目」从静态知识库变成可被其他项目调用的专家/子代理的一步，对研究多项目协作、权限确认与上下文隔离的产品设计很有参考价值。</span><span data-en="">It turns projects from static knowledge bases into specialists/subagents other projects can ask, a useful product reference for multi-project collaboration, permission prompts and context isolation.</span></p></div></section>
 <section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">仍是 Beta：仅限同一账号内项目间发消息，不是跨账号、不是后台自主循环，也不保证 Anthropic 之外的 Agent 生态互通；仅面向 Pro/Max/Ultra 方案，且官方说测试期间可能改动；本机未测试消息延迟、上下文长度与配额。</span><span data-en="">Still beta: only project-to-project messaging within one account — not cross-account, not an autonomous background loop, and no guarantee of interoperability outside Anthropic’s ecosystem; limited to Pro/Max/Ultra and may change during testing; message latency, context limits and quotas were not tested here.</span></p></div></section>
-
 <p class="u26-src"><a href="https://claude.com/changelog/projects-can-message-each-other" rel="noopener" target="_blank"><span data-zh="">Anthropic Claude 更新日志（12-22）</span><span data-en="">Anthropic Claude changelog (22 December)</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/2026.html#claude-projects-messaging" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
 </article>
 </div>
 </section>
-</main></main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
-    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
-    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
-    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
-    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
 </nav>
 </body>
 </html>

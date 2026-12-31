@@ -1,29 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../brand.js?v=ce1d4fefe239"></script>
-
+<script defer="" src="../brand.js?v=bdf305967330"></script>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>OpenClaw 2026.12.21：SSH 远程沙箱与跨会话修复 · Specul</title>
-<meta content="OpenClaw 12-21 发布 v2026.12.21：修复会话与跨会话请求/repair requests 的处理，新增 SSH 远程执行环境（沙箱配置 `host: &quot;ssh&quot;`），让 Agent 在另一台主机上运行工具；同时加入配置降级警告与多项安全修复。OpenClaw 本体已收录在站内" name="description"/>
+<meta content='OpenClaw 12-21 发布 v2026.12.21：修复会话与跨会话请求/repair requests 的处理，新增 SSH 远程执行环境（沙箱配置 `host: "ssh"`），让 Agent 在另一台主机上运行工具；同时加入配置降级警告与多项安全修复。OpenClaw 本体已收录在站内' name="description"/>
 <link href="https://specul.com/news/openclaw-2026-12-21.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="Specul" property="og:site_name"/>
 <meta content="https://specul.com/news/openclaw-2026-12-21.html" property="og:url"/>
 <meta content="OpenClaw 2026.12.21 发布：修复跨会话请求与 repair 流程，支持 SSH 远程沙箱" property="og:title"/>
-<meta content="OpenClaw 12-21 发布 v2026.12.21：修复会话与跨会话请求/repair requests 的处理，新增 SSH 远程执行环境（沙箱配置 `host: &quot;ssh&quot;`），让 Agent 在另一台主机上运行工具；同时加入配置降级警告与多项安全修复。OpenClaw 本体已收录在站内 OSS 目录，本次更新适合长期在线、跨机器部署的 Agent 用户先看升级说明再迁移。" property="og:description"/>
+<meta content='OpenClaw 12-21 发布 v2026.12.21：修复会话与跨会话请求/repair requests 的处理，新增 SSH 远程执行环境（沙箱配置 `host: "ssh"`），让 Agent 在另一台主机上运行工具；同时加入配置降级警告与多项安全修复。OpenClaw 本体已收录在站内 OSS 目录，本次更新适合长期在线、跨机器部署的 Agent 用户先看升级说明再迁移。' property="og:description"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="../brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenClaw 2026.12.21：SSH 远程沙箱与跨会话修复 · Specul", "description": "OpenClaw 12-21 发布 v2026.12.21：修复会话与跨会话请求/repair requests 的处理，新增 SSH 远程执行环境（沙箱配置 `host: \"ssh\"`），让 Agent 在另一台主机上运行工具；同时加入配置降级警告与多项安全修复。OpenClaw 本体已收录在站内", "url": "https://specul.com/news/openclaw-2026-12-21.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
-<link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
-</head>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/openclaw-2026-12-21.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/openclaw-2026-12-21.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/openclaw-2026-12-21.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
@@ -35,16 +33,16 @@
 <span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
 </span>
 </a>
-<nav class="nav-links" aria-label="站点导航">
-        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
-        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
-        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
-        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
-        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
-        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
-        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
-      </nav>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -52,7 +50,7 @@
 <span class="nav-tools">
 <a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/openclaw-2026-12-21.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -70,15 +68,15 @@
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
 <p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
@@ -89,7 +87,6 @@
 <div class="container">
 <p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
 <h1><span data-zh="">OpenClaw 2026.12.21 发布：修复跨会话请求与 repair 流程，支持 SSH 远程沙箱</span><span data-en="">OpenClaw 2026.12.21 fixes cross-session and repair requests and adds SSH remote sandboxes</span></h1>
-
 </div>
 </section>
 <section class="news-body">
@@ -97,47 +94,45 @@
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
 <article class="u26-card news-card" id="openclaw-2026-12-21">
 <div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">工具</span><span data-en="">Tools</span></span></div>
-
-<p class="u26-p news-lead"><span data-zh="">OpenClaw 12-21 发布 v2026.12.21：修复会话与跨会话请求/repair requests 的处理，新增 SSH 远程执行环境（沙箱配置 `host: &quot;ssh&quot;`），让 Agent 在另一台主机上运行工具；同时加入配置降级警告与多项安全修复。OpenClaw 本体已收录在站内 OSS 目录，本次更新适合长期在线、跨机器部署的 Agent 用户先看升级说明再迁移。</span><span data-en="">OpenClaw released v2026.12.21 on 21 December: it fixes session, cross-session request and repair-request handling, adds an SSH remote execution environment (sandbox `host: &quot;ssh&quot;`) so agents can run tools on another host, and includes config downgrade warnings plus a set of security fixes. OpenClaw is already in this site&#x27;s OSS directory; teams running always-on or multi-machine agents should read the upgrade notes before moving.</span></p>
-<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">会话与修复 / sessions</span><span data-en="">Sessions</span></dt><dd><span data-zh="">修复会话状态与跨会话请求（cross-session requests）处理，并修正 repair requests 的流程，减少多会话并行时请求串线或修复未生效的情况。</span><span data-en="">Fixes session state and cross-session request handling and corrects the repair-request flow, reducing crossed requests or ineffective repairs when several sessions run in parallel.</span></dd><dt><span data-zh="">SSH 远程环境 / SSH sandbox</span><span data-en="">SSH sandbox</span></dt><dd><span data-zh="">新增 SSH 远程执行环境，沙箱配置支持 `host: &quot;ssh&quot;`，将工具执行放到远端主机；适合把重任务、隔离环境或内网机器接入同一 OpenClaw 实例；具体主机密钥、权限与连接参数需按官方文档配置。</span><span data-en="">Adds an SSH remote execution environment with `host: &quot;ssh&quot;` in the sandbox configuration, moving tool execution to a remote host; useful for connecting heavy jobs, isolated environments or intranet machines to one OpenClaw instance; keys, permissions and connection parameters must follow the official docs.</span></dd><dt><span data-zh="">配置与安全 / config and security</span><span data-en="">Config and security</span></dt><dd><span data-zh="">加入配置降级警告（config downgrade warnings），当配置由新版本字段回落到旧格式时提示；同版本包含多项安全修复，升级前应查看 release notes 并备份配置与凭据。</span><span data-en="">Adds config downgrade warnings when settings fall back from newer fields to older formats; the release also carries security fixes, so read the notes and back up configs and credentials before upgrading.</span></dd><dt><span data-zh="">边界 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">本文只依据 GitHub Release 说明整理，未逐项复现 SSH 沙箱与修复；SSH 远程执行意味着主机密钥、网络可达性与远端权限链需要单独审计；版本号 2026.12.21 为日期式标签，不是 LTS 承诺；不含价格数字。</span><span data-en="">Based only on the GitHub release notes; SSH sandboxing and the fixes were not reproduced item by item; remote SSH execution adds host keys, network reachability and remote permission chains that need separate review; 2026.12.21 is a date-style tag, not an LTS promise; no pricing numbers.</span></dd></dl></section>
+<p class="u26-p news-lead"><span data-zh="">OpenClaw 12-21 发布 v2026.12.21：修复会话与跨会话请求/repair requests 的处理，新增 SSH 远程执行环境（沙箱配置 `host: "ssh"`），让 Agent 在另一台主机上运行工具；同时加入配置降级警告与多项安全修复。OpenClaw 本体已收录在站内 OSS 目录，本次更新适合长期在线、跨机器部署的 Agent 用户先看升级说明再迁移。</span><span data-en="">OpenClaw released v2026.12.21 on 21 December: it fixes session, cross-session request and repair-request handling, adds an SSH remote execution environment (sandbox `host: "ssh"`) so agents can run tools on another host, and includes config downgrade warnings plus a set of security fixes. OpenClaw is already in this site's OSS directory; teams running always-on or multi-machine agents should read the upgrade notes before moving.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">会话与修复 / sessions</span><span data-en="">Sessions</span></dt><dd><span data-zh="">修复会话状态与跨会话请求（cross-session requests）处理，并修正 repair requests 的流程，减少多会话并行时请求串线或修复未生效的情况。</span><span data-en="">Fixes session state and cross-session request handling and corrects the repair-request flow, reducing crossed requests or ineffective repairs when several sessions run in parallel.</span></dd><dt><span data-zh="">SSH 远程环境 / SSH sandbox</span><span data-en="">SSH sandbox</span></dt><dd><span data-zh="">新增 SSH 远程执行环境，沙箱配置支持 `host: "ssh"`，将工具执行放到远端主机；适合把重任务、隔离环境或内网机器接入同一 OpenClaw 实例；具体主机密钥、权限与连接参数需按官方文档配置。</span><span data-en="">Adds an SSH remote execution environment with `host: "ssh"` in the sandbox configuration, moving tool execution to a remote host; useful for connecting heavy jobs, isolated environments or intranet machines to one OpenClaw instance; keys, permissions and connection parameters must follow the official docs.</span></dd><dt><span data-zh="">配置与安全 / config and security</span><span data-en="">Config and security</span></dt><dd><span data-zh="">加入配置降级警告（config downgrade warnings），当配置由新版本字段回落到旧格式时提示；同版本包含多项安全修复，升级前应查看 release notes 并备份配置与凭据。</span><span data-en="">Adds config downgrade warnings when settings fall back from newer fields to older formats; the release also carries security fixes, so read the notes and back up configs and credentials before upgrading.</span></dd><dt><span data-zh="">边界 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">本文只依据 GitHub Release 说明整理，未逐项复现 SSH 沙箱与修复；SSH 远程执行意味着主机密钥、网络可达性与远端权限链需要单独审计；版本号 2026.12.21 为日期式标签，不是 LTS 承诺；不含价格数字。</span><span data-en="">Based only on the GitHub release notes; SSH sandboxing and the fixes were not reproduced item by item; remote SSH execution adds host keys, network reachability and remote permission chains that need separate review; 2026.12.21 is a date-style tag, not an LTS promise; no pricing numbers.</span></dd></dl></section>
 <section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">SSH 远程沙箱补上了“Agent 不只在当前机器跑”的部署拼图，跨会话请求与 repair 流程的修复则直接关系到长驻 Agent 的稳定性；已在用 OpenClaw 的团队值得按 release notes 评估升级。</span><span data-en="">The SSH remote sandbox fills in the “agent does not only run on this machine” deployment story, while cross-session and repair fixes bear directly on long-running agent stability; existing OpenClaw teams should assess the upgrade against the release notes.</span></p></div></section>
 <section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">release notes 口径，无第三方复现；SSH 远程主机凭据、known_hosts、防火墙与远端权限需自行加固；本次列出的是修复与新增配置，不代表所有历史问题已清；不含价格数字。</span><span data-en="">Release-note claims with no third-party reproduction; SSH host credentials, known_hosts, firewalls and remote permissions need hardening; these fixes and options do not imply all earlier issues are closed; no pricing numbers.</span></p></div></section>
-
 <p class="u26-src"><a href="https://github.com/OpenClaw/openclaw/releases/tag/v2026.12.21" rel="noopener" target="_blank"><span data-zh="">GitHub：OpenClaw v2026.12.21 Release（12-21）</span><span data-en="">GitHub: OpenClaw v2026.12.21 release (21 December)</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/2026.html#openclaw-2026-12-21" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
 </article>
 </div>
 </section>
-</main></main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
-    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
-    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
-    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
-    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
 </nav>
 </body>
 </html>

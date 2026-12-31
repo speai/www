@@ -1,59 +1,58 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Legacy code migration and review workflow · Task playbook — Specul</title>
+<title>Legacy code migration and review workflow | Specul</title>
 <meta content="Break large migrations into reversible steps guarded by tests and static checks." name="description"/>
 <link href="https://specul.com/en/playbooks/legacy-code-migration.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
-<meta content="Legacy code migration and review workflow · Task playbook" property="og:site_name"/>
+<meta content="Specul" property="og:site_name"/>
 <meta content="https://specul.com/en/playbooks/legacy-code-migration.html" property="og:url"/>
-<meta content="Legacy code migration and review workflow · Task playbook — Specul" property="og:title"/>
+<meta content="Legacy code migration and review workflow | Specul" property="og:title"/>
 <meta content="Break large migrations into reversible steps guarded by tests and static checks." property="og:description"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
 <meta content="#16121f" name="theme-color"/>
-<link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
-<link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce1d4fefe239"></script>
-<link href="../../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
-<link href="../../site.css?v=0dcd60686930" rel="stylesheet"/>
-<link href="https://specul.com/playbooks/legacy-code-migration.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/playbooks/legacy-code-migration.html" hreflang="en" rel="alternate"/><link href="https://specul.com/playbooks/legacy-code-migration.html" hreflang="x-default" rel="alternate"/><link href="../../hub.css?v=a6fb2997587d" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Legacy code migration and review w… · Task playbook — Specul","description":"Break large migrations into reversible steps guarded by tests and static checks.","url":"https://specul.com/en/playbooks/legacy-code-migration.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
-<link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
-</head>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/site.css?v=0dcd60686930" rel="stylesheet"/>
+<link href="/hub.css?v=a6fb2997587d" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Legacy code migration and review workflow | Specul","description":"Break large migrations into reversible steps guarded by tests and static checks.","url":"https://specul.com/en/playbooks/legacy-code-migration.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="Legacy code migration and review workflow | Specul" name="twitter:title"/><meta content="Break large migrations into reversible steps guarded by tests and static checks." name="twitter:description"/><link href="https://specul.com/playbooks/legacy-code-migration.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/playbooks/legacy-code-migration.html" hreflang="en" rel="alternate"/><link href="https://specul.com/playbooks/legacy-code-migration.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="Specul">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Specul</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav class="nav-links" aria-label="Site navigation">
-        <a href="https://specul.com/en/" aria-current="page">Home</a>
-        <a href="https://learn.specul.com/en/">Learn</a>
-        <a href="https://tools.specul.com/en/">Tools</a>
-        <a href="https://models.specul.com/en/">Models</a>
-        <a href="https://demos.specul.com/en/">Playground</a>
-        <a href="https://oss.specul.com/en/">OSS</a>
-        <a href="https://hardware.specul.com/en/">Compute</a>
-        <a href="https://nav.specul.com/en/">AI Directory</a>
-      </nav>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="Search" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="Search the site"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/playbooks/legacy-code-migration.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -67,75 +66,75 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/en/" aria-current="page"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
 <main id="main">
 <div class="hub-page">
 <header class="hub-hero">
-<p class="hub-eyebrow"><span data-zh="">任务方案页 · 决策与落地</span><span data-en="">Task playbook · decisions and delivery</span></p>
-<h1 class="hub-title"><span data-zh="">遗留代码迁移与审查流程</span><span data-en="">Legacy code migration and review workflow</span></h1>
-<p class="hub-lede"><span data-zh="">把大迁移拆成可回滚的小步，用测试与静态检查守住每一步。</span><span data-en="">Break large migrations into reversible steps guarded by tests and static checks.</span></p>
-<p class="hub-meta"><span data-zh="">适合谁：维护遗留系统的工程团队、推动框架/语言/数据库升级的技术负责人。最后核验：2026-12-19。</span><span data-en="">Best for: Engineering teams maintaining legacy systems, Leads driving framework, language or database upgrades. Last checked: 2026-12-19.</span></p>
+<p class="hub-eyebrow">Task playbook · decisions and delivery</p>
+<h1 class="hub-title">Legacy code migration and review workflow</h1>
+<p class="hub-lede">Break large migrations into reversible steps guarded by tests and static checks.</p>
+<p class="hub-meta">Best for: Engineering teams maintaining legacy systems, Leads driving framework, language or database upgrades. Last checked: 2026-12-19.</p>
 </header>
-<nav aria-label="On this page" class="hub-toc"><a href="#answer"><span data-zh="">五分钟结论</span><span data-en="">Five-minute answer</span></a><a href="#confirm"><span data-zh="">开始前确认</span><span data-en="">Confirm first</span></a><a href="#routes"><span data-zh="">路线对照</span><span data-en="">Compare routes</span></a><a href="#steps"><span data-zh="">落地步骤</span><span data-en="">Steps</span></a><a href="#check"><span data-zh="">检查清单</span><span data-en="">Checklist</span></a><a href="#fail"><span data-zh="">常见失败</span><span data-en="">Failure modes</span></a><a href="#sources"><span data-zh="">来源</span><span data-en="">Sources</span></a></nav>
-<section class="hub-answer" id="answer"><h2><span data-zh="">五分钟结论</span><span data-en="">Five-minute answer</span></h2><ul><li><span data-zh="">先补特征测试，再让 AI 改代码。</span><span data-en="">Add characterisation tests before letting AI edit.</span></li><li><span data-zh="">一次只迁移一个边界清晰的小模块。</span><span data-en="">Migrate one clearly bounded module at a time.</span></li><li><span data-zh="">AI 生成补丁必须经静态检查、测试与评审。</span><span data-en="">AI patches pass static checks, tests and review.</span></li></ul></section>
-<section class="hub-section" id="confirm"><h2 class="hub-h2"><span data-zh="">开始前先确认三件事</span><span data-en="">Confirm three things first</span></h2><section class="hub-checklist"><h2><span data-zh="">先确认</span><span data-en="">Confirm first</span></h2><ul><li><span data-zh="">现有测试覆盖率、关键业务路径与不可中断约束。</span><span data-en="">Existing test coverage, critical paths and uptime constraints.</span></li><li><span data-zh="">目标版本/框架的官方迁移指南与不支持特性。</span><span data-en="">Official migration guide and unsupported features.</span></li><li><span data-zh="">回滚策略、数据迁移与并行运行方案。</span><span data-en="">Rollback, data migration and parallel-run plan.</span></li></ul></section></section>
-<section class="hub-section" id="routes"><h2 class="hub-h2"><span data-zh="">两三条路线，各有适用条件</span><span data-en="">Two or three routes, each with conditions</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh="">路线</span><span data-en="">Route</span></th><th scope="col"><span data-zh="">适用条件</span><span data-en="">When it fits</span></th><th scope="col"><span data-zh="">代价与边界</span><span data-en="">Cost &amp; boundary</span></th></tr></thead><tbody><tr><td><span data-zh="">绞杀者模式逐步替换</span><span data-en="">Strangler pattern</span></td><td><span data-zh="">系统大、不能停服、可加路由层。</span><span data-en="">Large system, no downtime, routing layer possible.</span></td><td><span data-zh="">周期长，但风险分散。</span><span data-en="">Longer timeline, lower risk.</span></td></tr><tr><td><span data-zh="">自动化重写与人工审查</span><span data-en="">Automated rewrite with review</span></td><td><span data-zh="">语言/框架语法迁移、模式清晰。</span><span data-en="">Syntax or framework migration with clear patterns.</span></td><td><span data-zh="">快但在边界语义上易出错。</span><span data-en="">Fast, but subtle semantics break.</span></td></tr><tr><td><span data-zh="">只做隔离与封装</span><span data-en="">Isolation and wrapping</span></td><td><span data-zh="">旧系统风险过高、暂不能改。</span><span data-en="">Legacy too risky to change now.</span></td><td><span data-zh="">遗留债仍在，但能先稳定接口。</span><span data-en="">Debt remains but interfaces stabilise.</span></td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b><span data-zh="">绞杀者模式逐步替换</span><span data-en="">Strangler pattern</span></b><span><span data-zh="">新功能走新模块，旧模块按优先级逐个迁移并切流。</span><span data-en="">New features go to new modules; migrate old ones by priority and shift traffic.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh="">自动化重写与人工审查</span><span data-en="">Automated rewrite with review</span></b><span><span data-zh="">规则工具先做机械转换，AI 解释与修补差异，人工逐模块确认行为一致。</span><span data-en="">Rule tools do mechanical conversion; AI explains and patches diffs; humans confirm behaviour.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh="">只做隔离与封装</span><span data-en="">Isolation and wrapping</span></b><span><span data-zh="">给旧模块加 API 与测试外壳，把新逻辑放到外部，逐步替换。</span><span data-en="">Wrap legacy modules in APIs and tests; put new logic outside and replace gradually.</span></span></article></section>
-<section class="hub-section" id="steps"><h2 class="hub-h2"><span data-zh="">落地步骤</span><span data-en="">Delivery steps</span></h2><ol class="hub-steps"><li><span data-zh="">画依赖与调用图，标出核心路径与外部集成。</span><span data-en="">Map dependencies and calls; mark critical paths and integrations.</span></li><li><span data-zh="">补特征测试与 golden 样例，锁定当前行为（包括 bug）。</span><span data-en="">Add characterisation tests and golden cases locking current behaviour, bugs included.</span></li><li><span data-zh="">按模块让 AI 生成迁移方案与补丁，一次只改小范围。</span><span data-en="">Have AI propose migration plans and small patches module by module.</span></li><li><span data-zh="">自动跑静态检查、测试、安全扫描与依赖许可检查。</span><span data-en="">Run static checks, tests, security scans and licence checks.</span></li><li><span data-zh="">并行运行或灰度切流，保留旧实现随时回退。</span><span data-en="">Parallel-run or canary, keeping the old implementation ready for rollback.</span></li></ol></section>
-<section class="hub-checklist" id="check"><h2><span data-zh="">上线前检查</span><span data-en="">Pre-launch checklist</span></h2><ul><li><span data-zh="">每个迁移模块有测试、差异说明与回滚开关。</span><span data-en="">Each module has tests, diff notes and rollback switch.</span></li><li><span data-zh="">未改变对外契约，或变更已通知上下游。</span><span data-en="">External contracts unchanged or changes communicated.</span></li><li><span data-zh="">依赖许可与安全漏洞已核对。</span><span data-en="">Dependency licences and vulnerabilities checked.</span></li><li><span data-zh="">数据库迁移可逆且有备份验证。</span><span data-en="">Database migrations are reversible with verified backups.</span></li><li><span data-zh="">生产监控与错误回退阈值就绪。</span><span data-en="">Production monitoring and rollback thresholds ready.</span></li></ul></section>
-<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh="">常见失败与处理</span><span data-en="">Common failures and fixes</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh="">症状</span><span data-en="">Symptom</span></th><th scope="col"><span data-zh="">先查什么</span><span data-en="">Check first</span></th><th scope="col"><span data-zh="">怎么处理</span><span data-en="">Fix</span></th></tr></thead><tbody><tr><td><span data-zh="">AI 顺手“优化”了无关逻辑</span><span data-en="">AI “improves” unrelated logic</span></td><td><span data-zh="">审查补丁范围与 diff 行数。</span><span data-en="">Review patch scope and diff size.</span></td><td><span data-zh="">还原无关改动，限定文件范围与提示。</span><span data-en="">Revert unrelated changes; restrict files and prompt.</span></td></tr><tr><td><span data-zh="">隐藏边界行为改变</span><span data-en="">Hidden edge behaviour changes</span></td><td><span data-zh="">golden 样例与属性测试是否覆盖。</span><span data-en="">Check golden and property tests.</span></td><td><span data-zh="">补测试再迁移，必要时保留旧实现。</span><span data-en="">Add tests before migrating or keep old implementation.</span></td></tr><tr><td><span data-zh="">迁移后性能下降</span><span data-en="">Performance drops after migration</span></td><td><span data-zh="">对比关键路径基准与数据库查询计划。</span><span data-en="">Compare critical-path benchmarks and query plans.</span></td><td><span data-zh="">回退模块，定位并优化后再放量。</span><span data-en="">Roll back module; profile and optimise before ramping.</span></td></tr></tbody></table></div></section>
-<aside class="hub-boundary"><h2><span data-zh="">边界与不适用</span><span data-en="">Boundaries and non-goals</span></h2><p><span data-zh="">不保证自动迁移的正确性；金融、医疗等高风险系统需按行业验证与审计流程执行。</span><span data-en="">No correctness guarantee for automated migration; high-risk systems need sector validation and audit.</span></p></aside>
-<section class="hub-section hub-related" id="related"><h2 class="hub-h2"><span data-zh="">延伸阅读与相关主题</span><span data-en="">Further reading and related topics</span></h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/en/playbooks/legacy-code-migration.html"><b><span data-zh="">遗留代码迁移与审查流程</span><span data-en="">Legacy code migration and review workflow</span></b><span><span data-zh="">主站 · 任务方案页 · 决策与落地</span><span data-en="">Home · Task playbook · decisions and delivery</span></span></a><a class="hub-card" href="https://specul.com/playbooks/legacy-code-migration.html"><b><span data-zh="">遗留代码迁移与审查流程</span><span data-en="">Legacy code migration and review workflow</span></b><span><span data-zh="">主站 · 任务方案页 · 决策与落地</span><span data-en="">Home · Task playbook · decisions and delivery</span></span></a><a class="hub-card" href="https://tools.specul.com/coding/"><b><span data-zh="">AI 编程</span><span data-en="">AI coding</span></b><span><span data-zh="">工具 · 自己能跑的成品 AI 编程工具，都按同一组问题看：模型怎么接、跑在哪、能不能改本地文件、关机后谁接着跑、能接什…</span><span data-en="">Tools · Finished AI coding tools you can run yourself, compared on eight shar…</span></span></a><a class="hub-card" href="https://tools.specul.com/compare/coding-agents.html"><b><span data-zh="">AI 编程助手怎么选：Cursor、Claude Code、Copilot、Qoder CN</span><span data-en="">How to choose an AI coding assistant: Cursor, Claude Code, Copilot, Qoder CN</span></b><span><span data-zh="">工具 · 这页不比“谁写代码更强”。编程工具的好坏，一半在模型，一半在它怎么拿你的文件、怎么跑命令、怎么计费。按你的工作…</span><span data-en="">Tools · 这页不比“谁写代码更强”。编程工具的好坏，一半在模型，一半在它怎么拿你的文件、怎么跑命令、怎么计费。按你的工作流选，不按演示视频选。</span></span></a><a class="hub-card" href="https://tools.specul.com/deep-reads/coding-agent-architecture.html"><b><span data-zh="">编码代理是怎么工作的：检索、编辑、运行与审查循环</span><span data-en="">How coding agents work: retrieval, editing, running and review loops</span></b><span><span data-zh="">工具 · 一个编码代理通常这样工作：先读取任务描述与仓库结构，搜索相关文件与符号，读代码并形成计划；然后用编辑工具改文件…</span><span data-en="">Tools · A coding agent reads the task and repo structure, searches files and …</span></span></a><a class="hub-card" href="https://learn.specul.com/course/regression-testing-and-observability/"><b><span data-zh="">回归测试与可观测性：改动有没有变好</span><span data-en="">Regression testing and observability: did the change make it better</span></b><span><span data-zh="">学 AI · 评测集建好了，怎么用起来？这一课讲两件事：回归测试——每次改动跑固定题集，看有没有退化；可观测性——记录调用链…</span><span data-en="">Learn · The eval set is built — how do you use it? This lesson covers two thi…</span></span></a><a class="hub-card" href="https://learn.specul.com/course/train-val-test/"><b><span data-zh="">三份数据：训练、验证与测试——别让模型偷看答案</span><span data-en="">Three sets of data: train, validation, and test — don't let the model peek at the answers</span></b><span><span data-zh="">学 AI · 模型考试需要三份卷子：训练集是练习册，验证集是模拟考，测试集是只能考一次的高考。这一课亲手切一份数据，再当场制…</span><span data-en="">Learn · A model's exam needs three papers: the training set is the practice b…</span></span></a><a class="hub-card" href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E5%81%9A%E8%B7%A8%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/"><b><span data-zh="">怎么做跨模型的一致性回归测试</span><span data-en="">How to Run Cross-Model Regression Tests</span></b><span><span data-zh="">学 AI · 模型升级不是「换个更强的就行」；同一套回归集必须前后跑，才能知道哪些能力变了、哪些只是风格变了。</span><span data-en="">Learn · A model upgrade is not just “a stronger model”. The same regression s…</span></span></a></div></section>
-<section aria-label="Sources" class="hub-sources" id="sources"><h2><span data-zh="">来源与核验</span><span data-en="">Sources and verification</span></h2><p class="hub-meta"><span data-zh="">来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en="">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://arxiv.org/abs/2310.06770" rel="noopener" target="_blank">SWE-bench 论文</a></li><li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html" rel="noopener" target="_blank">Martin Fowler：StranglerFigApplication</a></li><li><a href="https://docs.openrewrite.org/" rel="noopener" target="_blank">OpenRewrite 官方文档</a></li></ul></section>
+<nav aria-label="On this page" class="hub-toc"><a href="#answer">Five-minute answer</a><a href="#confirm">Confirm first</a><a href="#routes">Compare routes</a><a href="#steps">Steps</a><a href="#check">Checklist</a><a href="#fail">Failure modes</a><a href="#sources">Sources</a></nav>
+<section class="hub-answer" id="answer"><h2>Five-minute answer</h2><ul><li>Add characterisation tests before letting AI edit.</li><li>Migrate one clearly bounded module at a time.</li><li>AI patches pass static checks, tests and review.</li></ul></section>
+<section class="hub-section" id="confirm"><h2 class="hub-h2">Confirm three things first</h2><section class="hub-checklist"><h2>Confirm first</h2><ul><li>Existing test coverage, critical paths and uptime constraints.</li><li>Official migration guide and unsupported features.</li><li>Rollback, data migration and parallel-run plan.</li></ul></section></section>
+<section class="hub-section" id="routes"><h2 class="hub-h2">Two or three routes, each with conditions</h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col">Route</th><th scope="col">When it fits</th><th scope="col">Cost &amp; boundary</th></tr></thead><tbody><tr><td>Strangler pattern</td><td>Large system, no downtime, routing layer possible.</td><td>Longer timeline, lower risk.</td></tr><tr><td>Automated rewrite with review</td><td>Syntax or framework migration with clear patterns.</td><td>Fast, but subtle semantics break.</td></tr><tr><td>Isolation and wrapping</td><td>Legacy too risky to change now.</td><td>Debt remains but interfaces stabilise.</td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b>Strangler pattern</b><span>New features go to new modules; migrate old ones by priority and shift traffic.</span></article><article class="hub-card" style="margin:10px 0"><b>Automated rewrite with review</b><span>Rule tools do mechanical conversion; AI explains and patches diffs; humans confirm behaviour.</span></article><article class="hub-card" style="margin:10px 0"><b>Isolation and wrapping</b><span>Wrap legacy modules in APIs and tests; put new logic outside and replace gradually.</span></article></section>
+<section class="hub-section" id="steps"><h2 class="hub-h2">Delivery steps</h2><ol class="hub-steps"><li>Map dependencies and calls; mark critical paths and integrations.</li><li>Add characterisation tests and golden cases locking current behaviour, bugs included.</li><li>Have AI propose migration plans and small patches module by module.</li><li>Run static checks, tests, security scans and licence checks.</li><li>Parallel-run or canary, keeping the old implementation ready for rollback.</li></ol></section>
+<section class="hub-checklist" id="check"><h2>Pre-launch checklist</h2><ul><li>Each module has tests, diff notes and rollback switch.</li><li>External contracts unchanged or changes communicated.</li><li>Dependency licences and vulnerabilities checked.</li><li>Database migrations are reversible with verified backups.</li><li>Production monitoring and rollback thresholds ready.</li></ul></section>
+<section class="hub-section" id="fail"><h2 class="hub-h2">Common failures and fixes</h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col">Symptom</th><th scope="col">Check first</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>AI “improves” unrelated logic</td><td>Review patch scope and diff size.</td><td>Revert unrelated changes; restrict files and prompt.</td></tr><tr><td>Hidden edge behaviour changes</td><td>Check golden and property tests.</td><td>Add tests before migrating or keep old implementation.</td></tr><tr><td>Performance drops after migration</td><td>Compare critical-path benchmarks and query plans.</td><td>Roll back module; profile and optimise before ramping.</td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2>Boundaries and non-goals</h2><p>No correctness guarantee for automated migration; high-risk systems need sector validation and audit.</p></aside>
+<section class="hub-section hub-related" id="related"><h2 class="hub-h2">Further reading and related topics</h2><div class="hub-cards"><a class="hub-card" href="https://specul.com/en/playbooks/legacy-code-migration.html"><b>Legacy code migration and review workflow</b><span>Home · Task playbook · decisions and delivery</span></a><a class="hub-card" href="https://specul.com/en/playbooks/legacy-code-migration.html"><b>Legacy code migration and review workflow</b><span>Home · Task playbook · decisions and delivery</span></a><a class="hub-card" href="https://tools.specul.com/coding/"><b>AI coding</b><span>Tools · Finished AI coding tools you can run yourself, compared on eight shar…</span></a><a class="hub-card" href="https://tools.specul.com/compare/coding-agents.html"><b>How to choose an AI coding assistant: Cursor, Claude Code, Copilot, Qoder CN</b><span>Tools · 这页不比“谁写代码更强”。编程工具的好坏，一半在模型，一半在它怎么拿你的文件、怎么跑命令、怎么计费。按你的工作流选，不按演示视频选。</span></a><a class="hub-card" href="https://tools.specul.com/deep-reads/coding-agent-architecture.html"><b>How coding agents work: retrieval, editing, running and review loops</b><span>Tools · A coding agent reads the task and repo structure, searches files and …</span></a><a class="hub-card" href="https://learn.specul.com/en/course/regression-testing-and-observability/"><b>Regression testing and observability: did the change make it better</b><span>Learn · The eval set is built — how do you use it? This lesson covers two thi…</span></a><a class="hub-card" href="https://learn.specul.com/en/course/train-val-test/"><b>Three sets of data: train, validation, and test — don't let the model peek at the answers</b><span>Learn · A model's exam needs three papers: the training set is the practice b…</span></a><a class="hub-card" href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E5%81%9A%E8%B7%A8%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E8%87%B4%E6%80%A7%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95/"><b>How to Run Cross-Model Regression Tests</b><span>Learn · A model upgrade is not just “a stronger model”. The same regression s…</span></a></div></section>
+<section aria-label="Sources" class="hub-sources" id="sources"><h2>Sources and verification</h2><p class="hub-meta">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</p><ul><li><a href="https://arxiv.org/abs/2310.06770" rel="noopener" target="_blank">SWE-bench 论文</a></li><li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html" rel="noopener" target="_blank">Martin Fowler：StranglerFigApplication</a></li><li><a href="https://docs.openrewrite.org/" rel="noopener" target="_blank">OpenRewrite 官方文档</a></li></ul></section>
 </div>
 </main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy">Specul · specul.com</span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener">Source</a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/en/legal.html">Legal</a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/en/legal.html#s8">Privacy</a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
-    <a href="https://specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◎</span>Home</a>
-    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
-    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
-    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
 </nav>
 </body>
 </html>

@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../brand.js?v=ce1d4fefe239"></script>
-
+<script defer="" src="../brand.js?v=bdf305967330"></script>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Villanova2 开源：2.4B 与 15.5B-A3B 五语欧洲模型 · Specul</title>
@@ -18,12 +17,11 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="../brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Villanova2 开源：2.4B 与 15.5B-A3B 五语欧洲模型 · Specul", "description": "意大利 Villanova.ai 12-21 发布技术报告（arXiv 2612.35911），开源从零训练的五语（英、法、德、意、西）模型家族 Villanova2：Villanova2-2B 为 2.4B 稠密 Transformer，Villanova2-15B-A3B 为 15.5B 总参 ", "url": "https://specul.com/news/villanova2.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
-<link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
-</head>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/villanova2.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/villanova2.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/villanova2.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
@@ -35,16 +33,16 @@
 <span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
 </span>
 </a>
-<nav class="nav-links" aria-label="站点导航">
-        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
-        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
-        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
-        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
-        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
-        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
-        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
-      </nav>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -52,7 +50,7 @@
 <span class="nav-tools">
 <a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/villanova2.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -70,15 +68,15 @@
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
 <p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
@@ -89,7 +87,6 @@
 <div class="container">
 <p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
 <h1><span data-zh="">Villanova2 开源五语欧洲模型：2.4B 稠密与 15.5B-A3B 混合 MoE，Apache-2.0</span><span data-en="">Villanova2 open-sources five-language European models: 2.4B dense and 15.5B-A3B hybrid MoE under Apache-2.0</span></h1>
-
 </div>
 </section>
 <section class="news-body">
@@ -97,47 +94,45 @@
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
 <article class="u26-card news-card" id="villanova2">
 <div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
-
-<p class="u26-p news-lead"><span data-zh="">意大利 Villanova.ai 12-21 发布技术报告（arXiv 2612.35911），开源从零训练的五语（英、法、德、意、西）模型家族 Villanova2：Villanova2-2B 为 2.4B 稠密 Transformer，Villanova2-15B-A3B 为 15.5B 总参 / 3.9B 激活的混合 MoE（Gated DeltaNet 与全注意力 3:1、64 选 8 路由专家 + 1 共享专家）；共用新分词器，4.7T token 预训练、上下文扩至 128K，经 SFT、偏好优化与 RLVR 后训练。每个尺寸提供 Base、指令微调、视觉语言（VL，侧重文档）与 GGUF 版本，Apache-2.0；作者自报在 37 个基座基准与 85 个指令基准上，2B 超过 Qwen3.5-2B，15B-A3B 以 4–5 倍更少内存对标 70B 级欧洲模型。</span><span data-en="">Italy&#x27;s Villanova.ai published technical report arXiv 2612.35911 on 21 December, open-sourcing Villanova2, a family trained from scratch for English, French, German, Italian and Spanish: Villanova2-2B is a 2.4B dense Transformer and Villanova2-15B-A3B a hybrid MoE with 15.5B total and 3.9B active parameters (Gated DeltaNet and full attention at 3:1, 8 of 64 routed experts plus one shared expert). The models share a new tokenizer, 4.7T-token pre-training extended to 128K context, SFT, preference optimization and RLVR. Each size ships base, instruction-tuned, document-focused vision-language and GGUF checkpoints under Apache-2.0; the authors report 37 base and 85 instruction benchmarks, with the 2B beating Qwen3.5-2B and the 15B-A3B competing with 70B-class European models using 4–5× less memory.</span></p>
+<p class="u26-p news-lead"><span data-zh="">意大利 Villanova.ai 12-21 发布技术报告（arXiv 2612.35911），开源从零训练的五语（英、法、德、意、西）模型家族 Villanova2：Villanova2-2B 为 2.4B 稠密 Transformer，Villanova2-15B-A3B 为 15.5B 总参 / 3.9B 激活的混合 MoE（Gated DeltaNet 与全注意力 3:1、64 选 8 路由专家 + 1 共享专家）；共用新分词器，4.7T token 预训练、上下文扩至 128K，经 SFT、偏好优化与 RLVR 后训练。每个尺寸提供 Base、指令微调、视觉语言（VL，侧重文档）与 GGUF 版本，Apache-2.0；作者自报在 37 个基座基准与 85 个指令基准上，2B 超过 Qwen3.5-2B，15B-A3B 以 4–5 倍更少内存对标 70B 级欧洲模型。</span><span data-en="">Italy's Villanova.ai published technical report arXiv 2612.35911 on 21 December, open-sourcing Villanova2, a family trained from scratch for English, French, German, Italian and Spanish: Villanova2-2B is a 2.4B dense Transformer and Villanova2-15B-A3B a hybrid MoE with 15.5B total and 3.9B active parameters (Gated DeltaNet and full attention at 3:1, 8 of 64 routed experts plus one shared expert). The models share a new tokenizer, 4.7T-token pre-training extended to 128K context, SFT, preference optimization and RLVR. Each size ships base, instruction-tuned, document-focused vision-language and GGUF checkpoints under Apache-2.0; the authors report 37 base and 85 instruction benchmarks, with the 2B beating Qwen3.5-2B and the 15B-A3B competing with 70B-class European models using 4–5× less memory.</span></p>
 <section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">模型家族 / family</span><span data-en="">Family</span></dt><dd><span data-zh="">两个从零训练的主干：Villanova2-2B（稠密 Transformer，2.4B 参数，22 层解码器，GQA，Qwen3 架构风格）与 Villanova2-15B-A3B（混合 MoE，15.5B 总参、3.9B 激活/ token，其中去嵌入 3.3B）；Gated DeltaNet 线性注意力与全注意力 3:1 交替，每 token 路由到 64 个专家中的 8 个加 1 个共享专家；上下文最高 128K（约 131K token）。</span><span data-en="">Two backbones trained from scratch: Villanova2-2B (dense Transformer, 2.4B parameters, 22 decoder layers, GQA, Qwen3-style architecture) and Villanova2-15B-A3B (hybrid MoE, 15.5B total and 3.9B active per token, 3.3B excluding embeddings), interleaving Gated DeltaNet and full-attention layers at 3:1 and routing each token to 8 of 64 experts plus one shared expert; context up to 128K (about 131k tokens).</span></dd><dt><span data-zh="">训练与发布 / training and releases</span><span data-en="">Training and releases</span></dt><dd><span data-zh="">共用新分词器、预训练数据与后训练流程；4.7T token 预训练，随后 SFT、偏好优化与可验证奖励强化学习（RLVR）；每尺寸发布 Base、指令微调、VL 三个检查点与指令/VL 的 GGUF 量化，供 llama.cpp 本地推理；全部 Apache-2.0，托管在 Hugging Face 的 VillanovaAI 组织页。</span><span data-en="">Shared tokenizer, pre-training data and post-training stages: 4.7T-token pre-training followed by SFT, preference optimization and reinforcement learning with verifiable rewards (RLVR); each size releases base, instruction-tuned and vision-language checkpoints plus GGUF quantisations of the instruction and VL models for local llama.cpp use; all Apache-2.0 on the VillanovaAI Hugging Face organisation.</span></dd><dt><span data-zh="">评测结果 / results</span><span data-en="">Results</span></dt><dd><span data-zh="">作者自报覆盖 37 个基座基准与 85 个指令基准：Villanova2-2B 在同尺寸欧洲模型中表现最好，并在 85 个指令基准上超过 Qwen3.5-2B；Villanova2-15B-A3B 与 Kolibri-1（78.1B-A3.5B）和 Apertus-v1.5-70B 竞争，所需内存少 4–5 倍；非英语平均分为所比较欧洲模型最高；VL 扩展在文档理解基准 MDU 上同尺寸排名靠前。</span><span data-en="">The authors report results across 37 base benchmarks and 85 instruction benchmarks: Villanova2-2B performs best among same-size European models and outperforms Qwen3.5-2B across the 85 instruction benchmarks; Villanova2-15B-A3B competes with Kolibri-1 (78.1B-A3.5B) and Apertus-v1.5-70B with 4–5× less memory; its non-English average is the highest among the European models compared; the VL extensions rank first in their size classes on the MDU document-understanding benchmark.</span></dd><dt><span data-zh="">边界 / limits</span><span data-en="">Limits</span></dt><dd><span data-zh="">技术报告 109 页、10 图、60 表；全部成绩由 Villanova.ai 作者自测，未见独立复现；“欧洲模型”“同尺寸”的对照集合由作者选定；4–5 倍内存对比依赖量化与上下文口径；VL 主要面向文档，非通用视频/图像理解；详细训练数据构成、难度与版权审计需以报告与模型卡为准。</span><span data-en="">A 109-page technical report with 10 figures and 60 tables; all results are author-run by Villanova.ai with no independent reproduction; the “European model” and “size class” comparison set is author-selected; the 4–5× memory comparison depends on quantisation and context settings; the VL models focus on documents, not general video or image understanding; training-data composition, difficulty and licence audit need to be checked in the report and model cards.</span></dd></dl></section>
 <section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">欧洲主权模型往往只覆盖 2B 或只做英语；Villanova2 把五语词表、稠密与混合 MoE 两档、文档视觉扩展和 GGUF 一次性放出，且用 Apache-2.0，适合做多语本地部署与欧洲合规场景的基线评估。</span><span data-en="">European sovereign models are often 2B-only or English-first; Villanova2 releases a five-language tokenizer, dense and hybrid-MoE sizes, document-vision extensions and GGUF builds together under Apache-2.0, useful as a multilingual local baseline and for European compliance-oriented evaluation.</span></p></div></section>
 <section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">作者自报，未独立复测；“最好/最高”均限定在作者选择的欧洲可比模型范围内；内存 4–5 倍优势依赖量化口径；VL 主攻文档理解，不代表通用多模态；模型卡与报告中的数据审计与许可需自行核对；本站未下载权重复跑。</span><span data-en="">Author-reported and not independently reproduced; every “best/highest” is limited to the European comparison set the authors chose; the 4–5× memory advantage depends on quantisation; the VL models target documents, not general multimodality; check the model cards and report for data audits and licensing; weights were not downloaded or rerun here.</span></p></div></section>
-
 <p class="u26-src"><a href="https://arxiv.org/abs/2612.35911" rel="noopener" target="_blank"><span data-zh="">arXiv 2612.35911：Villanova2 技术报告（12-21）</span><span data-en="">arXiv 2612.35911: Villanova2 technical report (21 December)</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2026.html#villanova2" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
 </article>
 </div>
 </section>
-</main></main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
-    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
-    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
-    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
-    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
 </nav>
 </body>
 </html>

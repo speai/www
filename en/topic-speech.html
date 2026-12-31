@@ -1,11 +1,7 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
-<meta charset="utf-8">
-<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="/brand.js?v=ce1d4fefe239"></script>
-
+<meta charset="utf-8"/>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Build speech and voice: resources in order | Specul</title>
@@ -19,13 +15,14 @@
 <meta content="This page does not restate concepts or rank tools. It puts published material into the order in which a voice piece or speech application gets made: set…" property="og:description"/>
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="/brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="/site.css?v=0dcd60686930" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Build speech and voice: resources in order | Specul","url":"https://specul.com/en/topic-speech.html","description":"This page does not restate concepts or rank tools. It puts published material into the order in which a voice piece or speech application gets made: set…","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
-<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Build speech and voice: resources in order | Specul" name="twitter:title"/><meta content="This page does not restate concepts or rank tools. It puts published material into the order in which a voice piece or speech application gets made: set…" name="twitter:description"/><link href="https://specul.com/topic-speech.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/topic-speech.html" hreflang="en" rel="alternate"/><link href="https://specul.com/topic-speech.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
-</head>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Build speech and voice: resources in order | Specul" name="twitter:title"/><meta content="This page does not restate concepts or rank tools. It puts published material into the order in which a voice piece or speech application gets made: set…" name="twitter:description"/><link href="https://specul.com/topic-speech.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/topic-speech.html" hreflang="en" rel="alternate"/><link href="https://specul.com/topic-speech.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<a class="t-skip" href="#main">Skip to main content</a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
 <div class="container site-bar">
@@ -36,16 +33,16 @@
 <span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav class="nav-links" aria-label="Site navigation">
-        <a href="https://specul.com/en/" aria-current="page">Home</a>
-        <a href="https://learn.specul.com/en/">Learn</a>
-        <a href="https://tools.specul.com/en/">Tools</a>
-        <a href="https://models.specul.com/en/">Models</a>
-        <a href="https://demos.specul.com/en/">Playground</a>
-        <a href="https://oss.specul.com/en/">OSS</a>
-        <a href="https://hardware.specul.com/en/">Compute</a>
-        <a href="https://nav.specul.com/en/">AI Directory</a>
-      </nav>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -53,7 +50,7 @@
 <span class="nav-tools">
 <a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/topic-speech.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -72,15 +69,15 @@
 <button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/en/" aria-current="page"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
 <p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
 <nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
@@ -92,8 +89,8 @@
 <div class="hp-c">
 <p class="kicker">Topic route</p>
 <h1>Build speech and voice: resources in order</h1>
-<p class="hp-line topic-advance">Go deeper: <a href="/hubs/">topic hubs</a> → <a href="/playbooks/">task playbooks</a> → <a href="/comparisons/">comparison tables</a> → <a href="/deep-reads/">deep reads</a></p>
 <p class="hp-line">This page does not restate concepts or rank tools. It puts published material into the order in which a voice piece or speech application gets made: set the use and input, choose recognition or synthesis, then check asset rights, cost and export. Conditions, sources and scope stay on the linked pages.</p>
+<p class="hp-line topic-advance">Go deeper: <a href="/en/hubs/">topic hubs</a> → <a href="/en/playbooks/">task playbooks</a> → <a href="/en/comparisons/">comparison tables</a> → <a href="/en/deep-reads/">deep reads</a></p>
 <p class="topic-readmeta">
 <span><b>For</b> People building transcription, voice assistants or voice-over</span>
 <span><b>You leave with</b> A working voice chain and a latency budget</span>
@@ -107,7 +104,7 @@
 <div class="hp-c">
 <h2 class="hp-h2">Where to start</h2>
 <div class="hp-picker">
-<a class="hp-pq" href="https://tools.specul.com/en/audio/"><span class="qq"><b>1 · Audio dossiers: use and eight axes</b></span><span class="to">→ Tools: audio</span></a>
+<a class="hp-pq" href="https://tools.specul.com/audio/"><span class="qq"><b>1 · Audio dossiers: use and eight axes</b></span><span class="to">→ Tools: audio</span></a>
 <a class="hp-pq" href="https://models.specul.com/en/guides/task-models.html"><span class="qq"><b>2 · Interfaces and formats for recognition and synthesis</b></span><span class="to">→ Task models</span></a>
 <a class="hp-pq" href="https://learn.specul.com/en/path/for-creators/"><span class="qq"><b>3 · A route for creators</b></span><span class="to">→ Creator route</span></a>
 </div>
@@ -118,8 +115,8 @@
 <h2 class="hp-h2">Find material by stage</h2>
 <div class="hp-picker">
 <a class="hp-pq" href="https://oss.specul.com/en/scenes/speech-audio.html"><span class="qq"><b>9 open-source speech and audio repos</b></span><span class="to">→ OSS scene</span></a>
-<a class="hp-pq" href="https://tools.specul.com/en/mcp/guides/compare-media-tools.html"><span class="qq"><b>Comparing media tools by condition</b></span><span class="to">→ Media tool comparison</span></a>
-<a class="hp-pq" href="https://tools.specul.com/en/mcp/guides/media-selection.html"><span class="qq"><b>Media selection and licence tiers</b></span><span class="to">→ Media selection notes</span></a>
+<a class="hp-pq" href="https://tools.specul.com/mcp/guides/compare-media-tools.html"><span class="qq"><b>Comparing media tools by condition</b></span><span class="to">→ Media tool comparison</span></a>
+<a class="hp-pq" href="https://tools.specul.com/mcp/guides/media-selection.html"><span class="qq"><b>Media selection and licence tiers</b></span><span class="to">→ Media selection notes</span></a>
 <a class="hp-pq" href="https://nav.specul.com/en/?cat=gen#dir"><span class="qq"><b>Other generative-media sites</b></span><span class="to">→ Directory: generative media</span></a>
 </div>
 </div>
@@ -128,10 +125,10 @@
 <div class="hp-c">
 <h2 class="hp-h2">How to check the result</h2>
 <div class="hp-picker">
-<a class="hp-pq" href="https://tools.specul.com/en/mcp/guides/cost-control.html"><span class="qq"><b>Cost terms and adjustable parameters</b></span><span class="to">→ Cost control notes</span></a>
+<a class="hp-pq" href="https://tools.specul.com/mcp/guides/cost-control.html"><span class="qq"><b>Cost terms and adjustable parameters</b></span><span class="to">→ Cost control notes</span></a>
 <a class="hp-pq" href="https://specul.com/en/legal.html#s7"><span class="qq"><b>Rights for voice, music and third-party assets</b></span><span class="to">→ Legal: asset register</span></a>
 <a class="hp-pq" href="https://demos.specul.com/en/2026.html"><span class="qq"><b>Audio work tied to official releases</b></span><span class="to">→ Release track</span></a>
-<a class="hp-pq" href="https://tools.specul.com/en/mcp/guides/failure-library.html"><span class="qq"><b>Common failure branches</b></span><span class="to">→ Failure library</span></a>
+<a class="hp-pq" href="https://tools.specul.com/mcp/guides/failure-library.html"><span class="qq"><b>Common failure branches</b></span><span class="to">→ Failure library</span></a>
 </div>
 </div>
 </section>
@@ -151,38 +148,38 @@
 </section>
 </main>
 <!-- SPECUL:FOOTER:START -->
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy">Specul · specul.com</span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener">Source</a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/en/legal.html">Legal</a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/en/legal.html#s8">Privacy</a>
-      </nav>
-    </div>
-  </footer>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
 <!-- SPECUL:FOOTER:END -->
 <!-- SPECUL:TABBAR:START -->
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
-    <a href="https://specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◎</span>Home</a>
-    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
-    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
-    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
 </nav>
 <!-- SPECUL:TABBAR:END -->
 </body>

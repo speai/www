@@ -1,59 +1,58 @@
 <!DOCTYPE html>
-
 <html data-lang="en" lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Exposing internal tools as MCP capabilities · Task playbook — Specul</title>
+<title>Exposing internal tools as MCP capabilities | Specul</title>
 <meta content="Start with read-only, least-privilege, auditable tools to expose internal systems to agents safely." name="description"/>
 <link href="https://specul.com/en/playbooks/internal-mcp.html" rel="canonical"/>
 <meta content="website" property="og:type"/>
-<meta content="Exposing internal tools as MCP capabilities · Task playbook" property="og:site_name"/>
+<meta content="Specul" property="og:site_name"/>
 <meta content="https://specul.com/en/playbooks/internal-mcp.html" property="og:url"/>
-<meta content="Exposing internal tools as MCP capabilities · Task playbook — Specul" property="og:title"/>
+<meta content="Exposing internal tools as MCP capabilities | Specul" property="og:title"/>
 <meta content="Start with read-only, least-privilege, auditable tools to expose internal systems to agents safely." property="og:description"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
 <meta content="#16121f" name="theme-color"/>
-<link href="../../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
-<link href="../../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../../brand.js?v=ce1d4fefe239"></script>
-<link href="../../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
-<link href="../../site.css?v=0dcd60686930" rel="stylesheet"/>
-<link href="https://specul.com/playbooks/internal-mcp.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/playbooks/internal-mcp.html" hreflang="en" rel="alternate"/><link href="https://specul.com/playbooks/internal-mcp.html" hreflang="x-default" rel="alternate"/><link href="../../hub.css?v=a6fb2997587d" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Exposing internal tools as MCP cap… · Task playbook — Specul","description":"Start with read-only, least-privilege, auditable tools to expose internal systems to agents safely.","url":"https://specul.com/en/playbooks/internal-mcp.html","inLanguage":["en","zh-CN"],"isPartOf":{"@type":"WebSite","url":"https://specul.com/"}}</script>
-<link rel="stylesheet" href="../../brand-compat.css?v=44cdda67decc"/>
-</head>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/site.css?v=0dcd60686930" rel="stylesheet"/>
+<link href="/hub.css?v=a6fb2997587d" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Exposing internal tools as MCP capabilities | Specul","description":"Start with read-only, least-privilege, auditable tools to expose internal systems to agents safely.","url":"https://specul.com/en/playbooks/internal-mcp.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="Exposing internal tools as MCP capabilities | Specul" name="twitter:title"/><meta content="Start with read-only, least-privilege, auditable tools to expose internal systems to agents safely." name="twitter:description"/><link href="https://specul.com/playbooks/internal-mcp.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/playbooks/internal-mcp.html" hreflang="en" rel="alternate"/><link href="https://specul.com/playbooks/internal-mcp.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
-<a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<a class="t-skip" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container site-bar">
-<a class="brand" href="https://specul.com/" title="Specul">
+<a class="brand" href="https://specul.com/en/" title="Specul">
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="brand-text">
-<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Specul</span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
 </span>
 </a>
-<nav class="nav-links" aria-label="Site navigation">
-        <a href="https://specul.com/en/" aria-current="page">Home</a>
-        <a href="https://learn.specul.com/en/">Learn</a>
-        <a href="https://tools.specul.com/en/">Tools</a>
-        <a href="https://models.specul.com/en/">Models</a>
-        <a href="https://demos.specul.com/en/">Playground</a>
-        <a href="https://oss.specul.com/en/">OSS</a>
-        <a href="https://hardware.specul.com/en/">Compute</a>
-        <a href="https://nav.specul.com/en/">AI Directory</a>
-      </nav>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
            链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
 <span class="nav-tools">
-<a aria-label="Search" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="Search the site"><span aria-hidden="true">⌕</span></a>
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
 <button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/playbooks/internal-mcp.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -67,75 +66,75 @@
 <div class="nav-scrim"></div>
 <aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
 <div class="nav-drawer-h">
-<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
-<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
 <button aria-label="Close" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/en/" aria-current="page"><span>Home</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/en/"><span>Learn</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/en/"><span>Tools</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/en/"><span>Models</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/en/"><span>Playground</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/en/"><span>OSS</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/en/" class="nav-group-start"><span>Compute</span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/en/" class="nav-group-start" data-nav-group="external"><span>AI Directory</span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
-<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
-<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
 </div>
 </aside>
 <main id="main">
 <div class="hub-page">
 <header class="hub-hero">
-<p class="hub-eyebrow"><span data-zh="">任务方案页 · 决策与落地</span><span data-en="">Task playbook · decisions and delivery</span></p>
-<h1 class="hub-title"><span data-zh="">把内部工具接成 MCP 能力</span><span data-en="">Exposing internal tools as MCP capabilities</span></h1>
-<p class="hub-lede"><span data-zh="">从只读、最小权限、可审计的工具开始，把内部系统安全地交给 Agent。</span><span data-en="">Start with read-only, least-privilege, auditable tools to expose internal systems to agents safely.</span></p>
-<p class="hub-meta"><span data-zh="">适合谁：平台与后端工程团队、设计内部 Agent 工具面的架构师与安全人员。最后核验：2026-12-19。</span><span data-en="">Best for: Platform and backend teams, Architects and security staff designing internal agent tools. Last checked: 2026-12-19.</span></p>
+<p class="hub-eyebrow">Task playbook · decisions and delivery</p>
+<h1 class="hub-title">Exposing internal tools as MCP capabilities</h1>
+<p class="hub-lede">Start with read-only, least-privilege, auditable tools to expose internal systems to agents safely.</p>
+<p class="hub-meta">Best for: Platform and backend teams, Architects and security staff designing internal agent tools. Last checked: 2026-12-19.</p>
 </header>
-<nav aria-label="On this page" class="hub-toc"><a href="#answer"><span data-zh="">五分钟结论</span><span data-en="">Five-minute answer</span></a><a href="#confirm"><span data-zh="">开始前确认</span><span data-en="">Confirm first</span></a><a href="#routes"><span data-zh="">路线对照</span><span data-en="">Compare routes</span></a><a href="#steps"><span data-zh="">落地步骤</span><span data-en="">Steps</span></a><a href="#check"><span data-zh="">检查清单</span><span data-en="">Checklist</span></a><a href="#fail"><span data-zh="">常见失败</span><span data-en="">Failure modes</span></a><a href="#sources"><span data-zh="">来源</span><span data-en="">Sources</span></a></nav>
-<section class="hub-answer" id="answer"><h2><span data-zh="">五分钟结论</span><span data-en="">Five-minute answer</span></h2><ul><li><span data-zh="">一个工具只做一件事，输入输出用严格 schema。</span><span data-en="">One tool does one thing with strict input/output schemas.</span></li><li><span data-zh="">写操作默认需要确认，凭据不下发给模型。</span><span data-en="">Writes require confirmation by default; credentials never reach the model.</span></li><li><span data-zh="">每个调用有身份、权限、审计与速率限制。</span><span data-en="">Every call has identity, permission, audit and rate limits.</span></li></ul></section>
-<section class="hub-section" id="confirm"><h2 class="hub-h2"><span data-zh="">开始前先确认三件事</span><span data-en="">Confirm three things first</span></h2><section class="hub-checklist"><h2><span data-zh="">先确认</span><span data-en="">Confirm first</span></h2><ul><li><span data-zh="">暴露哪些系统、允许读/写哪些对象、哪些字段必须脱敏。</span><span data-en="">Systems to expose, read/write objects and fields to redact.</span></li><li><span data-zh="">调用者身份如何传递与鉴权（用户委托还是服务账号）。</span><span data-en="">How caller identity is passed and authorised (user delegation or service account).</span></li><li><span data-zh="">日志保留、告警与紧急下线由谁负责。</span><span data-en="">Owners for log retention, alerts and emergency shutdown.</span></li></ul></section></section>
-<section class="hub-section" id="routes"><h2 class="hub-h2"><span data-zh="">两三条路线，各有适用条件</span><span data-en="">Two or three routes, each with conditions</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh="">路线</span><span data-en="">Route</span></th><th scope="col"><span data-zh="">适用条件</span><span data-en="">When it fits</span></th><th scope="col"><span data-zh="">代价与边界</span><span data-en="">Cost &amp; boundary</span></th></tr></thead><tbody><tr><td><span data-zh="">本地 stdio MCP 服务</span><span data-en="">Local stdio MCP server</span></td><td><span data-zh="">工具运行在开发者或员工本机，访问本地文件或桌面软件。</span><span data-en="">Tool runs on the local machine and touches local files or desktop apps.</span></td><td><span data-zh="">依赖主机权限，需防提示注入与越权。</span><span data-en="">Depends on host permissions; guard against injection and overreach.</span></td></tr><tr><td><span data-zh="">内部远程 MCP 服务</span><span data-en="">Internal remote MCP server</span></td><td><span data-zh="">多用户共享内部系统能力。</span><span data-en="">Shared internal systems across users.</span></td><td><span data-zh="">需要认证、租户隔离与限流。</span><span data-en="">Needs auth, tenant isolation and rate limits.</span></td></tr><tr><td><span data-zh="">暂不开放写入</span><span data-en="">Defer write access</span></td><td><span data-zh="">权限模型或审计尚未准备好。</span><span data-en="">Permission model or auditing is not ready.</span></td><td><span data-zh="">自动化程度低，但风险最小。</span><span data-en="">Less automation, minimal risk.</span></td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b><span data-zh="">本地 stdio MCP 服务</span><span data-en="">Local stdio MCP server</span></b><span><span data-zh="">仅暴露必要目录与操作，工具输出视为不可信数据，敏感动作需确认。</span><span data-en="">Expose only needed paths and actions; treat outputs as untrusted; confirm sensitive actions.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh="">内部远程 MCP 服务</span><span data-en="">Internal remote MCP server</span></b><span><span data-zh="">走统一网关做 OAuth/SSO、细粒度授权、审计日志与版本管理。</span><span data-en="">Use a gateway for OAuth/SSO, fine-grained auth, audit logs and versioning.</span></span></article><article class="hub-card" style="margin:10px 0"><b><span data-zh="">暂不开放写入</span><span data-en="">Defer write access</span></b><span><span data-zh="">只做查询与检索，把写操作留给现有后台流程。</span><span data-en="">Expose queries and search only; keep writes in existing admin flows.</span></span></article></section>
-<section class="hub-section" id="steps"><h2 class="hub-h2"><span data-zh="">落地步骤</span><span data-en="">Delivery steps</span></h2><ol class="hub-steps"><li><span data-zh="">列工具清单，按只读/写入与敏感度分级。</span><span data-en="">Inventory tools and grade them by read/write and sensitivity.</span></li><li><span data-zh="">为每个工具写 JSON schema、错误码、超时与幂等规则。</span><span data-en="">Define JSON schema, error codes, timeouts and idempotency per tool.</span></li><li><span data-zh="">在网关上做身份透传、权限校验、脱敏与审计。</span><span data-en="">Gateway enforces identity, authorisation, redaction and audit.</span></li><li><span data-zh="">对不可信工具输出做注入测试，确认不会被当指令执行。</span><span data-en="">Injection-test untrusted outputs to ensure they are not executed as instructions.</span></li><li><span data-zh="">先试点只读，保存基线后逐项开放写操作。</span><span data-en="">Pilot read-only, capture baselines, then enable writes one by one.</span></li></ol></section>
-<section class="hub-checklist" id="check"><h2><span data-zh="">上线前检查</span><span data-en="">Pre-launch checklist</span></h2><ul><li><span data-zh="">凭据只存在服务端密钥库，不下发模型上下文。</span><span data-en="">Credentials live in a server vault, never model context.</span></li><li><span data-zh="">写入工具默认需确认，支持撤销与幂等。</span><span data-en="">Write tools require confirmation and support rollback and idempotency.</span></li><li><span data-zh="">每调用记录用户、工具、参数摘要、结果与耗时。</span><span data-en="">Each call logs user, tool, argument summary, result and latency.</span></li><li><span data-zh="">工具版本固定，更新有变更说明与回归。</span><span data-en="">Tool versions are pinned with change notes and regression.</span></li><li><span data-zh="">限流、熔断与下线开关可用。</span><span data-en="">Rate limits, circuit breakers and kill switch are available.</span></li></ul></section>
-<section class="hub-section" id="fail"><h2 class="hub-h2"><span data-zh="">常见失败与处理</span><span data-en="">Common failures and fixes</span></h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col"><span data-zh="">症状</span><span data-en="">Symptom</span></th><th scope="col"><span data-zh="">先查什么</span><span data-en="">Check first</span></th><th scope="col"><span data-zh="">怎么处理</span><span data-en="">Fix</span></th></tr></thead><tbody><tr><td><span data-zh="">模型被工具返回的文本劫持</span><span data-en="">Model hijacked by text returned from a tool</span></td><td><span data-zh="">查轨迹里工具输出与后续调用关系。</span><span data-en="">Inspect tool output and subsequent calls in the trajectory.</span></td><td><span data-zh="">隔离不可信内容，禁止执行其中的指令，敏感工具加审批。</span><span data-en="">Isolate untrusted content, never execute embedded instructions, gate sensitive tools.</span></td></tr><tr><td><span data-zh="">一个工具权限过大</span><span data-en="">One tool has excessive scope</span></td><td><span data-zh="">比对实际调用参数与所需最小范围。</span><span data-en="">Compare actual arguments with the minimal required scope.</span></td><td><span data-zh="">拆分为细粒度工具，按对象与操作授权。</span><span data-en="">Split into granular tools scoped by object and action.</span></td></tr><tr><td><span data-zh="">远程 MCP 更新后破坏兼容</span><span data-en="">Remote MCP update breaks clients</span></td><td><span data-zh="">检查协议版本、schema 与变更日志。</span><span data-en="">Check protocol version, schema and changelog.</span></td><td><span data-zh="">锁定版本、灰度发布并保留旧端点一段时间。</span><span data-en="">Pin versions, roll out gradually and keep old endpoints temporarily.</span></td></tr></tbody></table></div></section>
-<aside class="hub-boundary"><h2><span data-zh="">边界与不适用</span><span data-en="">Boundaries and non-goals</span></h2><p><span data-zh="">不保证任何第三方 MCP 服务器的安全；接入前按新增供应商审查，协议规范以官方最新文本为准。</span><span data-en="">No third-party MCP server is guaranteed safe; review like a new vendor and use the latest official spec.</span></p></aside>
-<section class="hub-section hub-related" id="related"><h2 class="hub-h2"><span data-zh="">延伸阅读与相关主题</span><span data-en="">Further reading and related topics</span></h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/en/mcp/stripe-mcp.html"><b><span data-zh="">Stripe Agent Toolkit / MCP</span><span data-en="">Stripe Agent Toolkit / MCP</span></b><span><span data-zh="">工具 · Stripe's official agent tooling line (stripe/ai, MIT): …</span><span data-en="">Tools · Stripe's official agent tooling line (stripe/ai, MIT): look up API us…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/checklist-procurement-access.html"><b><span data-zh="">采购与权限审计清单：问厂商的 18 个问题</span><span data-en="">Procurement and access audit checklist</span></b><span><span data-zh="">工具 · 一份可直接发给厂商的采购问卷，覆盖身份、数据、日志、模型、合同与退出六组；附权限矩阵模板与 6 项季度审计，问…</span><span data-en="">Tools · A vendor questionnaire you can send as-is, covering identity, data, l…</span></span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/compare-browser-agents.html"><b><span data-zh="">浏览器 Agent 三选一。Playwright MCP / Browserbase MCP / Chrome DevTools MCP</span><span data-en="">Browser agents: Playwright, Browserbase, DevTools</span></b><span><span data-zh="">工具 · 三个浏览器 MCP 的适用条件、能力边界与价格档位。按「本地还是云端、要不要模型、要不要性能分析」给出一句选择…</span><span data-en="">Tools · Applicability, capability limits and plan tiers for three browser MCP…</span></span></a><a class="hub-card" href="https://learn.specul.com/deep-reads/agent-loop-and-tools.html"><b><span data-zh="">Agent 循环与工具调用：模型如何从“会说”变成“会做”</span><span data-en="">The agent loop and tool calling: how models go from talking to doing</span></b><span><span data-zh="">学 AI · 普通问答是一次输入、一次输出。Agent 则在循环里工作：模型根据当前看到的上下文决定调用哪个工具或给出答案，…</span><span data-en="">Learn · Chat is one input and one output. An agent loops: the model chooses a…</span></span></a><a class="hub-card" href="https://learn.specul.com/en/deep-reads/agent-loop-and-tools.html"><b><span data-zh="">Agent 循环与工具调用：模型如何从“会说”变成“会做”</span><span data-en="">The agent loop and tool calling: how models go from talking to doing</span></b><span><span data-zh="">学 AI · 普通问答是一次输入、一次输出。Agent 则在循环里工作：模型根据当前看到的上下文决定调用哪个工具或给出答案，…</span><span data-en="">Learn · Chat is one input and one output. An agent loops: the model chooses a…</span></span></a><a class="hub-card" href="https://learn.specul.com/guide/%E6%80%8E%E4%B9%88%E8%AE%BE%E8%AE%A1%20Agent%20%E7%9A%84%E5%B7%A5%E5%85%B7%E6%9D%83%E9%99%90%E8%BE%B9%E7%95%8C/"><b><span data-zh="">怎么设计 Agent 的工具权限边界</span><span data-en="">How to Set Tool Permissions for an Agent</span></b><span><span data-zh="">学 AI · Agent 的风险不在「会不会说错」，而在「能不能替你按下不可撤销的按钮」。权限要先分级，再收窄。</span><span data-en="">Learn · The risk of an agent is not a wrong sentence; it is pressing an irrev…</span></span></a><a class="hub-card" href="https://models.specul.com/evals/guides/agent-eval.html"><b><span data-zh="">Agent 与工具调用怎么评：环境、工具、步数、评分</span><span data-en="">Evaluating agents and tool calls: environment, tools, steps, scoring</span></b><span><span data-zh="">模型 · Models · Evals · 指南</span><span data-en="">Models · Models · Evals · Guide</span></span></a><a class="hub-card" href="https://oss.specul.com/en/repos/fastmcp.html"><b><span data-zh="">FastMCP</span><span data-en="">FastMCP</span></b><span><span data-zh="">开源库 · jlowin / fastmcp</span><span data-en="">OSS · jlowin / fastmcp</span></span></a></div></section>
-<section aria-label="Sources" class="hub-sources" id="sources"><h2><span data-zh="">来源与核验</span><span data-en="">Sources and verification</span></h2><p class="hub-meta"><span data-zh="">来源等级：A/B（官方/论文一手优先）；最后核验：2026-12-19。外部页面内容可能更新，关键结论请回原文核对。</span><span data-en="">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</span></p><ul><li><a href="https://modelcontextprotocol.io/specification/2025-06-18" rel="noopener" target="_blank">MCP 规范</a></li><li><a href="https://modelcontextprotocol.io/" rel="noopener" target="_blank">MCP Official Documentation</a></li><li><a href="https://genai.owasp.org/llm-top-10/" rel="noopener" target="_blank">OWASP LLM Top 10</a></li></ul></section>
+<nav aria-label="On this page" class="hub-toc"><a href="#answer">Five-minute answer</a><a href="#confirm">Confirm first</a><a href="#routes">Compare routes</a><a href="#steps">Steps</a><a href="#check">Checklist</a><a href="#fail">Failure modes</a><a href="#sources">Sources</a></nav>
+<section class="hub-answer" id="answer"><h2>Five-minute answer</h2><ul><li>One tool does one thing with strict input/output schemas.</li><li>Writes require confirmation by default; credentials never reach the model.</li><li>Every call has identity, permission, audit and rate limits.</li></ul></section>
+<section class="hub-section" id="confirm"><h2 class="hub-h2">Confirm three things first</h2><section class="hub-checklist"><h2>Confirm first</h2><ul><li>Systems to expose, read/write objects and fields to redact.</li><li>How caller identity is passed and authorised (user delegation or service account).</li><li>Owners for log retention, alerts and emergency shutdown.</li></ul></section></section>
+<section class="hub-section" id="routes"><h2 class="hub-h2">Two or three routes, each with conditions</h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col">Route</th><th scope="col">When it fits</th><th scope="col">Cost &amp; boundary</th></tr></thead><tbody><tr><td>Local stdio MCP server</td><td>Tool runs on the local machine and touches local files or desktop apps.</td><td>Depends on host permissions; guard against injection and overreach.</td></tr><tr><td>Internal remote MCP server</td><td>Shared internal systems across users.</td><td>Needs auth, tenant isolation and rate limits.</td></tr><tr><td>Defer write access</td><td>Permission model or auditing is not ready.</td><td>Less automation, minimal risk.</td></tr></tbody></table></div><article class="hub-card" style="margin:10px 0"><b>Local stdio MCP server</b><span>Expose only needed paths and actions; treat outputs as untrusted; confirm sensitive actions.</span></article><article class="hub-card" style="margin:10px 0"><b>Internal remote MCP server</b><span>Use a gateway for OAuth/SSO, fine-grained auth, audit logs and versioning.</span></article><article class="hub-card" style="margin:10px 0"><b>Defer write access</b><span>Expose queries and search only; keep writes in existing admin flows.</span></article></section>
+<section class="hub-section" id="steps"><h2 class="hub-h2">Delivery steps</h2><ol class="hub-steps"><li>Inventory tools and grade them by read/write and sensitivity.</li><li>Define JSON schema, error codes, timeouts and idempotency per tool.</li><li>Gateway enforces identity, authorisation, redaction and audit.</li><li>Injection-test untrusted outputs to ensure they are not executed as instructions.</li><li>Pilot read-only, capture baselines, then enable writes one by one.</li></ol></section>
+<section class="hub-checklist" id="check"><h2>Pre-launch checklist</h2><ul><li>Credentials live in a server vault, never model context.</li><li>Write tools require confirmation and support rollback and idempotency.</li><li>Each call logs user, tool, argument summary, result and latency.</li><li>Tool versions are pinned with change notes and regression.</li><li>Rate limits, circuit breakers and kill switch are available.</li></ul></section>
+<section class="hub-section" id="fail"><h2 class="hub-h2">Common failures and fixes</h2><div class="hub-table-wrap"><table class="hub-table"><thead><tr><th scope="col">Symptom</th><th scope="col">Check first</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Model hijacked by text returned from a tool</td><td>Inspect tool output and subsequent calls in the trajectory.</td><td>Isolate untrusted content, never execute embedded instructions, gate sensitive tools.</td></tr><tr><td>One tool has excessive scope</td><td>Compare actual arguments with the minimal required scope.</td><td>Split into granular tools scoped by object and action.</td></tr><tr><td>Remote MCP update breaks clients</td><td>Check protocol version, schema and changelog.</td><td>Pin versions, roll out gradually and keep old endpoints temporarily.</td></tr></tbody></table></div></section>
+<aside class="hub-boundary"><h2>Boundaries and non-goals</h2><p>No third-party MCP server is guaranteed safe; review like a new vendor and use the latest official spec.</p></aside>
+<section class="hub-section hub-related" id="related"><h2 class="hub-h2">Further reading and related topics</h2><div class="hub-cards"><a class="hub-card" href="https://tools.specul.com/en/mcp/stripe-mcp.html"><b>Stripe Agent Toolkit / MCP</b><span>Tools · Stripe's official agent tooling line (stripe/ai, MIT): look up API us…</span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/checklist-procurement-access.html"><b>Procurement and access audit checklist</b><span>Tools · A vendor questionnaire you can send as-is, covering identity, data, l…</span></a><a class="hub-card" href="https://tools.specul.com/mcp/guides/compare-browser-agents.html"><b>Browser agents: Playwright, Browserbase, DevTools</b><span>Tools · Applicability, capability limits and plan tiers for three browser MCP…</span></a><a class="hub-card" href="https://learn.specul.com/en/deep-reads/agent-loop-and-tools.html"><b>The agent loop and tool calling: how models go from talking to doing</b><span>Learn · Chat is one input and one output. An agent loops: the model chooses a…</span></a><a class="hub-card" href="https://learn.specul.com/en/deep-reads/agent-loop-and-tools.html"><b>The agent loop and tool calling: how models go from talking to doing</b><span>Learn · Chat is one input and one output. An agent loops: the model chooses a…</span></a><a class="hub-card" href="https://learn.specul.com/en/guide/%E6%80%8E%E4%B9%88%E8%AE%BE%E8%AE%A1%20Agent%20%E7%9A%84%E5%B7%A5%E5%85%B7%E6%9D%83%E9%99%90%E8%BE%B9%E7%95%8C/"><b>How to Set Tool Permissions for an Agent</b><span>Learn · The risk of an agent is not a wrong sentence; it is pressing an irrev…</span></a><a class="hub-card" href="https://models.specul.com/en/evals/guides/agent-eval.html"><b>Evaluating agents and tool calls: environment, tools, steps, scoring</b><span>Models · Models · Evals · Guide</span></a><a class="hub-card" href="https://oss.specul.com/en/repos/fastmcp.html"><b>FastMCP</b><span>OSS · jlowin / fastmcp</span></a></div></section>
+<section aria-label="Sources" class="hub-sources" id="sources"><h2>Sources and verification</h2><p class="hub-meta">Source grade: A/B (official/primary first); last checked: 2026-12-19. External pages may change; verify key claims at the original source.</p><ul><li><a href="https://modelcontextprotocol.io/specification/2025-06-18" rel="noopener" target="_blank">MCP 规范</a></li><li><a href="https://modelcontextprotocol.io/" rel="noopener" target="_blank">MCP Official Documentation</a></li><li><a href="https://genai.owasp.org/llm-top-10/" rel="noopener" target="_blank">OWASP LLM Top 10</a></li></ul></section>
 </div>
 </main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy">Specul · specul.com</span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener">Source</a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/en/">Home</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/en/">Learn</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/en/">Tools</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/en/">Models</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/en/">Demos</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/en/">OSS</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/en/">Directory</a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/en/legal.html">Legal</a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/en/legal.html#s8">Privacy</a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="Quick navigation">
-    <a href="https://specul.com/en/" aria-current="page"><span class="ti" aria-hidden="true">◎</span>Home</a>
-    <a href="https://learn.specul.com/en/"><span class="ti" aria-hidden="true">▤</span>Learn</a>
-    <a href="https://tools.specul.com/en/"><span class="ti" aria-hidden="true">◈</span>Tools</a>
-    <a href="https://models.specul.com/en/"><span class="ti" aria-hidden="true">▦</span>Models</a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" aria-label="More"><span class="ti" aria-hidden="true">⋯</span>More</button>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
 </nav>
 </body>
 </html>

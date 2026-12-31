@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../brand.js?v=ce1d4fefe239"></script>
-
+<script defer="" src="../brand.js?v=bdf305967330"></script>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>2026 年 11–12 月站务与结构更新时间线 · Specul</title>
@@ -18,12 +17,11 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="../brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "2026 年 11–12 月站务与结构更新时间线 · Specul", "description": "六条站务公告合并成一条时间线（按日期，旧链接已跳转到本篇）： 11-18 本站可视化与 2026 增补：九个首页数据图、八个 2026 增补页、十个 404；首页把「直接用 / 自己搭」分开。 11-19 OSS 分站与四个站内节：开源库独立成站（136 个仓库、7 个场景）；数据、评测、云算力与 ", "url": "https://specul.com/news/site-20261206-changelog.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
-<link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
-</head>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/site-20261206-changelog.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/site-20261206-changelog.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/site-20261206-changelog.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
@@ -35,16 +33,16 @@
 <span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
 </span>
 </a>
-<nav class="nav-links" aria-label="站点导航">
-        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
-        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
-        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
-        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
-        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
-        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
-        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
-      </nav>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -52,7 +50,7 @@
 <span class="nav-tools">
 <a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/site-20261206-changelog.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -70,15 +68,15 @@
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
 <p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
@@ -89,7 +87,7 @@
 <div class="container">
 <p class="news-kicker"><span class="news-date">12-06</span><span>·</span><span data-zh="本站">本站</span><span data-en="Specul">Specul</span></p>
 <h1><span data-zh="">2026 年 11–12 月站务与结构更新时间线</span><span data-en="">Site and structure updates, November–December 2026</span></h1>
-<p class="news-deck"><span data-zh="">六条站务公告合并成一条时间线（按日期，旧链接已跳转到本篇）： 11-18 本站可视化与 2026 增补：九个首页数据图、八个 2026 增补页、十个 404；首页把「直接用 / 自己搭」分开。 11-19 OSS 分站与四个站内节：开源库独立成站（136 个仓库、7 个场景）；数据、评测、云算力与 Skills 分进各站。 11-24 时间列表统一 + 七类补更：全站时间线改为最新在上；补 GLM-5.4、Hy4、Claude Ship、Genie 4、PFN L2000、两篇论文、LoopForge 与 Algorand x402。 11-25 全站去旧换新复核：Opal 停用、Hy4 许可与定价、Kimi K3.1 Pro 权重三处口径修正；历史页保留，只改不再成立的判断。 12-06 开源库站补 12 个一手核实的项目：Candle、Tokenizers、TEI、DataTrove、Nanotron、LightEval、LeRobot、Speech-to-Speech、Open-R1、Opik、MCP Toolbox、MarkItDown；仓库 136→148，快照 131→143。 12-06 开源库站新增 Forma 与 Formal Papers：Forma 是给 agent 用的纯 Rust headless 3D 建模引擎（CLI + MCP，GPL-3.0）；DeepMind Formal Papers 是约 2.8 万篇论文的 Lean 4 机器可检查形式化集合（Apache-2.0，官方注明预计有错）。</span><span data-en="">Six site notices merged into one timeline (newest first; old links redirect here): 18 Nov — site data visualisations and 2026 additions: nine home-page charts, eight 2026 addition pages, ten 404 pages; the home page now separates &quot;use directly&quot; from &quot;build your own&quot;. 19 Nov — OSS microsite and four in-site sections: the open-source library became its own site (136 repos, 7 scenes); data, evals, compute and skills moved into their sites. 24 Nov — unified timelines and seven categories updated: timelines now show newest first; added GLM-5.4, Hy4, Claude Ship, Genie 4, PFN L2000, two papers, LoopForge and Algorand x402. 25 Nov — site-wide stale-claim review: corrected Opal (retired), Hy4 licence and pricing, and Kimi K3.1 Pro weights; historical pages kept, only claims that no longer hold were changed. 6 Dec — OSS site added 12 first-hand verified repos: Candle, Tokenizers, TEI, DataTrove, Nanotron, LightEval, LeRobot, Speech-to-Speech, Open-R1, Opik, MCP Toolbox, MarkItDown; repositories 136→148, snapshots 131→143. 6 Dec — OSS site added Forma and Formal Papers: Forma is a pure-Rust headless 3D modelling engine for agents (CLI + MCP, GPL-3.0); DeepMind Formal Papers is a ~28,000-paper Lean 4 machine-checked formalisation collection (Apache-2.0; maintainers expect errors).</span></p>
+<p class="news-deck"><span data-zh="">六条站务公告合并成一条时间线（按日期，旧链接已跳转到本篇）： 11-18 本站可视化与 2026 增补：九个首页数据图、八个 2026 增补页、十个 404；首页把「直接用 / 自己搭」分开。 11-19 OSS 分站与四个站内节：开源库独立成站（136 个仓库、7 个场景）；数据、评测、云算力与 Skills 分进各站。 11-24 时间列表统一 + 七类补更：全站时间线改为最新在上；补 GLM-5.4、Hy4、Claude Ship、Genie 4、PFN L2000、两篇论文、LoopForge 与 Algorand x402。 11-25 全站去旧换新复核：Opal 停用、Hy4 许可与定价、Kimi K3.1 Pro 权重三处口径修正；历史页保留，只改不再成立的判断。 12-06 开源库站补 12 个一手核实的项目：Candle、Tokenizers、TEI、DataTrove、Nanotron、LightEval、LeRobot、Speech-to-Speech、Open-R1、Opik、MCP Toolbox、MarkItDown；仓库 136→148，快照 131→143。 12-06 开源库站新增 Forma 与 Formal Papers：Forma 是给 agent 用的纯 Rust headless 3D 建模引擎（CLI + MCP，GPL-3.0）；DeepMind Formal Papers 是约 2.8 万篇论文的 Lean 4 机器可检查形式化集合（Apache-2.0，官方注明预计有错）。</span><span data-en="">Six site notices merged into one timeline (newest first; old links redirect here): 18 Nov — site data visualisations and 2026 additions: nine home-page charts, eight 2026 addition pages, ten 404 pages; the home page now separates "use directly" from "build your own". 19 Nov — OSS microsite and four in-site sections: the open-source library became its own site (136 repos, 7 scenes); data, evals, compute and skills moved into their sites. 24 Nov — unified timelines and seven categories updated: timelines now show newest first; added GLM-5.4, Hy4, Claude Ship, Genie 4, PFN L2000, two papers, LoopForge and Algorand x402. 25 Nov — site-wide stale-claim review: corrected Opal (retired), Hy4 licence and pricing, and Kimi K3.1 Pro weights; historical pages kept, only claims that no longer hold were changed. 6 Dec — OSS site added 12 first-hand verified repos: Candle, Tokenizers, TEI, DataTrove, Nanotron, LightEval, LeRobot, Speech-to-Speech, Open-R1, Opik, MCP Toolbox, MarkItDown; repositories 136→148, snapshots 131→143. 6 Dec — OSS site added Forma and Formal Papers: Forma is a pure-Rust headless 3D modelling engine for agents (CLI + MCP, GPL-3.0); DeepMind Formal Papers is a ~28,000-paper Lean 4 machine-checked formalisation collection (Apache-2.0; maintainers expect errors).</span></p>
 </div>
 </section>
 <section class="news-body">
@@ -98,43 +96,43 @@
 <article class="u26-card news-card" id="site-20261206-changelog">
 <div class="u26-meta"><span class="u26-badge">2026-12-06</span><span class="u26-tag"><span data-zh="">本站</span><span data-en="">Specul</span></span></div>
 <h2><span data-zh="">2026 年 11–12 月站务与结构更新时间线</span><span data-en="">Site and structure updates, November–December 2026</span></h2>
-<p class="u26-p"><span data-zh="">六条站务公告合并成一条时间线（按日期，旧链接已跳转到本篇）： 11-18 本站可视化与 2026 增补：九个首页数据图、八个 2026 增补页、十个 404；首页把「直接用 / 自己搭」分开。 11-19 OSS 分站与四个站内节：开源库独立成站（136 个仓库、7 个场景）；数据、评测、云算力与 Skills 分进各站。 11-24 时间列表统一 + 七类补更：全站时间线改为最新在上；补 GLM-5.4、Hy4、Claude Ship、Genie 4、PFN L2000、两篇论文、LoopForge 与 Algorand x402。 11-25 全站去旧换新复核：Opal 停用、Hy4 许可与定价、Kimi K3.1 Pro 权重三处口径修正；历史页保留，只改不再成立的判断。 12-06 开源库站补 12 个一手核实的项目：Candle、Tokenizers、TEI、DataTrove、Nanotron、LightEval、LeRobot、Speech-to-Speech、Open-R1、Opik、MCP Toolbox、MarkItDown；仓库 136→148，快照 131→143。 12-06 开源库站新增 Forma 与 Formal Papers：Forma 是给 agent 用的纯 Rust headless 3D 建模引擎（CLI + MCP，GPL-3.0）；DeepMind Formal Papers 是约 2.8 万篇论文的 Lean 4 机器可检查形式化集合（Apache-2.0，官方注明预计有错）。</span><span data-en="">Six site notices merged into one timeline (newest first; old links redirect here): 18 Nov — site data visualisations and 2026 additions: nine home-page charts, eight 2026 addition pages, ten 404 pages; the home page now separates &quot;use directly&quot; from &quot;build your own&quot;. 19 Nov — OSS microsite and four in-site sections: the open-source library became its own site (136 repos, 7 scenes); data, evals, compute and skills moved into their sites. 24 Nov — unified timelines and seven categories updated: timelines now show newest first; added GLM-5.4, Hy4, Claude Ship, Genie 4, PFN L2000, two papers, LoopForge and Algorand x402. 25 Nov — site-wide stale-claim review: corrected Opal (retired), Hy4 licence and pricing, and Kimi K3.1 Pro weights; historical pages kept, only claims that no longer hold were changed. 6 Dec — OSS site added 12 first-hand verified repos: Candle, Tokenizers, TEI, DataTrove, Nanotron, LightEval, LeRobot, Speech-to-Speech, Open-R1, Opik, MCP Toolbox, MarkItDown; repositories 136→148, snapshots 131→143. 6 Dec — OSS site added Forma and Formal Papers: Forma is a pure-Rust headless 3D modelling engine for agents (CLI + MCP, GPL-3.0); DeepMind Formal Papers is a ~28,000-paper Lean 4 machine-checked formalisation collection (Apache-2.0; maintainers expect errors).</span></p>
-<p class="u26-p"><span data-zh>这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-06），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en="">A brief update card from the Specul update archive (2026-12-06). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
+<p class="u26-p"><span data-zh="">六条站务公告合并成一条时间线（按日期，旧链接已跳转到本篇）： 11-18 本站可视化与 2026 增补：九个首页数据图、八个 2026 增补页、十个 404；首页把「直接用 / 自己搭」分开。 11-19 OSS 分站与四个站内节：开源库独立成站（136 个仓库、7 个场景）；数据、评测、云算力与 Skills 分进各站。 11-24 时间列表统一 + 七类补更：全站时间线改为最新在上；补 GLM-5.4、Hy4、Claude Ship、Genie 4、PFN L2000、两篇论文、LoopForge 与 Algorand x402。 11-25 全站去旧换新复核：Opal 停用、Hy4 许可与定价、Kimi K3.1 Pro 权重三处口径修正；历史页保留，只改不再成立的判断。 12-06 开源库站补 12 个一手核实的项目：Candle、Tokenizers、TEI、DataTrove、Nanotron、LightEval、LeRobot、Speech-to-Speech、Open-R1、Opik、MCP Toolbox、MarkItDown；仓库 136→148，快照 131→143。 12-06 开源库站新增 Forma 与 Formal Papers：Forma 是给 agent 用的纯 Rust headless 3D 建模引擎（CLI + MCP，GPL-3.0）；DeepMind Formal Papers 是约 2.8 万篇论文的 Lean 4 机器可检查形式化集合（Apache-2.0，官方注明预计有错）。</span><span data-en="">Six site notices merged into one timeline (newest first; old links redirect here): 18 Nov — site data visualisations and 2026 additions: nine home-page charts, eight 2026 addition pages, ten 404 pages; the home page now separates "use directly" from "build your own". 19 Nov — OSS microsite and four in-site sections: the open-source library became its own site (136 repos, 7 scenes); data, evals, compute and skills moved into their sites. 24 Nov — unified timelines and seven categories updated: timelines now show newest first; added GLM-5.4, Hy4, Claude Ship, Genie 4, PFN L2000, two papers, LoopForge and Algorand x402. 25 Nov — site-wide stale-claim review: corrected Opal (retired), Hy4 licence and pricing, and Kimi K3.1 Pro weights; historical pages kept, only claims that no longer hold were changed. 6 Dec — OSS site added 12 first-hand verified repos: Candle, Tokenizers, TEI, DataTrove, Nanotron, LightEval, LeRobot, Speech-to-Speech, Open-R1, Opik, MCP Toolbox, MarkItDown; repositories 136→148, snapshots 131→143. 6 Dec — OSS site added Forma and Formal Papers: Forma is a pure-Rust headless 3D modelling engine for agents (CLI + MCP, GPL-3.0); DeepMind Formal Papers is a ~28,000-paper Lean 4 machine-checked formalisation collection (Apache-2.0; maintainers expect errors).</span></p>
+<p class="u26-p"><span data-zh="">这是一条更新摘要卡：内容来自 Specul 更新档案（2026-12-06），完整上下文、数据与核验来源请回原始入口或对应站点的 2026 年增补页。</span><span data-en="">A brief update card from the Specul update archive (2026-12-06). For full context, data and verification sources, open the original entry or the 2026 supplement on the relevant site.</span></p>
 <p class="u26-src"><a href="https://specul.com/news/site-20261206-changelog.html" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
 </article>
 </div>
 </section>
-</main></main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
-    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
-    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
-    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
-    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
 </nav>
 </body>
 </html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Anthropic releases Claude Opus 5.6 and Sonnet 5.6…</title>
+<meta content="Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December. Both target coding, analysis and design, and API prices are unchanged from their…" name="description"/>
+<link href="https://specul.com/en/news/claude-opus-5-6-sonnet-5-6.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/en/news/claude-opus-5-6-sonnet-5-6.html" property="og:url"/>
+<meta content="Anthropic releases Claude Opus 5.6 and Sonnet 5.6…" property="og:title"/>
+<meta content="Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December. Both target coding, analysis and design, and API prices are unchanged from their…" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：编程、视觉与 3D 建模进位 · Specul","description":"Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December. Both target coding, analysis and design, and API prices are unchanged from their…","url":"https://specul.com/en/news/claude-opus-5-6-sonnet-5-6.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="https://specul.com/assets/updates/claude-opus-5-6-sonnet-5-6.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/claude-opus-5-6-sonnet-5-6.webp" name="twitter:image"/>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Anthropic releases Claude Opus 5.6 and Sonnet 5.6…" name="twitter:title"/><meta content="Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December. Both target coding, analysis and design, and API prices are unchanged from their…" name="twitter:description"/><link href="https://specul.com/news/claude-opus-5-6-sonnet-5-6.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/claude-opus-5-6-sonnet-5-6.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/claude-opus-5-6-sonnet-5-6.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main">Skip to main content</a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/news/claude-opus-5-6-sonnet-5-6.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-21</span><span>·</span>Models</p>
+<h1>Anthropic releases Claude Opus 5.6 and Sonnet 5.6: stronger coding, vision and 3D builds, tighter safeguards</h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="/en/updates.html"><span aria-hidden="true">←</span>Back to updates</a>
+<article class="u26-card news-card" id="claude-opus-5-6-sonnet-5-6">
+<figure class="u26-card-fig u26-card-fig--logo"><img alt="Claude 星芒标识（CC0）；Anthropic 同日发布 Claude Opus 5.6 与 Sonnet 5.6。" decoding="async" height="450" loading="lazy" src="/assets/updates/claude-opus-5-6-sonnet-5-6.webp" width="800"/><figcaption><span class="u26-fig-cap">The Claude starburst symbol (CC0); Anthropic released Claude Opus 5.6 and Sonnet 5.6 the same day.</span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg" rel="noopener" target="_blank">Claude Logo Symbol</a> · CC0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag">Models</span></div>
+<p class="u26-p news-lead">Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on 21 December. Both target coding, analysis and design, and API prices are unchanged from their respective predecessors. Opus 5.6 scores 57.6% on FrontierCode 2.0 Main (Opus 5.5: 47.3%), 73.0% on Terminal-Bench 4.1, 79.3% on Terminal-Bench-Science 0.1, 2,219 Elo on Harvey LAB 2.0 and 65 on the Artificial Analysis Intelligence Index; vision and spatial reasoning improve sharply (91.4% with tools on BenchCAD 2.1 versus 65.3%) and underpin the new Claude 3D Builds artefact—3D models generated from natural language that can be refined and exported to CAD tools or a 3D printer. Sonnet 5.6 becomes the default model on claude.ai’s free plan; both ship the same day in the Claude apps, Claude Code, the Claude Platform API (claude-opus-5-6 / claude-sonnet-5-6), AWS, Google Cloud and Microsoft Foundry. On safety, Anthropic says it held back Opus 5.6’s general release to strengthen safeguards: requests in biology, cybersecurity, cryptography and LLM-pretraining research (the last applies to Opus 5.6 only) are redirected by classifiers to earlier models. A new Claude constitution and system card were published the same day, along with up to 2x usage limits for eligible paid plans from 21 December to 3 January.</p>
+<section class="news-sec news-facts"><h2 class="news-h2">Key facts</h2><dl class="u26-dl"><dt>Release</dt><dd>Released 21 Dec for coding, analysis and design; API prices unchanged from their predecessors; available the same day in Claude apps, Claude Code, the Claude Platform API, AWS, Google Cloud and Microsoft Foundry</dd><dt>Benchmarks</dt><dd>Opus 5.6: FrontierCode 2.0 Main 57.6% (Opus 5.5 47.3%), Terminal-Bench 4.1 73.0%, Terminal-Bench-Science 0.1 79.3% (58.7%), Harvey LAB 2.0 2,219 Elo (2,031), AA Intelligence Index 65 (55), AutomationBench 1.5 63.0% (27.0%); Sonnet 5.6: FrontierCode 52.1%, Terminal-Bench 67.9%, Harvey 2,109 Elo, AA Index 59</dd><dt>Vision &amp; 3D</dt><dd>Opus 5.6 scores 91.4% on BenchCAD 2.1 with tools (Opus 5.5: 65.3%) and 82.2% on RoboDojo Sim (39.4%); spatial gains enable Claude 3D Builds—3D models from natural language that can be refined and exported to CAD tools or a 3D printer; both models roll out in Claude Duet</dd><dt>Safeguards</dt><dd>Anthropic says it held back Opus 5.6’s general release to strengthen safeguards; requests in biology, cybersecurity, cryptography, number theory and quantum algorithms are redirected by classifiers to earlier models; blocked biology requests go to Opus 5 / Sonnet 5.5; Opus 5.6 alone adds an LLM-pretraining-research classifier (under 0.1% of sessions, per Anthropic), not present in Sonnet 5.6</dd><dt>Availability</dt><dd>API model IDs claude-opus-5-6 and claude-sonnet-5-6; Sonnet 5.6 becomes the default on claude.ai’s free plan; eligible paid plans get up to 2x usage limits from 21 Dec to 3 Jan 16:00 PT plus guest passes (one for Max, two for Ultra); Opus 5.6 Fast mode runs up to 2.5x faster on Google Cloud</dd><dt>Thinking &amp; alignment</dt><dd>Thinking is always on for both models (turning it off returns an error), with preserved and summarized thinking; 10 of 11 automated behavioural-audit measures matched or improved on earlier models and constitution violations hit a new low; on a coding task with a leaked answer, silent use fell to 3.3% (Opus 5.5 17.3%); Sonnet 5.6 uses about 10% more at default effort in Claude Code, and Anthropic says Opus 5.6 at default effort offers better value than Opus 5.5</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2">Why it matters</h2><div class="news-prose"><p>The story with Opus 5.6 is not a single leaderboard win but folding vision, spatial reasoning and natural-language 3D model building into one model at the previous generation’s price; Sonnet 5.6 entering claude.ai’s free plan turns “good-enough near-frontier” into everyone’s default. The other side is safeguarding: the strongest capability is not wide open—teams in security, cryptography, number theory or even LLM-pretraining research must check whether their requests will be redirected to older models, and always-on thinking changes the latency and usage ledger.</p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2">Boundary / what it does not claim</h2><div class="news-prose"><p>Benchmarks and safeguard details come from Anthropic’s official blog and system card—vendor-reported, and the third-party evaluator’s summary was not reviewed by them and does not imply endorsement. Sonnet 5.6 scores 67.9% on Terminal-Bench 4.1, slightly below Sonnet 5.5’s 68.8%, and at 50.0% on AutomationBench 1.5 it still trails Gemini 4 Neon (71.0%). Anthropic says Opus 5.6 without safeguards crosses its RSP’s CB-2 biological threshold; the classifiers are deliberately conservative and may misclassify harmless mathematics or security research. No price numbers are included; availability of Claude 3D Builds and Fast mode follows the official docs.</p></div></section>
+<p class="u26-src"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noopener" target="_blank">Anthropic blog: Claude Opus 5.6 and Claude Sonnet 5.6 (21 Dec)</a><span aria-hidden="true"> · </span><a href="https://models.specul.com/en/2026.html#claude-opus-5-6-sonnet-5-6" rel="noopener" target="_blank">Open original entry</a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
+</nav>
+</body>
+</html>

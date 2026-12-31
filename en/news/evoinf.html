@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Wuwen Xinqiong open-sources EvoInf: three infra agent…</title>
+<meta content="12-17 · OSS · Open source / infra agents" name="description"/>
+<link href="https://specul.com/en/news/evoinf.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/en/news/evoinf.html" property="og:url"/>
+<meta content="Wuwen Xinqiong open-sources EvoInf: three infra agent…" property="og:title"/>
+<meta content="12-17 · OSS · Open source / infra agents" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"无问芯穹开源 EvoInf：三大 Infra Agent 项目，四大国产芯片 Day0 适配 · Specul","description":"12-17 · OSS · Open source / infra agents","url":"https://specul.com/en/news/evoinf.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Wuwen Xinqiong open-sources EvoInf: three infra agent…" name="twitter:title"/><meta content="12-17 · OSS · Open source / infra agents" name="twitter:description"/><link href="https://specul.com/news/evoinf.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/evoinf.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/evoinf.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar">
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/news/evoinf.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<a class="t-skip" href="#main">Skip to main content</a>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-17</span><span>·</span>OSS<span>·</span>Open source / infra agents</p>
+<h1>Wuwen Xinqiong open-sources EvoInf: three infra agent projects, Day0 support on four domestic chips</h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="/en/updates.html"><span aria-hidden="true">←</span>Back to updates</a>
+<article class="u26-card news-card" id="evoinf">
+<p class="u26-p news-lead">Wuwen Xinqiong (Infinigence) open-sourced the EvoInf community on 17 December, billed as China's first open community for domain-knowledge-driven continuous agent evolution. Its first batch is three RSI-for-Infra agent projects: EvoKernel (low-level operator optimisation), EvoInfer (full inference-pipeline optimisation) and EvoEngine (model/hardware-specific edge inference engine); all four domestic chip platforms — Ascend, MetaX, Hygon and Moore Threads — were supported on Day 0. Vendor figures: 2.2–4.2× end-to-end single-concurrency speed-up on GLM-5.3-Flash (4.2× on Ascend via EvoInfer); EvoKernel optimises DeepSeek V4-Flash at under 50% of the comparison model's cost, tops four tracks of NVIDIA SOL-ExecBench with 88 first places across 235 problems and a 27.1× geometric mean on nine inference operators; EvoInfer is 1.83× over SGLang on single-concurrency GLM-5.3 with 100k-token context and lifts multi-request Decode throughput by 38%/59% on GLM-5.3/Kimi-K3 as a vLLM/SGLang plugin without source changes; EvoEngine delivers 1.75–2.17× on embodied/vision workloads and up to 50.9% lower single-step decision latency.</p>
+<section class="news-sec news-facts"><h2 class="news-h2">Key facts</h2><dl class="u26-dl"><dt>Projects</dt><dd>EvoKernel (operators), EvoInfer (serving), EvoEngine (edge)</dd><dt>Chips</dt><dd>Ascend, MetaX, Hygon, Moore Threads (Day0)</dd><dt>Speed-up</dt><dd>GLM-5.3-Flash single-concurrency 2.2–4.2× (vendor)</dd><dt>EvoKernel</dt><dd>Tops 4 SOL-ExecBench tracks; 88 firsts in 235 tasks; 27.1× operator geomean</dd><dt>EvoInfer</dt><dd>1.83× vs SGLang at 100k context; multi-request Decode +38%/+59%</dd><dt>EvoEngine</dt><dd>Embodied/vision 1.75–2.17×; up to 50.9% lower decision latency</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2">Why it matters</h2><div class="news-prose"><p>It turns agent-driven optimisation of operators and inference engines into an open community and supports four domestic chip platforms at once. Teams constrained by specific hardware and serving stacks get three separately testable entry points: kernel, serving and edge.</p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2">Boundary · what it does not claim</h2><div class="news-prose"><p>All speed-ups and leaderboard results are vendor claims, not independently reproduced here; baselines (SGLang, comparison models, hardware configurations) need the official technical reports; Day0 support does not mean production stability; check repository licences and code completeness item by item.</p></div></section>
+<section class="news-sec news-sources"><h2 class="news-h2">Primary sources</h2><ul class="news-source-list"><li><a href="http://tech.cnr.cn/techgd/20261217/t20261217_527907579.shtml" rel="noopener noreferrer" target="_blank">CNR Tech</a></li><li><a href="https://www.ithome.com/1/043/623.htm" rel="noopener noreferrer" target="_blank">IT Home</a></li><li><a href="https://www.iyiou.com/news/202612171149536" rel="noopener noreferrer" target="_blank">EqualOcean</a></li></ul></section>
+<section class="news-sec news-related"><h2 class="news-h2">Related on Specul</h2><ul class="news-rel-list"><li><a href="https://oss.specul.com/en/2026.html#evoinf">Full 2026 supplement entry</a></li><li><a href="https://oss.specul.com/en/">OSS home</a></li><li><a href="https://specul.com/en/updates.html">Specul update archive</a></li><li><a href="https://specul.com/en/">Specul home</a></li></ul></section>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
+</nav>
+</body>
+</html>

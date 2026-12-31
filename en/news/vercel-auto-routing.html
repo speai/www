@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Vercel AI Gateway opens Auto Routing public beta: four…</title>
+<meta content="On 26 December Vercel opened Auto Routing in public beta on AI Gateway: pass vercel/auto and the vercel/decision model rates a request across Light…" name="description"/>
+<link href="https://specul.com/en/news/vercel-auto-routing.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/en/news/vercel-auto-routing.html" property="og:url"/>
+<meta content="Vercel AI Gateway opens Auto Routing public beta: four…" property="og:title"/>
+<meta content="On 26 December Vercel opened Auto Routing in public beta on AI Gateway: pass vercel/auto and the vercel/decision model rates a request across Light…" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Vercel AI Gateway Auto Routing 公测 · Specul","description":"On 26 December Vercel opened Auto Routing in public beta on AI Gateway: pass vercel/auto and the vercel/decision model rates a request across Light…","url":"https://specul.com/en/news/vercel-auto-routing.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="Vercel AI Gateway opens Auto Routing public beta: four…" name="twitter:title"/><meta content="On 26 December Vercel opened Auto Routing in public beta on AI Gateway: pass vercel/auto and the vercel/decision model rates a request across Light…" name="twitter:description"/><link href="https://specul.com/news/vercel-auto-routing.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/vercel-auto-routing.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/vercel-auto-routing.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main">Skip to main content</a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/news/vercel-auto-routing.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-26</span><span>·</span>Tools</p>
+<h1>Vercel AI Gateway opens Auto Routing public beta: four difficulty tiers, cache-aware session affinity, transparent decisions</h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="/en/updates.html"><span aria-hidden="true">←</span>Back to updates</a>
+<article class="u26-card news-card" id="vercel-auto-routing">
+<div class="u26-meta"><span class="u26-badge">2026-12-26</span><span class="u26-tag">Tools</span></div>
+<p class="u26-p news-lead">On 26 December Vercel opened Auto Routing in public beta on AI Gateway: pass vercel/auto and the vercel/decision model rates a request across Light, Standard, Advanced and Frontier tiers, then ranks eligible models by capability first and estimated cache-adjusted price second after filtering models blocked by context limits or team controls. Automatic caching and session affinity are on by default: warm caches stay on the same model/provider, tool-result turns trigger no extra decision call, and expired caches re-rate. Users can steer in plain language (“use your smartest model”, “switch to a lower intelligence model”, “go back to auto”); response metadata providerMetadata.gateway.router records the served model, tier probabilities and candidates. Works with AI SDK 6+, OpenAI Chat Completions/Responses and Anthropic Messages; BYOK is not supported yet; no routing surcharge and standard per-token billing.</p>
+<section class="news-sec news-facts"><h2 class="news-h2">Key facts</h2><dl class="u26-dl"><dt>Routing</dt><dd>Pass vercel/auto; vercel/decision never answers the prompt and rates it across Light, Standard, Advanced and Frontier; after filtering models blocked by context limits or team controls it ranks by capability first and estimated cache-adjusted price second; price weighs less as Frontier probability rises and not at all at 100%; heuristics preserve context after tool calls and deprioritise degraded providers on near ties.</dd><dt>Caching and session</dt><dd>vercel/auto enables automatic caching and session affinity: warm caches stay on the same model/provider unless added capability outweighs cache loss; tool-result turns make no extra decision call; after expiry the next user request is re-evaluated against all eligible models. Users can steer in plain language to a smarter or lower tier or back to auto, and a routing rule adopts it without code changes.</dd><dt>Transparency and access</dt><dd>The served model, tier probabilities and candidates are exposed in providerMetadata.gateway.router and AI Gateway logs; works with AI SDK 6+, OpenAI Chat Completions, OpenAI Responses and Anthropic Messages; BYOK is not supported yet; routing only goes to providers on Vercel’s subprocessor list and vercel/decision runs on Zero Data Retention, no-training providers; no routing surcharge, standard per-token rates for the served model.</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2">Why it matters</h2><div class="news-prose"><p>Routing for long agent sessions cannot look at one-turn price alone: it must price the cache loss from replaying context. Auto Routing puts cache awareness, session affinity and decision observability in the gateway — a useful reference for tool and agent builders.</p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2">Boundary / what it does not claim</h2><div class="news-prose"><p>Vercel publishes no evaluation method or accuracy for vercel/decision, no full per-tier model list (it updates as labs ship), no cost-savings percentage or SLA; routing and caching apply only inside AI Gateway; BYOK is unsupported; routing stays within its subprocessor list; no discounts, free allowances or specific price figures.</p></div></section>
+<p class="u26-src"><a href="https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway" rel="noopener" target="_blank">Vercel Changelog (26 December 2026) and Auto Routing docs</a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/2026.html#vercel-auto-routing" rel="noopener" target="_blank">Open original entry</a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
+</nav>
+</body>
+</html>

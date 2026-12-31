@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="../brand.js?v=ce1d4fefe239"></script>
-
+<script defer="" src="../brand.js?v=bdf305967330"></script>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Actual Computer 开源 actual-cpp：MIT llama.cpp 分支 · Specul</title>
@@ -18,12 +17,11 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=ce1d4fefe239" rel="stylesheet"/>
+<link href="../brand.css?v=bdf305967330" rel="stylesheet"/>
 <link href="../home-news.css?v=d2df733e695a" rel="stylesheet"/>
-
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Actual Computer 开源 actual-cpp：MIT llama.cpp 分支 · Specul", "description": "Bittensor Subnet 95 的运营方 Actual Computer 12-21 开源 actual-cpp（MIT）——Actual 客户端在 Mac、DGX Spark 与消费级 NVIDIA 卡上使用的 llama.cpp 分支，保留上游提交哈希可双向合并。新增 CUDA/Meta", "url": "https://specul.com/news/actual-cpp.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
-<link rel="stylesheet" href="../brand-compat.css?v=44cdda67decc"/>
-</head>
+<link href="../brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<link href="https://specul.com/news/actual-cpp.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/actual-cpp.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/actual-cpp.html" hreflang="x-default" rel="alternate"/></head>
 <body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
 <header class="site-header">
@@ -35,16 +33,16 @@
 <span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
 </span>
 </a>
-<nav class="nav-links" aria-label="站点导航">
-        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
-        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
-        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
-        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
-        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
-        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
-        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
-        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
-      </nav>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
 <!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
            放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
            （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
@@ -52,7 +50,7 @@
 <span class="nav-tools">
 <a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
 <button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
-<button aria-label="Switch language" class="icon-btn" id="langBtn" title="Switch language" type="button">EN</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/actual-cpp.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
 </span>
 <!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
            行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
@@ -70,15 +68,15 @@
 <button aria-label="关闭" class="nav-dclose" type="button">×</button>
 </div>
 <nav class="nav-drawer-list">
-      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
-      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
-    </nav>
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
 <div class="nav-drawer-foot">
 <p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
 <nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
@@ -89,7 +87,6 @@
 <div class="container">
 <p class="news-kicker"><span class="news-date">12-21</span><span>·</span><span data-zh="链">链</span><span data-en="Chain">Chain</span></p>
 <h1><span data-zh="">Actual Computer 开源 actual-cpp：MIT 的 llama.cpp 分支，250K 续问首 token 延迟降 15%</span><span data-en="">Actual Computer open-sources actual-cpp: an MIT llama.cpp fork cutting 250K follow-up first-token latency by 15%</span></h1>
-
 </div>
 </section>
 <section class="news-body">
@@ -97,47 +94,45 @@
 <a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
 <article class="u26-card news-card" id="actual-cpp">
 <div class="u26-meta"><span class="u26-badge">2026-12-21</span><span class="u26-tag"><span data-zh="">链</span><span data-en="">Chain</span></span></div>
-
 <p class="u26-p news-lead"><span data-zh="">Bittensor Subnet 95 的运营方 Actual Computer 12-21 开源 actual-cpp（MIT）——Actual 客户端在 Mac、DGX Spark 与消费级 NVIDIA 卡上使用的 llama.cpp 分支，保留上游提交哈希可双向合并。新增 CUDA/Metal 内核、按序列划分共享 KV 缓存、跨槽位预填充调度与内存严格适配；官方博客称在 DGX Spark 上用 Qwen3.8-27B Q4_K_M 复测，250K 上下文续问首 token 从 2.10s 降到 1.79s（约 -15%），16 路并发吞吐 92 对 73 tok/s，4K 提示吞吐平均 +28%，M3 Ultra 512-token 提示 +21%。</span><span data-en="">Actual Computer, operator of Bittensor Subnet 95, open-sourced actual-cpp (MIT) on 21 December — the llama.cpp fork behind its Actual client on Macs, DGX Spark and consumer NVIDIA cards, keeping upstream commit hashes so changes merge both ways. It adds CUDA and Metal kernels, per-sequence blocks in a shared KV cache, cross-slot prefill scheduling and strict memory fitting. The official blog reports DGX Spark tests on Qwen3.8-27B Q4_K_M: 250K-context follow-up first token 2.10s to 1.79s (~15% lower), 16 concurrent streams at 92 vs 73 tok/s, 4K-prompt throughput +28% on average and +21% for 512-token prompts on M3 Ultra.</span></p>
-<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">项目与定位 / project</span><span data-en="">Project</span></dt><dd><span data-zh="">Actual Computer 开源其生产推理引擎 actual-cpp，MIT；是 llama.cpp 的分支，保留上游全部提交哈希，可向上下游双向合并/摘取；Actual 客户端（macOS Apple Silicon、Linux、Windows、DGX Spark、消费级 NVIDIA 与 ROCm/CPU 源码构建）内置该引擎并提供 OpenAI 兼容本地 API。</span><span data-en="">Actual Computer open-sourced its production inference engine actual-cpp under MIT; it forks llama.cpp, keeps every upstream commit hash and supports two-way merging or cherry-picking; the Actual client (macOS Apple Silicon, Linux, Windows, DGX Spark, consumer NVIDIA plus source builds for ROCm/CPU) embeds it and exposes a local OpenAI-compatible API.</span></dd><dt><span data-zh="">性能实测 / benchmarks</span><span data-en="">Benchmarks</span></dt><dd><span data-zh="">官方博客 12-21：2026-11 在 DGX Spark、Qwen3.8-27B Q4_K_M、关闭推测解码并锁定 GPU 频率下交替测试。250K 上下文续问首 token 1.79s 对 llama.cpp v1.0.0 的 2.10s（约 -15%）；16 路并发 92 对 73 tok/s；4K 提示 2–16 路吞吐几何平均 +28%；M3 Ultra 512-token 提示 32–64 路 +21%，M2 Ultra +7%。</span><span data-en="">Official blog, 21 December: alternating runs in November 2026 on DGX Spark with Qwen3.8-27B Q4_K_M, speculative decoding off and GPU clocks capped. A 250K-context follow-up returned the first token in 1.79s vs llama.cpp v1.0.0&#x27;s 2.10s (~15% lower); 16 concurrent streams reached 92 vs 73 tok/s; 4K prompts averaged +28% across 2–16 streams; M3 Ultra gained 21% on 512-token prompts across 32–64 streams and M2 Ultra 7%.</span></dd><dt><span data-zh="">工程改动 / what changed</span><span data-en="">What changed</span></dt><dd><span data-zh="">NVIDIA：int8 GEMM 预填充、融合 f16 GEMM、可跳过被 mask 隐藏 KV 块的 Flash Attention、DGX Spark 默认 few-row 乘法；Apple GPU：M1–M4 的 Metal few-row 扩到 64 行，M5 级启用 tensor API GEMM；共享 KV 按序列分块；多槽位批量解码与并行采样；服务端新增严格显存适配 `--fit-strict`、`/v1/responses` 有界存储与 `tool_choice: required` 修复。</span><span data-en="">NVIDIA: int8 prefill GEMMs, fused f16 GEMM, flash attention that skips KV chunks hidden by the mask, few-row multiply on by default for DGX Spark; Apple GPUs: Metal few-row extended from 16 to 64 rows on M1–M4 and tensor-API GEMM on M5-class chips; shared KV blocks allocated per sequence; batched multi-slot decode and parallel sampling; the server adds strict memory fitting (`--fit-strict`), a bounded `/v1/responses` store and a `tool_choice: required` fix.</span></dd><dt><span data-zh="">开源方式与边界 / licence and limits</span><span data-en="">Licence and limits</span></dt><dd><span data-zh="">MIT（同 llama.cpp）；内嵌 toks 分词器为 Apache-2.0；开发在内部树进行、约每周导出一次，外部 PR 经内部树合入；除 Actual 客户端外不提供预编译二进制或 Docker 镜像，需自行 CMake 构建。约 78 stars / 6 forks（12-27）。</span><span data-en="">MIT like llama.cpp; the vendored toks tokenizer is Apache-2.0; development happens in an internal tree exported roughly weekly, with outside PRs merged through it; no prebuilt binaries or Docker images outside the Actual client, so standalone users build with CMake.</span></dd></dl></section>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">项目与定位 / project</span><span data-en="">Project</span></dt><dd><span data-zh="">Actual Computer 开源其生产推理引擎 actual-cpp，MIT；是 llama.cpp 的分支，保留上游全部提交哈希，可向上下游双向合并/摘取；Actual 客户端（macOS Apple Silicon、Linux、Windows、DGX Spark、消费级 NVIDIA 与 ROCm/CPU 源码构建）内置该引擎并提供 OpenAI 兼容本地 API。</span><span data-en="">Actual Computer open-sourced its production inference engine actual-cpp under MIT; it forks llama.cpp, keeps every upstream commit hash and supports two-way merging or cherry-picking; the Actual client (macOS Apple Silicon, Linux, Windows, DGX Spark, consumer NVIDIA plus source builds for ROCm/CPU) embeds it and exposes a local OpenAI-compatible API.</span></dd><dt><span data-zh="">性能实测 / benchmarks</span><span data-en="">Benchmarks</span></dt><dd><span data-zh="">官方博客 12-21：2026-11 在 DGX Spark、Qwen3.8-27B Q4_K_M、关闭推测解码并锁定 GPU 频率下交替测试。250K 上下文续问首 token 1.79s 对 llama.cpp v1.0.0 的 2.10s（约 -15%）；16 路并发 92 对 73 tok/s；4K 提示 2–16 路吞吐几何平均 +28%；M3 Ultra 512-token 提示 32–64 路 +21%，M2 Ultra +7%。</span><span data-en="">Official blog, 21 December: alternating runs in November 2026 on DGX Spark with Qwen3.8-27B Q4_K_M, speculative decoding off and GPU clocks capped. A 250K-context follow-up returned the first token in 1.79s vs llama.cpp v1.0.0's 2.10s (~15% lower); 16 concurrent streams reached 92 vs 73 tok/s; 4K prompts averaged +28% across 2–16 streams; M3 Ultra gained 21% on 512-token prompts across 32–64 streams and M2 Ultra 7%.</span></dd><dt><span data-zh="">工程改动 / what changed</span><span data-en="">What changed</span></dt><dd><span data-zh="">NVIDIA：int8 GEMM 预填充、融合 f16 GEMM、可跳过被 mask 隐藏 KV 块的 Flash Attention、DGX Spark 默认 few-row 乘法；Apple GPU：M1–M4 的 Metal few-row 扩到 64 行，M5 级启用 tensor API GEMM；共享 KV 按序列分块；多槽位批量解码与并行采样；服务端新增严格显存适配 `--fit-strict`、`/v1/responses` 有界存储与 `tool_choice: required` 修复。</span><span data-en="">NVIDIA: int8 prefill GEMMs, fused f16 GEMM, flash attention that skips KV chunks hidden by the mask, few-row multiply on by default for DGX Spark; Apple GPUs: Metal few-row extended from 16 to 64 rows on M1–M4 and tensor-API GEMM on M5-class chips; shared KV blocks allocated per sequence; batched multi-slot decode and parallel sampling; the server adds strict memory fitting (`--fit-strict`), a bounded `/v1/responses` store and a `tool_choice: required` fix.</span></dd><dt><span data-zh="">开源方式与边界 / licence and limits</span><span data-en="">Licence and limits</span></dt><dd><span data-zh="">MIT（同 llama.cpp）；内嵌 toks 分词器为 Apache-2.0；开发在内部树进行、约每周导出一次，外部 PR 经内部树合入；除 Actual 客户端外不提供预编译二进制或 Docker 镜像，需自行 CMake 构建。约 78 stars / 6 forks（12-27）。</span><span data-en="">MIT like llama.cpp; the vendored toks tokenizer is Apache-2.0; development happens in an internal tree exported roughly weekly, with outside PRs merged through it; no prebuilt binaries or Docker images outside the Actual client, so standalone users build with CMake.</span></dd></dl></section>
 <section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">它把“本地开源模型服务多轮长上下文 Agent”的瓶颈拆成可核查的内核、KV 分块与调度改动，并公开完整 FORK.md 清单与可双向合并的 Git 历史；对在 DGX Spark、Mac 或消费级 N 卡上自建推理的团队，是比黑盒加速包更可审计的参考实现。</span><span data-en="">It breaks the long-context multi-turn local serving bottleneck into auditable kernel, KV-block and scheduling changes, with a public FORK.md inventory and two-way-mergeable history; a more auditable reference than a black-box acceleration pack for teams serving open models on DGX Spark, Macs or consumer GPUs.</span></p></div></section>
-<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">性能数字全部来自 Actual 自测：单一模型（Qwen3.8-27B Q4_K_M）、关闭推测解码、Spark GPU 锁频、图表为几何均值，未见独立复现；不同量化、上下文与硬件会改变收益（M2 Ultra 混合负载为 -0.5%）；不是去中心化网络性能或代币价值证明；除客户端外无预编译包，需自行构建；不含价格数字。</span><span data-en="">All speed figures are Actual&#x27;s own: one model (Qwen3.8-27B Q4_K_M), speculative decoding off, capped Spark GPU clocks and geometric means, with no independent reproduction; quantisation, context and hardware change the gains (M2 Ultra mixed load was -0.5%); they do not validate network performance or token value; no prebuilt packages exist outside the client; no pricing numbers.</span></p></div></section>
-
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">性能数字全部来自 Actual 自测：单一模型（Qwen3.8-27B Q4_K_M）、关闭推测解码、Spark GPU 锁频、图表为几何均值，未见独立复现；不同量化、上下文与硬件会改变收益（M2 Ultra 混合负载为 -0.5%）；不是去中心化网络性能或代币价值证明；除客户端外无预编译包，需自行构建；不含价格数字。</span><span data-en="">All speed figures are Actual's own: one model (Qwen3.8-27B Q4_K_M), speculative decoding off, capped Spark GPU clocks and geometric means, with no independent reproduction; quantisation, context and hardware change the gains (M2 Ultra mixed load was -0.5%); they do not validate network performance or token value; no prebuilt packages exist outside the client; no pricing numbers.</span></p></div></section>
 <p class="u26-src"><a href="https://actual.inc/blog/in-search-of-perfection" rel="noopener" target="_blank"><span data-zh="">Actual Computer 博客：In Search of Perfection（12-21）</span><span data-en="">Actual Computer blog: In Search of Perfection (21 December)</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/chain/2026.html#actual-cpp" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
 </article>
 </div>
 </section>
-</main></main>
-  <footer class="site-footer foot-single">
-    <div class="container foot-line">
-      <div class="foot-brand">
-        <span class="foot-brand-main">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="foot-copy"><span data-zh>投机取巧 · specul.com</span><span data-en>Specul · specul.com</span></span>
-        </span><span class="sep foot-brand-sep" aria-hidden="true">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh>内容 CC BY 4.0</span><span data-en>Content CC BY 4.0</span></a><span class="sep" aria-hidden="true">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh>代码 MIT</span><span data-en>Code MIT</span></a><span class="sep" aria-hidden="true">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" target="_blank" rel="noopener"><span data-zh>源码</span><span data-en>Source</span></a></span>
-      </div>
-      <nav class="foot-sites" aria-label="Footer site links">
-        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
-        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
-      </nav>
-      <nav class="foot-legal" aria-label="Legal and privacy">
-        <a href="https://specul.com/legal.html"><span data-zh>法律</span><span data-en>Legal</span></a><span class="sep" aria-hidden="true">·</span>
-        <a href="https://specul.com/legal.html#s8"><span data-zh>隐私</span><span data-en>Privacy</span></a>
-      </nav>
-    </div>
-  </footer>
-<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
-    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
-    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
-    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
-    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
-    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
 </nav>
 </body>
 </html>

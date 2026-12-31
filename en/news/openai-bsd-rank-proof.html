@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="/brand.js?v=bdf305967330"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>OpenAI posts four BSD rank-conjecture manuscripts: an…</title>
+<meta content="Early on 20 December OpenAI merged four mathematics manuscripts, family 386, into its public openai/math repository, saying they came from an unnamed…" name="description"/>
+<link href="https://specul.com/en/news/openai-bsd-rank-proof.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/en/news/openai-bsd-rank-proof.html" property="og:url"/>
+<meta content="OpenAI posts four BSD rank-conjecture manuscripts: an…" property="og:title"/>
+<meta content="Early on 20 December OpenAI merged four mathematics manuscripts, family 386, into its public openai/math repository, saying they came from an unnamed…" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css?v=bdf305967330" rel="stylesheet"/>
+<link href="/home-news.css?v=d2df733e695a" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"OpenAI 发布 BSD 秩猜想四篇手稿：主文 896 页，209 万行 Lean 形式化通过 40 项内核检查 · Specul","description":"Early on 20 December OpenAI merged four mathematics manuscripts, family 386, into its public openai/math repository, saying they came from an unnamed…","url":"https://specul.com/en/news/openai-bsd-rank-proof.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<meta content="https://specul.com/assets/updates/openai-bsd-rank-proof.webp" property="og:image"/>
+<meta content="https://specul.com/assets/updates/openai-bsd-rank-proof.webp" name="twitter:image"/>
+<link href="/brand-compat.css?v=44cdda67decc" rel="stylesheet"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="OpenAI posts four BSD rank-conjecture manuscripts: an…" name="twitter:title"/><meta content="Early on 20 December OpenAI merged four mathematics manuscripts, family 386, into its public openai/math repository, saying they came from an unnamed…" name="twitter:description"/><link href="https://specul.com/news/openai-bsd-rank-proof.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/openai-bsd-rank-proof.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/openai-bsd-rank-proof.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main">Skip to main content</a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a aria-current="page" href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="Switch to Chinese" class="icon-btn" href="/news/openai-bsd-rank-proof.html" hreflang="zh-CN" id="langBtn" lang="zh-CN" title="Switch to Chinese">ZH</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-20</span><span>·</span>Papers</p>
+<h1>OpenAI posts four BSD rank-conjecture manuscripts: an 896-page paper and a 2.09M-line Lean formalisation passing 40 kernel checks</h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="/en/updates.html"><span aria-hidden="true">←</span>Back to updates</a>
+<article class="u26-card news-card" id="openai-bsd-rank-proof">
+<figure class="u26-card-fig u26-card-fig--diagram"><img alt="椭圆曲线 y² = x³ − x 的实轨迹（示意）；OpenAI 的 BSD 手稿宣称对所有 E/Q 证明秩等于 L 函数在 s=1 的零点阶数。" decoding="async" height="450" loading="lazy" src="/assets/updates/openai-bsd-rank-proof.webp" width="800"/><figcaption><span class="u26-fig-cap">Real locus of the elliptic curve y² = x³ − x (illustrative); OpenAI’s BSD manuscript claims rank equals the vanishing order of L(E,s) at s=1 for all E/Q.</span><span class="u26-credit"><a href="https://commons.wikimedia.org/wiki/File:Elliptic_curve_y^2_%3D_x^3_-_x.svg" rel="noopener" target="_blank">YassineMrabet</a> · CC BY-SA 3.0 · Wikimedia Commons</span></figcaption></figure>
+<div class="u26-meta"><span class="u26-badge">2026-12-20</span><span class="u26-tag">Papers</span></div>
+<p class="u26-p news-lead">Early on 20 December OpenAI merged four mathematics manuscripts, family 386, into its public openai/math repository, saying they came from an unnamed internal model. The 896-page lead paper, “On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q”, claims to prove rank E(Q) = ord_{s=1} L(E,s) for every elliptic curve over Q. Three companions cover finiteness of Tate–Shafarevich groups, the Riemann hypothesis for elliptic curves and their symmetric powers, and the Tate conjecture for divisors in positive characteristic—about 2,570 pages in all. In the Lean 4 formalisation the BSD proof module alone has 14,694 files and about 2.09 million lines; MIT mathematics professor Andrew Sutherland exported the proofs on air-gapped machines and says all 40 kernel checks across five comparator challenges passed on 20 December. The repository calls itself “raw research data, rather than polished academic papers”; the leading coefficient remains undetermined and the Clay problem page still says unsolved.</p>
+<section class="news-sec news-facts"><h2 class="news-h2">Key facts</h2><dl class="u26-dl"><dt>Release</dt><dd>Merged into openai/math in the early hours of 20 Dec UTC as family 386, four manuscripts; the repo says they come from an unnamed internal model</dd><dt>Lead paper</dt><dd>An 896-page paper claiming rank E(Q) = ord_{s=1} L(E,s) for all E/Q; the leading coefficient in general is left undetermined</dd><dt>Companions</dt><dd>Sha finiteness (602 pp), RH for elliptic curves and symmetric powers (985 pp) and the Tate conjecture for divisors (about 79 pp); about 2,570 pages in total</dd><dt>Lean scale</dt><dd>The BSD module has 14,694 files and 2,088,968 lines; all five challenges total 19,775 modules and 2,937,788 lines; the merge changed 23,659 files</dd><dt>External kernel checks</dt><dd>MIT’s Andrew Sutherland exported proofs for five challenges on isolated machines and ran comparator plus multiple kernels on 20 Dec: 40 of 40 checks passed using only the three standard axioms</dd><dt>Status</dt><dd>The repo describes itself as raw research data and the PR author had not run Lean locally; strong BSD over Q stays open; the Clay page still says unsolved and peer review has not happened</dd></dl></section>
+<section class="news-sec"><h2 class="news-h2">Why it matters</h2><div class="news-prose"><p>If it holds, this is a full proof of BSD rank equality for all E/Q; the more tangible advance is that 2.09 million lines of Lean bring the machine-checkable part to 40 passing external kernel checks. But kernel checks are not mathematical acceptance: the repo calls itself raw data, peer review has not happened, and the leading coefficient stays open—“handing over a proof” and “settling the problem” remain separated by public scrutiny.</p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2">Boundary / what it does not claim</h2><div class="news-prose"><p>Not peer-reviewed and not yet meeting the Clay Institute’s published-and-two-years-of-scrutiny standard; the Clay site still says unsolved. Lean covers weak BSD, Sha finiteness, elliptic-curve RH, function-field full BSD and Tate for surfaces up to dimension two; the general leading coefficient, higher symmetric powers, and higher-dimensional or non-finite-field Tate are outside Lean. The PR author said Lean and Comparator were not run locally before merging; the kernel checks were done by an external MIT researcher and do not mean the mathematics has been read by peers. The repo warns some unformalised results could have issues. No price numbers are included.</p></div></section>
+<p class="u26-src"><a href="https://github.com/openai/math" rel="noopener" target="_blank">OpenAI math repository and MIT independent kernel-check page (12-20)</a><span aria-hidden="true"> · </span><a href="https://learn.specul.com/en/papers/2026.html#openai-bsd-rank-proof" rel="noopener" target="_blank">Open original entry</a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a>
+</nav>
+</div>
+</footer>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="More" class="tab-more" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span>More</button>
+</nav>
+</body>
+</html>
