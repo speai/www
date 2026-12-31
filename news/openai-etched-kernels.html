@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer="" src="../brand.js?v=36c00e4ccd2b"></script>
+<script defer="" src="../brand.js?v=39c1269f95a0"></script>
 <meta content="#16121f" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>OpenAI 与 Etched：模型 28 小时优化内核到 97% roofline · Specul</title>
@@ -17,7 +17,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<link href="../brand.css?v=36c00e4ccd2b" rel="stylesheet"/>
+<link href="../brand.css?v=39c1269f95a0" rel="stylesheet"/>
 <link href="../home-news.css?v=32ea3b6bee63" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenAI 与 Etched：模型为陌生芯片写内核，28 小时把 Kimi K3 Gated MLA 优化到 97% roofline · Specul", "description": "OpenAI 12-18 公布与 Etched 的早期合作结果：在仅提供 Etched 编程模型与架构文档的前提下（官方称该架构不在模型训练数据中），OpenAI 模型为 Kimi K3 从零写出数值正确的 Gated MLA 内核，并在 28 小时内优化到 roofline 的 97%；在工程师与", "url": "https://specul.com/news/openai-etched-kernels.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
 <meta content="https://specul.com/assets/updates/openai-etched-kernels.webp" property="og:image"/>
