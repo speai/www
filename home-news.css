@@ -9,13 +9,15 @@
 }
 .hm-news-item:hover { color: var(--brand); border-color: var(--brand-line); padding-left: 7px; }
 .hm-news-date { color: var(--ink-faint); font-size: var(--fs-2xs); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-.hm-news-site { justify-self: start; color: var(--ink-mid); font-size: var(--fs-2xs); line-height: 1; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; white-space: nowrap; }
-.hm-news-site-models { color: var(--cat-violet-ink); border-color: var(--cat-violet); }
-.hm-news-site-hardware { color: var(--cat-teal-ink); border-color: var(--cat-teal); }
-.hm-news-site-tools { color: var(--cat-amber-ink); border-color: var(--cat-amber); }
-.hm-news-site-chain { color: var(--cat-blue-ink); border-color: var(--cat-blue); }
-.hm-news-site-demos { color: var(--cat-rose-ink); border-color: var(--cat-rose); }
-.hm-news-site-site { color: var(--ink-mid); }
+.hm-news-site { justify-self: start; color: var(--ink-mid); font-size: var(--fs-2xs); line-height: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-inset); white-space: nowrap; }
+.hm-news-site-models { color: var(--cat-rose-ink); border-color: var(--cat-rose-soft); background: var(--cat-rose-soft); }
+.hm-news-site-hardware { color: var(--cat-blue-ink); border-color: var(--cat-blue-soft); background: var(--cat-blue-soft); }
+.hm-news-site-tools { color: var(--cat-amber-ink); border-color: var(--cat-amber-soft); background: var(--cat-amber-soft); }
+.hm-news-site-chain { color: var(--cat-blue-ink); border-color: var(--cat-blue-soft); background: var(--cat-blue-soft); }
+.hm-news-site-demos { color: var(--cat-rose-ink); border-color: var(--cat-rose-soft); background: var(--cat-rose-soft); }
+.hm-news-site-oss { color: var(--cat-lime-ink); border-color: var(--cat-lime-soft); background: var(--cat-lime-soft); }
+.hm-news-site-papers { color: var(--cat-violet-ink); border-color: var(--cat-violet-soft); background: var(--cat-violet-soft); }
+.hm-news-site-site { color: var(--ink-mid); background: var(--bg-inset); }
 .hm-news-item b { min-width: 0; font-size: var(--fs-md); font-weight: 500; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hm-news-arrow { justify-self: end; color: var(--ink-faint); font-size: var(--fs-caption); transition: color .18s, transform .18s; }
 .hm-news-item:hover .hm-news-arrow { color: var(--brand); transform: translateX(3px); }
@@ -201,23 +203,23 @@ html body .hm-news-featured { margin-bottom: 20px; }
 .hm-news-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-mid); font: inherit; font-size: var(--fs-micro); line-height: 1; white-space: nowrap; cursor: pointer; transition: color .18s, border-color .18s, background .18s; }
 .hm-news-tab:hover { color: var(--ink); border-color: var(--brand-line); }
 .hm-news-tab .hm-news-tab-n { color: var(--ink-faint); font-size: var(--fs-2xs); font-variant-numeric: tabular-nums; }
-.hm-news-tab[aria-pressed="true"] { color: var(--brand); border-color: var(--brand-line); background: var(--brand-soft); font-weight: 650; }
-.hm-news-tab[aria-pressed="true"] .hm-news-tab-n { color: inherit; opacity: .72; font-weight: 500; }
+.hm-news-tab[aria-pressed="true"] { color: var(--brand-on); border-color: var(--brand); background: var(--brand); font-weight: 700; box-shadow: 0 8px 18px -12px var(--brand-glow); }
+.hm-news-tab[aria-pressed="true"] .hm-news-tab-n { color: inherit; opacity: .84; font-weight: 600; }
 
 /* Dense editorial cards */
 .hm-news-grid { gap: 12px; }
-.hm-news-card { position: relative; padding: 15px 16px 14px; border-radius: 14px; grid-template-columns: minmax(0, 1fr) 14px; background: linear-gradient(180deg, rgba(255,255,255,.018), transparent 56%), var(--bg-panel); }
-.hm-news-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.11), transparent); opacity: 0; transition: opacity .18s; pointer-events: none; }
-.hm-news-card:hover { border-color: var(--brand-line); box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+.hm-news-card { position: relative; padding: 15px 16px 14px; border-radius: 20px; grid-template-columns: minmax(0, 1fr) 14px; background: linear-gradient(160deg, var(--bg-raise), var(--bg-panel) 64%); box-shadow: var(--shadow); }
+.hm-news-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--brand-glow), transparent); opacity: 0; transition: opacity .18s; pointer-events: none; }
+.hm-news-card:hover { border-color: var(--brand-line); box-shadow: var(--shadow-hi); }
 .hm-news-card:hover::before { opacity: 1; }
 .hm-news-card[hidden] { display: none !important; }
 .hm-news-card-head { gap: 8px; margin-bottom: 3px; }
 .hm-news-card-date { min-width: 0; width: auto; height: auto; padding: 0; border-radius: 0; background: none; color: var(--ink-faint); font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .03em; }
 .hm-news-site { padding: 3px 7px; border-radius: 999px; font-size: var(--fs-2xs); }
-.hm-news-site-oss { color: #c9f3d5; border-color: rgba(126, 226, 164, .32); }
-.hm-news-site-papers { color: #ffe1a8; border-color: rgba(255, 196, 117, .32); }
+.hm-news-site-oss { color: var(--cat-lime-ink); border-color: var(--cat-lime-soft); background: var(--cat-lime-soft); }
+.hm-news-site-papers { color: var(--cat-violet-ink); border-color: var(--cat-violet-soft); background: var(--cat-violet-soft); }
 .hm-news-card-body { gap: 5px; }
-.hm-news-card-body b { font-size: var(--fs-md); font-weight: 600; line-height: 1.42; -webkit-line-clamp: 2; }
+.hm-news-card-body b { font-size: var(--fs-md); font-weight: 700; line-height: 1.42; -webkit-line-clamp: 2; }
 .hm-news-card-body small { color: var(--ink-mid); font-size: var(--fs-micro); line-height: 1.55; -webkit-line-clamp: 2; }
 .hm-news-arrow { align-self: center; font-size: var(--fs-micro); opacity: .55; }
 .hm-news-card:hover .hm-news-arrow { opacity: 1; }

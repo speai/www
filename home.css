@@ -900,7 +900,7 @@ body.brand-ambient {
 .bench-spot .qs-points li{position:relative;padding-left:15px;font-size: var(--fs-sm);line-height:1.58;color:var(--ink-dim)}
 .bench-spot .qs-points li::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
 .bench-spot .qs-points b{color:var(--ink);font-weight:600}
-.bench-spot .qs-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;background:var(--brand);color:#fff!important;font-weight:700;text-decoration:none;margin-right:14px}
+.bench-spot .qs-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;background:var(--brand);color:var(--brand-on)!important;font-weight:700;text-decoration:none;margin-right:14px}
 .bench-spot .qs-btn:hover{text-decoration:none!important;filter:brightness(1.08)}
 @media(max-width:880px){.bench-spot .qs-inner{gap:16px}.bench-spot .qs-figure{flex-basis:100%;max-width:100%}.bench-spot .qs-copy h2{font-size:clamp(20px,5vw,26px)}}
 
