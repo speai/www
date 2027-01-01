@@ -22,7 +22,7 @@ Specul is not a single directory site, but a group of atlas sites **divided by l
 ## About each site
 
 ### Learn AI — https://learn.specul.com/
-348 terms arranged into six stages by "what to learn first" (Getting In / Hands On / Going Deeper / Under the Hood / Running It / Choosing Right); 21 curated learning paths with checkpoints; 129 short guides; one chronicle-and-atlas page (18 timeline entries, 12 companies, 5 vocabulary shifts); 979 source entries; English coverage 348/348.
+348 terms arranged into six stages by "what to learn first" (Getting In / Hands On / Going Deeper / Under the Hood / Running It / Choosing Right); 21 curated learning paths with checkpoints; 130 short guides; one chronicle-and-atlas page (18 timeline entries, 12 companies, 5 vocabulary shifts); 981 source entries; English coverage 348/348.
 Every term can be traced back to its original source, **unknown is written as unknown**, and there is no overall ranking.
 
 ### Agent Atlas — https://tools.specul.com/
@@ -50,7 +50,7 @@ Cloud compute: 26 providers across general cloud, GPU specialists, serverless an
 68 AI-chain intersection entries, official protocols and specifications only; no token prices, exchanges or wallets.
 
 ### Playground — https://demos.specul.com/
-482 runnable HTML works from 93 models, with source and original prompts linked; no ranking and no copying of unlicensed files.
+484 runnable HTML works from 95 models, with source and original prompts linked; no ranking and no copying of unlicensed files.
 
 ### OSS — https://oss.specul.com/
 213 AI open-source repositories in 10 scenes: agent frameworks, RAG and knowledge, local inference, multimodal visual, speech and audio, evaluation and observability, training and fine-tuning.

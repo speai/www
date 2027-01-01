@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=39c1269f95a0"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>cursor/plugins: official Cursor plugin collection · Specul</title>
+<meta content="Cursor 官方插件仓库登上 GitHub Trending（抓取时约 34.0k stars、3.6k forks）。仓库用根目录的 .cursor-plugin/marketplace.json 做清单，每个插件在独立目录里放 .cursor-plugin/plugin.json，可包含 sk" name="description"/>
+<link href="https://specul.com/news/cursor-plugins.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/cursor-plugins.html" property="og:url"/>
+<meta content="Cursor 官方插件仓库登上 GitHub Trending：一份 marketplace.json 组织全部插件" property="og:title"/>
+<meta content="Cursor 官方插件仓库登上 GitHub Trending（抓取时约 34.0k stars、3.6k forks）。仓库用根目录的 .cursor-plugin/marketplace.json 做清单，每个插件在独立目录里放 .cursor-plugin/plugin.json，可包含 skills/SKILL.md、rules/*.mdc、mcp.json 及 README / CHANGELOG / LICENSE，收录 Slack、Stripe、Google Ads、HubSpot、Xero、Shopify 等第三方集成。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=39c1269f95a0" rel="stylesheet"/>
+<link href="../home-news.css?v=65367e0ba077" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"cursor/plugins: official Cursor plugin collection · Specul","description":"Cursor 官方插件仓库登上 GitHub Trending（抓取时约 34.0k stars、3.6k forks）。仓库用根目录的 .cursor-plugin/marketplace.json 做清单，每个插件在独立目录里放 .cursor-plugin/plugin.json，可包含 sk","url":"https://specul.com/news/cursor-plugins.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="../brand-compat.css?v=1ecd6f666868" rel="stylesheet"/>
+<link href="https://specul.com/news/cursor-plugins.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/cursor-plugins.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/cursor-plugins.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/cursor-plugins.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-31</span><span>·</span><span data-zh="开源">开源</span><span data-en="OSS">OSS</span></p>
+<h1><span data-zh="">Cursor 官方插件仓库登上 GitHub Trending：一份 marketplace.json 组织全部插件</span><span data-en="">Cursor’s official plugin repository trends on GitHub with a marketplace.json manifest</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="cursor-plugins">
+<div class="u26-meta"><span class="u26-badge">2026-12-31</span><span class="u26-tag"><span data-zh="">开源</span><span data-en="">OSS</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">Cursor 官方插件仓库登上 GitHub Trending（抓取时约 34.0k stars、3.6k forks）。仓库用根目录的 .cursor-plugin/marketplace.json 做清单，每个插件在独立目录里放 .cursor-plugin/plugin.json，可包含 skills/SKILL.md、rules/*.mdc、mcp.json 及 README / CHANGELOG / LICENSE，收录 Slack、Stripe、Google Ads、HubSpot、Xero、Shopify 等第三方集成。</span><span data-en="">Cursor’s official plugin repository is trending on GitHub (about 34.0k stars and 3.6k forks at capture time). A root .cursor-plugin/marketplace.json acts as the manifest, each plugin has its own .cursor-plugin/plugin.json, and plugins can include skills/SKILL.md, rules/*.mdc, mcp.json plus README, CHANGELOG and LICENSE; third-party integrations include Slack, Stripe, Google Ads, HubSpot, Xero and Shopify.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">仓库热度</span><span data-en="">Repository traction</span></dt><dd><span data-zh="">抓取时约 34.0k stars、3.6k forks；位于 GitHub Trending</span><span data-en="">About 34.0k stars and 3.6k forks at capture time; featured on GitHub Trending</span></dd><dt><span data-zh="">清单结构</span><span data-en="">Manifest structure</span></dt><dd><span data-zh="">根目录 .cursor-plugin/marketplace.json；每个插件独立目录含 .cursor-plugin/plugin.json</span><span data-en="">Root .cursor-plugin/marketplace.json; each plugin’s own directory contains .cursor-plugin/plugin.json</span></dd><dt><span data-zh="">插件组成</span><span data-en="">Plugin contents</span></dt><dd><span data-zh="">可含 skills/SKILL.md、rules/*.mdc、mcp.json 以及 README / CHANGELOG / LICENSE</span><span data-en="">May contain skills/SKILL.md, rules/*.mdc, mcp.json, plus README, CHANGELOG and LICENSE</span></dd><dt><span data-zh="">收录范围</span><span data-en="">Collection scope</span></dt><dd><span data-zh="">包含 Slack、Stripe、Google Ads、HubSpot、Xero、Shopify 等大量第三方 SaaS 集成插件</span><span data-en="">Includes many third-party SaaS integrations such as Slack, Stripe, Google Ads, HubSpot, Xero and Shopify</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">插件清单、技能、规则和 MCP 配置被统一成可版本管理的目录结构，说明编辑器扩展正在从单点插件走向「清单 + 技能包 + 连接器」的组合。</span><span data-en="">Putting plugin manifests, skills, rules and MCP configuration into one versioned directory shows editor extensions moving from single plugins toward a bundle of manifest, skill pack and connectors.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">这是官方插件规范与集合，不代表其中每个第三方插件都经过安全审计；第三方插件会接触代码库、账号或业务数据，接入前需逐项审查其权限声明、脚本与数据流。</span><span data-en="">This is an official plugin specification and collection, not evidence that every third-party plugin has passed a security audit; third-party plugins can touch repositories, accounts or business data, so review each plugin’s permissions, scripts and data flows before installing.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://oss.specul.com/2026.html#cursor-plugins" rel="noopener" target="_blank"><span data-zh="">开源站 2026 增补（oss.specul.com）</span><span data-en="">OSS 2026 hub (oss.specul.com)</span></a></p></div></section>
+<p class="u26-src"><a href="https://github.com/cursor/plugins" rel="noopener" target="_blank"><span data-zh="">cursor/plugins GitHub 仓库</span><span data-en="">cursor/plugins GitHub repository</span></a><span aria-hidden="true"> · </span><a href="https://oss.specul.com/2026.html#cursor-plugins" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
+</nav>
+</body>
+</html>

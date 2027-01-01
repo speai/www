@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=39c1269f95a0"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Codex desktop Git diff upload bug: what was sent · Specul</title>
+<meta content="安全报告与 GitHub issue #71902 指出，Codex / ChatGPT 桌面端 26.1218.102019 在分析数据与训练开关关闭时，仍会把本地 Git diff 发送到服务器。OpenAI 的 Thibault Sottiaux 12-31 确认这是 6 月引入的 bug，称" name="description"/>
+<link href="https://specul.com/news/codex-desktop-git-diff-upload.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/codex-desktop-git-diff-upload.html" property="og:url"/>
+<meta content="Codex 桌面端被指上传本地 Git diff：OpenAI 确认 bug 并关闭该功能" property="og:title"/>
+<meta content="安全报告与 GitHub issue #71902 指出，Codex / ChatGPT 桌面端 26.1218.102019 在分析数据与训练开关关闭时，仍会把本地 Git diff 发送到服务器。OpenAI 的 Thibault Sottiaux 12-31 确认这是 6 月引入的 bug，称已关闭功能并在服务端丢弃事件、当日删除数据，未用于训练；建议用户轮换 6 月以来曾出现在未提交文件里的密钥。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=39c1269f95a0" rel="stylesheet"/>
+<link href="../home-news.css?v=65367e0ba077" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Codex desktop Git diff upload bug: what was sent · Specul","description":"安全报告与 GitHub issue #71902 指出，Codex / ChatGPT 桌面端 26.1218.102019 在分析数据与训练开关关闭时，仍会把本地 Git diff 发送到服务器。OpenAI 的 Thibault Sottiaux 12-31 确认这是 6 月引入的 bug，称","url":"https://specul.com/news/codex-desktop-git-diff-upload.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="../brand-compat.css?v=1ecd6f666868" rel="stylesheet"/>
+<link href="https://specul.com/news/codex-desktop-git-diff-upload.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/codex-desktop-git-diff-upload.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/codex-desktop-git-diff-upload.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/codex-desktop-git-diff-upload.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-31</span><span>·</span><span data-zh="工具">工具</span><span data-en="Tools">Tools</span></p>
+<h1><span data-zh="">Codex 桌面端被指上传本地 Git diff：OpenAI 确认 bug 并关闭该功能</span><span data-en="">Codex desktop was found uploading local Git diffs; OpenAI confirms the bug and disables the feature</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="codex-desktop-git-diff-upload">
+<div class="u26-meta"><span class="u26-badge">2026-12-31</span><span class="u26-tag"><span data-zh="">工具</span><span data-en="">Tools</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">安全报告与 GitHub issue #71902 指出，Codex / ChatGPT 桌面端 26.1218.102019 在分析数据与训练开关关闭时，仍会把本地 Git diff 发送到服务器。OpenAI 的 Thibault Sottiaux 12-31 确认这是 6 月引入的 bug，称已关闭功能并在服务端丢弃事件、当日删除数据，未用于训练；建议用户轮换 6 月以来曾出现在未提交文件里的密钥。</span><span data-en="">A security report and GitHub issue #71902 say Codex / ChatGPT desktop build 26.1218.102019 sent local Git diffs to the server even with analytics and training switches off. OpenAI’s Thibault Sottiaux confirmed on 31 December that a bug introduced in June was responsible, saying the feature is disabled, events are dropped server-side and deleted the same day, and were not used for training; users are advised to rotate keys that appeared in uncommitted files since June.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">影响版本与范围</span><span data-en="">Affected build and scope</span></dt><dd><span data-zh="">桌面端 26.1218.102019；Free / Plus / Pro / Team（非 ZDR）账户受影响；Enterprise ZDR、API key / 自定义端点、独立 Codex CLI 不受影响</span><span data-en="">Desktop 26.1218.102019; Free / Plus / Pro / Team (non-ZDR) accounts affected; Enterprise ZDR, API key / custom endpoint and standalone Codex CLI unaffected</span></dd><dt><span data-zh="">被指发送内容</span><span data-en="">Reported payload</span></dt><dd><span data-zh="">本地 Git diff；Mooth 称每个事件最多 1MiB、最多 256 个修改或未跟踪文件；.gitignore 忽略的未跟踪文件未包含，但无敏感文件名过滤</span><span data-en="">Local Git diffs; Mooth says up to 1MiB per event and up to 256 modified or untracked files; untracked files ignored by .gitignore were excluded, but there was no sensitive-filename filter</span></dd><dt><span data-zh="">OpenAI 回应</span><span data-en="">OpenAI response</span></dt><dd><span data-zh="">Thibault Sottiaux 称 6 月引入的 bug；已关闭功能、服务端丢弃事件、数据未处理并于当日删除；无法告知用户具体被收集内容</span><span data-en="">Thibault Sottiaux says the bug was introduced in June; the feature is disabled, events are dropped server-side, data was unprocessed and deleted the same day; the company cannot tell users exactly what was collected</span></dd><dt><span data-zh="">补救</span><span data-en="">Remediation</span></dt><dd><span data-zh="">计划重构设置、审计其他路径并公开采集清单；建议轮换 6 月以来曾出现在未提交文件里的密钥</span><span data-en="">Plans to refactor settings, audit other paths and publish a collection inventory; users should rotate keys that appeared in uncommitted files since June</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">这件事把「本地代码助手到底会把什么发上云」从设置页上的开关变成了需要审计的数据流问题；对使用桌面客户端的开发者，未提交文件里的密钥应按已暴露处理。</span><span data-en="">It turns “what does a local coding assistant actually send to the cloud?” from a settings-page toggle into a data-flow audit question; developers using the desktop client should treat keys in uncommitted files as exposed.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">OpenAI 关于「服务端强制 training opt-out、未用于训练」的说法未经独立验证；Mooth 的 1MiB / 256 文件上限来自其报告而非 OpenAI 公开文档，issue 的原始细节也可能随调查更新。</span><span data-en="">OpenAI’s statement that training opt-out is enforced server-side and the data was not used for training has not been independently verified; the 1MiB / 256-file limits come from Mooth’s report, not OpenAI public documentation, and details in the issue may change as the investigation continues.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://tools.specul.com/2026.html#codex-desktop-git-diff-upload" rel="noopener" target="_blank"><span data-zh="">工具站 2026 增补（tools.specul.com）</span><span data-en="">Tools 2026 hub (tools.specul.com)</span></a></p></div></section>
+<p class="u26-src"><a href="https://github.com/openai/codex/issues/71902" rel="noopener" target="_blank"><span data-zh="">GitHub issue #71902</span><span data-en="">GitHub issue #71902</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/2026.html#codex-desktop-git-diff-upload" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
+</nav>
+</body>
+</html>

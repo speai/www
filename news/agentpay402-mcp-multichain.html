@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer="" src="../brand.js?v=39c1269f95a0"></script>
+<meta content="#16121f" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>AgentPay402 MCP alpha: six-chain payment support · Specul</title>
+<meta content="东京 x402 株式会社的 AgentPay402 MCP α 版扩展钱包与链支持：新增 Crossmint passkey 钱包、Avalanche 与 Kaia 后，覆盖 Base USDC、Solana USDC/USDT、Polygon USDC/USDT/JPYC、Avalanche US" name="description"/>
+<link href="https://specul.com/news/agentpay402-mcp-multichain.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/agentpay402-mcp-multichain.html" property="og:url"/>
+<meta content="AgentPay402 MCP α 版扩钱包与链：5 条链 + Lightning，每笔需本人批准" property="og:title"/>
+<meta content="东京 x402 株式会社的 AgentPay402 MCP α 版扩展钱包与链支持：新增 Crossmint passkey 钱包、Avalanche 与 Kaia 后，覆盖 Base USDC、Solana USDC/USDT、Polygon USDC/USDT/JPYC、Avalanche USDC/JPYC、Kaia JPYC 与 Lightning BTC。用户在 Claude / Muse 对话中逐笔确认金额与提供方，并在自己的钱包里批准，区别于与全自主的 x402 Autonomous Agent α 版。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=39c1269f95a0" rel="stylesheet"/>
+<link href="../home-news.css?v=65367e0ba077" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"AgentPay402 MCP alpha: six-chain payment support · Specul","description":"东京 x402 株式会社的 AgentPay402 MCP α 版扩展钱包与链支持：新增 Crossmint passkey 钱包、Avalanche 与 Kaia 后，覆盖 Base USDC、Solana USDC/USDT、Polygon USDC/USDT/JPYC、Avalanche US","url":"https://specul.com/news/agentpay402-mcp-multichain.html","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul","url":"https://specul.com/"}}</script>
+<link href="../brand-compat.css?v=1ecd6f666868" rel="stylesheet"/>
+<link href="https://specul.com/news/agentpay402-mcp-multichain.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/agentpay402-mcp-multichain.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/agentpay402-mcp-multichain.html" hreflang="x-default" rel="alternate"/></head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav aria-label="站点导航" class="nav-links">
+<a aria-current="page" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a>
+<a href="https://demos.specul.com/"><span data-zh="">作品演示</span><span data-en="">Playground</span></a>
+<a href="https://oss.specul.com/"><span data-zh="">开源库</span><span data-en="">OSS</span></a>
+<a href="https://hardware.specul.com/"><span data-zh="">硬件算力</span><span data-en="">Compute</span></a>
+<a href="https://nav.specul.com/"><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/agentpay402-mcp-multichain.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a aria-current="page" href="https://specul.com/"><span><span data-zh="">首页</span><span data-en="">Home</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/"><span><span data-zh="">学 AI</span><span data-en="">Learn</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/"><span><span data-zh="">工具</span><span data-en="">Tools</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/"><span><span data-zh="">模型</span><span data-en="">Models</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/"><span><span data-zh="">作品演示</span><span data-en="">Playground</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/"><span><span data-zh="">开源库</span><span data-en="">OSS</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/"><span><span data-zh="">硬件算力</span><span data-en="">Compute</span></span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/"><span><span data-zh="">AI 导航</span><span data-en="">AI Directory</span></span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-28</span><span>·</span><span data-zh="链">链</span><span data-en="Chain">Chain</span></p>
+<h1><span data-zh="">AgentPay402 MCP α 版扩钱包与链：5 条链 + Lightning，每笔需本人批准</span><span data-en="">AgentPay402 MCP alpha adds wallets and chains: five chains plus Lightning, with per-transaction approval</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="agentpay402-mcp-multichain">
+<div class="u26-meta"><span class="u26-badge">2026-12-28</span><span class="u26-tag"><span data-zh="">链</span><span data-en="">Chain</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">东京 x402 株式会社的 AgentPay402 MCP α 版扩展钱包与链支持：新增 Crossmint passkey 钱包、Avalanche 与 Kaia 后，覆盖 Base USDC、Solana USDC/USDT、Polygon USDC/USDT/JPYC、Avalanche USDC/JPYC、Kaia JPYC 与 Lightning BTC。用户在 Claude / Muse 对话中逐笔确认金额与提供方，并在自己的钱包里批准，区别于与全自主的 x402 Autonomous Agent α 版。</span><span data-en="">Tokyo-based x402 Inc.’s AgentPay402 MCP alpha expands wallet and chain support: adding the Crossmint passkey wallet plus Avalanche and Kaia brings Base USDC, Solana USDC/USDT, Polygon USDC/USDT/JPYC, Avalanche USDC/JPYC, Kaia JPYC and Bitcoin Lightning together. Users confirm amount and provider per transaction in Claude or Muse and approve in their own wallet, distinct from the fully autonomous x402 Autonomous Agent alpha.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">支持链与币种</span><span data-en="">Chains and currencies</span></dt><dd><span data-zh="">Base USDC（Rabby / MetaMask / Crossmint）、Solana USDC/USDT（Phantom）、Polygon USDC/USDT/JPYC（Rabby / MetaMask）、Avalanche USDC/JPYC、Kaia JPYC、Lightning BTC</span><span data-en="">Base USDC (Rabby / MetaMask / Crossmint), Solana USDC/USDT (Phantom), Polygon USDC/USDT/JPYC (Rabby / MetaMask), Avalanche USDC/JPYC, Kaia JPYC and Lightning BTC</span></dd><dt><span data-zh="">新增钱包</span><span data-en="">New wallet</span></dt><dd><span data-zh="">新增 Crossmint passkey 钱包</span><span data-en="">Crossmint passkey wallet added</span></dd><dt><span data-zh="">确认流程</span><span data-en="">Approval flow</span></dt><dd><span data-zh="">用户在 Claude / Muse 对话中逐笔确认金额与提供方，并在自己的钱包批准；与全自主的 x402 Autonomous Agent α 版区分</span><span data-en="">Users confirm amount and provider per transaction in Claude or Muse and approve in their own wallet; separate from the fully autonomous x402 Autonomous Agent alpha</span></dd><dt><span data-zh="">多链路由</span><span data-en="">Routing experiment</span></dt><dd><span data-zh="">同时用 NEAR Intents 试验多链支付性价比</span><span data-en="">Also testing multi-chain payment cost-effectiveness with NEAR Intents</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">把「Agent 发起支付」与「人逐笔确认 + 钱包签名」分开，是 MCP 支付工具现阶段较清晰的权责设计：模型只准备请求，签名权仍在用户手里。</span><span data-en="">Separating “agent initiates payment” from “human confirms and signs each transaction” is a clear split of responsibility for current MCP payment tools: the model prepares requests while signing authority stays with the user.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">这是 α 版，功能与支持范围可能变化；每笔交易需要人工批准，不是无人值守自动扣款。不同链与币种的覆盖不同，且不构成投资或使用建议；加密资产支付有波动、网络与合规风险。</span><span data-en="">This is an alpha release whose features and support may change; every transaction requires manual approval rather than unattended automatic charging. Chain and currency coverage differs, nothing here is investment or usage advice, and crypto payments carry volatility, network and compliance risks.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://tools.specul.com/chain/2026.html#agentpay402-mcp-multichain" rel="noopener" target="_blank"><span data-zh="">链站 2026 增补（tools.specul.com/chain）</span><span data-en="">Chain 2026 hub (tools.specul.com/chain)</span></a></p></div></section>
+<p class="u26-src"><a href="https://prtimes.com/main/html/rd/p/000000016.000188987.html" rel="noopener" target="_blank"><span data-zh="">PR Times 发布稿</span><span data-en="">PR Times release</span></a><span aria-hidden="true"> · </span><a href="https://tools.specul.com/chain/2026.html#agentpay402-mcp-multichain" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/"><span data-zh="">首页</span><span data-en="">Home</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/"><span data-zh="">学 AI</span><span data-en="">Learn</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/"><span data-zh="">工具</span><span data-en="">Tools</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/"><span data-zh="">模型</span><span data-en="">Models</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/"><span data-zh="">演示</span><span data-en="">Demos</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/"><span data-zh="">开源</span><span data-en="">OSS</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/"><span data-zh="">算力</span><span data-en="">Compute</span></a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/"><span data-zh="">导航</span><span data-en="">Directory</span></a>
+</nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
+<a aria-current="page" href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>
+<a href="https://learn.specul.com/"><span aria-hidden="true" class="ti">▤</span><span data-zh="">学AI</span><span data-en="">Learn</span></a>
+<a href="https://tools.specul.com/"><span aria-hidden="true" class="ti">◈</span><span data-zh="">工具</span><span data-en="">Tools</span></a>
+<a href="https://models.specul.com/"><span aria-hidden="true" class="ti">▦</span><span data-zh="">模型</span><span data-en="">Models</span></a>
+<button aria-controls="navDrawer" aria-expanded="false" class="tab-more" data-ui-aria-label-en="More" data-ui-aria-label-zh="更多" id="tabMore" type="button"><span aria-hidden="true" class="ti">⋯</span><span data-zh="">更多</span><span data-en="">More</span></button>
+</nav>
+</body>
+</html>
