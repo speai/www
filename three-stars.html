@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>三颗星，一扇门：把同一个游戏逐步做完整 · 连续项目 · AI 做游戏</title>
 <meta content="这是本站编写的浏览器小游戏。收齐三颗星后走到 E，逐步查看核心循环、暂停、存档、触屏、适配与发布。代码验证只针对这个样例，不是引擎或 AI 产品评测。" name="description"/>
@@ -16,14 +16,14 @@
 <meta content="#16121f" name="theme-color"/>
 <link href="assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
-<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":(h&&(l?l==="en":b==="en")?"en":"zh");var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
-<script defer src="brand.js?v=39c1269f95a0"></script>
-<link href="brand.css?v=39c1269f95a0" rel="stylesheet"/>
+<script>(function(){var r=document.documentElement,p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),home=p==="/"||p==="/index.html";function ck(n){try{var m=new RegExp("(?:^|;\\s*)"+n+"=([^;]+)").exec(document.cookie);return m?decodeURIComponent(m[1]):null}catch(_){return null}}function ls(k){try{return localStorage.getItem(k)}catch(_){return null}}var l=ck("specul-lang"),t=ck("specul-theme");if(!/^(zh|en)$/.test(l||"")||!/^(light|dark)$/.test(t||"")){try{var m=/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie);if(m){if(!/^(zh|en)$/.test(l||""))l=m[1];if(!/^(light|dark)$/.test(t||""))t=m[2]}}catch(_){}}if(!/^(zh|en)$/.test(l||""))l=ls("specul-lang");if(!/^(light|dark)$/.test(t||""))t=ls("specul-theme");l=/^(zh|en)$/.test(l||"")?l:null;t=/^(light|dark)$/.test(t||"")?t:null;var q="";if(location.search){q=location.search.slice(1).split("&").filter(function(x){return x&&!/^(?:lang|theme)=/.test(x)}).join("&")}var b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";if(home&&!e&&(l?l==="en":b==="en")){location.replace("/en/"+(q?"?"+q:"")+location.hash);return}t=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.lang=e?"en":"zh-CN";r.dataset.lang=e?"en":"zh";r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;if(/[?&](lang|theme)=/.test(location.search)){try{history.replaceState(null,"",p+(q?"?"+q:"")+location.hash)}catch(_){}}})();</script>
+<script defer src="brand.js?v=338780e3ba19"></script>
+<link href="brand.css?v=338780e3ba19" rel="stylesheet"/>
 <link href="site.css?v=0dcd60686930" rel="stylesheet"/>
 <link href="./three-stars/game.css?v=246c64c0a83f" rel="stylesheet"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"三颗星，一扇门：把同一个游戏逐步做完整","url":"https://specul.com/three-stars.html","description":"这是本站编写的浏览器小游戏。收齐三颗星后走到 E，逐步查看核心循环、暂停、存档、触屏、适配与发布。代码验证只针对这个样例，不是引擎或 AI 产品评测。","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"Specul · 投机取巧","url":"https://specul.com/"},"mainEntity":{"@type":"Game","name":"三颗星，一扇门：把同一个游戏逐步做完整","description":"这是本站编写的浏览器小游戏。收齐三颗星后走到 E，逐步查看核心循环、暂停、存档、触屏、适配与发布。代码验证只针对这个样例，不是引擎或 AI 产品评测。"}}</script>
-<link href="brand-compat.css?v=1ecd6f666868" rel="stylesheet"/>
-<link href="https://specul.com/three-stars.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/three-stars.html" hreflang="en" rel="alternate"/><link href="https://specul.com/three-stars.html" hreflang="x-default" rel="alternate"/></head>
+<link href="https://specul.com/three-stars.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/three-stars.html" hreflang="en" rel="alternate"/><link href="https://specul.com/three-stars.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="brand-compat.css?v=1ecd6f666868"/>
+</head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
 <!-- SPECUL:HEADER:START -->
