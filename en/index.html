@@ -2,7 +2,7 @@
 <html data-lang="en" lang="en">
 <head>
 <meta charset="utf-8">
-<meta content="#16121f" name="theme-color"/>
+<meta content="#FFF8EC" name="theme-color" media="(prefers-color-scheme: light)"/><meta content="#17100D" name="theme-color" media="(prefers-color-scheme: dark)"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Specul · learn AI, find tools and choose models from one…</title>
 <meta content="Start with the latest updates and hands-on tests, then pick the tool that fits." name="description"/>
@@ -25,15 +25,15 @@
 <link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <script>(function(){var r=document.documentElement,p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),home=p==="/"||p==="/index.html";function ck(n){try{var m=new RegExp("(?:^|;\\s*)"+n+"=([^;]+)").exec(document.cookie);return m?decodeURIComponent(m[1]):null}catch(_){return null}}function ls(k){try{return localStorage.getItem(k)}catch(_){return null}}var l=ck("specul-lang"),t=ck("specul-theme");if(!/^(zh|en)$/.test(l||"")||!/^(light|dark)$/.test(t||"")){try{var m=/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie);if(m){if(!/^(zh|en)$/.test(l||""))l=m[1];if(!/^(light|dark)$/.test(t||""))t=m[2]}}catch(_){}}if(!/^(zh|en)$/.test(l||""))l=ls("specul-lang");if(!/^(light|dark)$/.test(t||""))t=ls("specul-theme");l=/^(zh|en)$/.test(l||"")?l:null;t=/^(light|dark)$/.test(t||"")?t:null;var q="";if(location.search){q=location.search.slice(1).split("&").filter(function(x){return x&&!/^(?:lang|theme)=/.test(x)}).join("&")}var b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";if(home&&!e&&(l?l==="en":b==="en")){location.replace("/en/"+(q?"?"+q:"")+location.hash);return}t=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.lang=e?"en":"zh-CN";r.dataset.lang=e?"en":"zh";r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;if(/[?&](lang|theme)=/.test(location.search)){try{history.replaceState(null,"",p+(q?"?"+q:"")+location.hash)}catch(_){}}})();</script>
-<script defer="" src="/brand.js?v=338780e3ba19"></script>
-<link href="/brand.css?v=338780e3ba19" rel="stylesheet"/>
-<link href="/home.css?v=da70f203dc0e" rel="stylesheet"/>
-<link href="/home-news.css?v=65367e0ba077" rel="stylesheet"/>
+<script defer="" src="/brand.js?v=4d7fe45087a6"></script>
+<link href="/brand.css?v=4d7fe45087a6" rel="stylesheet"/>
+<link href="/home.css?v=78a266f31301" rel="stylesheet"/>
+<link href="/home-news.css?v=efdba125e5f3" rel="stylesheet"/>
 <script defer="" src="/home-news.js?v=d8ea5eb0453c"></script>
 <!-- B5（2026-10-09）：结构性数据。枢纽站声明自己是什么、以及由哪几个站组成 ——
        这是「站群」这件事唯一能被机器读到的地方；hasPart 让搜索引擎知道十站是一个整体。 -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Specul · learn AI, find tools and choose models from one…","url":"https://specul.com/en/","description":"Start with the latest updates and hands-on tests, then pick the tool that fits.","inLanguage":"en","hasPart":[{"@type":"WebSite","name":"Learn AI","url":"https://learn.specul.com/en/"},{"@type":"WebSite","name":"Tools","url":"https://tools.specul.com/en/"},{"@type":"WebSite","name":"Models","url":"https://models.specul.com/en/"},{"@type":"WebSite","name":"Playground","url":"https://demos.specul.com/en/"},{"@type":"WebSite","name":"OSS","url":"https://oss.specul.com/en/"},{"@type":"WebSite","name":"Compute","url":"https://hardware.specul.com/en/"},{"@type":"WebSite","name":"AI 论文","url":"https://learn.specul.com/papers/"},{"@type":"WebSite","name":"链","url":"https://tools.specul.com/chain/"},{"@type":"WebSite","name":"AI Directory","url":"https://nav.specul.com/en/"}]}</script>
-<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="noindex,follow" name="robots"/><link rel="stylesheet" href="../brand-compat.css?v=1ecd6f666868"/>
+<meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="noindex,follow" name="robots"/><link rel="stylesheet" href="../brand-compat.css?v=e77f474b249f"/>
 </head>
 <body class="brand-ambient has-tabbar has-tabbar-1row">
 <a class="t-skip" href="#main">Skip to main content</a>
@@ -376,8 +376,8 @@
 .chub-main{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px;border-radius:10px;background:var(--ink);color:var(--bg-panel);text-decoration:none}
 .chub-main b{font-size:18px;line-height:1.35;display:block}
 .chub-main small{font-size:13px;line-height:1.55;opacity:.82;display:block}
-.chub-main em{font-style:normal;font-size:13px;font-weight:700;color:var(--brand)}
-[data-theme="dark"] .chub-main em,html[data-theme="dark"] .chub-main em{color:var(--cyan)}
+.chub-main em{font-style:normal;font-size:13px;font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:3px}
+html[data-theme="light"] .chub-main em{color:var(--hl);text-decoration:none}
 .chub-mini{display:flex;flex-direction:column;gap:3px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;background:transparent;transition:border-color .16s ease,transform .16s ease}
 .chub-mini:hover,.chub-mini:focus-visible{border-color:var(--brand);transform:translateY(-1px)}
 .chub-mini b{font-size:14px;line-height:1.35}
