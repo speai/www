@@ -310,3 +310,8 @@ html body .hm-news-grid--dense .hm-news-card small { min-width: 0; color: var(--
   html body .hm-news-grid--dense .hm-news-card, html body .hm-news-grid--dense .hm-news-card-go { transition: none !important; }
   html body .hm-news-grid--dense .hm-news-card:hover { transform: none !important; }
 }
+
+/* 2026-12-31 R58：首页去掉大标题与导语，直接从新闻开始；入口标签改成「最新资讯」 */
+.hm-news-lead { margin: 0 0 10px; color: var(--ink-mid); font-size: var(--fs-sm); line-height: 1.5; }
+html body .hm-news-sec { padding-top: 12px; }
+@media (max-width: 760px) { html body .hm-news-sec { padding-top: 8px; } .hm-news-lead { margin-bottom: 8px; font-size: var(--fs-caption); } }
