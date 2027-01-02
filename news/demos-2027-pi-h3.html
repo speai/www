@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),home=p==="/"||p==="/index.html";function ck(n){try{var m=new RegExp("(?:^|;\\s*)"+n+"=([^;]+)").exec(document.cookie);return m?decodeURIComponent(m[1]):null}catch(_){return null}}function ls(k){try{return localStorage.getItem(k)}catch(_){return null}}var l=ck("specul-lang"),t=ck("specul-theme");if(!/^(zh|en)$/.test(l||"")||!/^(light|dark)$/.test(t||"")){try{var m=/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie);if(m){if(!/^(zh|en)$/.test(l||""))l=m[1];if(!/^(light|dark)$/.test(t||""))t=m[2]}}catch(_){}}if(!/^(zh|en)$/.test(l||""))l=ls("specul-lang");if(!/^(light|dark)$/.test(t||""))t=ls("specul-theme");l=/^(zh|en)$/.test(l||"")?l:null;t=/^(light|dark)$/.test(t||"")?t:null;var q="";if(location.search){q=location.search.slice(1).split("&").filter(function(x){return x&&!/^(?:lang|theme)=/.test(x)}).join("&")}var b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";if(home&&!e&&(l?l==="en":b==="en")){location.replace("/en/"+(q?"?"+q:"")+location.hash);return}t=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.lang=e?"en":"zh-CN";r.dataset.lang=e?"en":"zh";r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;if(/[?&](lang|theme)=/.test(location.search)){try{history.replaceState(null,"",p+(q?"?"+q:"")+location.hash)}catch(_){}}})();</script>
+<script defer="" src="../brand.js?v=4d7fe45087a6"></script>
+<meta content="#FFF8EC" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#17100D" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>pi-H3 demo: MiniMax H3 video in 2–4 steps with direct pixel output · Specul</title>
+<meta content="斯坦福等机构的研究者在官方 pi-H3 Space 展示「去解码器」的视频生成：用 pi-Flow V2 做 2 或 4 步采样，再由 DWD 直接从扩散 Transformer 预测像素，跳过视频 VAE 解码器。可设关键帧、时长、百万像素数与画幅，示例与提示词一并给出。" name="description"/>
+<link href="https://specul.com/news/demos-2027-pi-h3.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/demos-2027-pi-h3.html" property="og:url"/>
+<meta content="pi-H3：不用视频 VAE 解码器，2–4 步生成 MiniMax H3 视频" property="og:title"/>
+<meta content="斯坦福等机构的研究者在官方 pi-H3 Space 展示「去解码器」的视频生成：用 pi-Flow V2 做 2 或 4 步采样，再由 DWD 直接从扩散 Transformer 预测像素，跳过视频 VAE 解码器。可设关键帧、时长、百万像素数与画幅，示例与提示词一并给出。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=4d7fe45087a6" rel="stylesheet"/>
+<link href="../home-news.css?v=efdba125e5f3" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "pi-H3 demo: MiniMax H3 video in 2–4 steps with direct pixel output · Specul", "description": "斯坦福等机构的研究者在官方 pi-H3 Space 展示「去解码器」的视频生成：用 pi-Flow V2 做 2 或 4 步采样，再由 DWD 直接从扩散 Transformer 预测像素，跳过视频 VAE 解码器。可设关键帧、时长、百万像素数与画幅，示例与提示词一并给出。", "url": "https://specul.com/news/demos-2027-pi-h3.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link href="https://specul.com/news/demos-2027-pi-h3.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/demos-2027-pi-h3.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/demos-2027-pi-h3.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=e77f474b249f"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/demos-2027-pi-h3.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">01-02</span><span>·</span><span data-zh="演示">演示</span><span data-en="Demos">Demos</span></p>
+<h1><span data-zh="">pi-H3：不用视频 VAE 解码器，2–4 步生成 MiniMax H3 视频</span><span data-en="">pi-H3: MiniMax H3 video in 2–4 steps without a video VAE decoder</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="demos-2027-pi-h3">
+<div class="u26-meta"><span class="u26-badge">2027-01-02</span><span class="u26-tag"><span data-zh="">演示</span><span data-en="">Demos</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">斯坦福等机构的研究者在官方 pi-H3 Space 展示「去解码器」的视频生成：用 pi-Flow V2 做 2 或 4 步采样，再由 DWD 直接从扩散 Transformer 预测像素，跳过视频 VAE 解码器。可设关键帧、时长、百万像素数与画幅，示例与提示词一并给出。</span><span data-en="">Researchers from Stanford and collaborators show decoder-free video generation in the official pi-H3 Space: pi-Flow V2 samples in two or four steps, then DWD predicts pixels directly from the diffusion transformer, skipping the video VAE decoder. Keyframes, duration, megapixels and aspect ratio are adjustable, with examples and prompts provided.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">方法</span><span data-en="">Method</span></dt><dd><span data-zh="">pi-Flow V2 做 2 或 4 步采样；DWD 直接预测像素，省去视频 VAE 解码器</span><span data-en="">pi-Flow V2 samples in two or four steps; DWD predicts pixels directly, removing the video VAE decoder</span></dd><dt><span data-zh="">输入控件</span><span data-en="">Controls</span></dt><dd><span data-zh="">可选首帧 / 尾帧、时长 5–15 秒、0.25–1 百万像素、16:9 等画幅</span><span data-en="">Optional first / last frame, 5–15 second duration, 0.25–1 megapixel, and aspect ratios including 16:9</span></dd><dt><span data-zh="">速度口径</span><span data-en="">Speed claims</span></dt><dd><span data-zh="">作者博客称单张 B200 生成 5 秒高清视频约 3.8 秒、15 秒约 18.6 秒（作者口径）</span><span data-en="">The authors’ blog reports about 3.8 seconds for a 5-second HD clip and 18.6 seconds for 15 seconds on one B200 (author figures)</span></dd><dt><span data-zh="">许可</span><span data-en="">Licence</span></dt><dd><span data-zh="">Space 采用 MiniMax H3 Community License Agreement；博客称代码与权重已在 LakonLab 开放</span><span data-en="">The Space uses the MiniMax H3 Community License Agreement; the blog says code and weights are available in LakonLab</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">视频生成的成本很大一部分花在“把潜变量解码回像素”上。跳过 VAE 解码器直接出像素，如果能保持画质，就能缩短生成链路、少一个模型组件；这个 Space 把论文里的两步法做成可操作界面，适合对照提示词与首尾帧直接观察差异。</span><span data-en="">A large share of video-generation cost sits in decoding latents back to pixels. Predicting pixels directly could shorten the pipeline by removing one model component if quality holds; this Space makes the paper’s two-step approach operable, so prompts and keyframes can be compared directly.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">速度、耗时均为作者博客口径，基于特定 B200 与 FP8 MiniMax H3 配置，不是跨硬件或跨提示词的保证，未经本站复跑。Space 使用 MiniMax H3 社区许可，商用与分发须按许可条款；直接像素输出的画质与稳定性应结合具体场景核验。</span><span data-en="">Speed and timing figures are author-reported on a specific B200 and FP8 MiniMax H3 setup, not a cross-hardware or cross-prompt guarantee, and were not rerun here. The Space uses the MiniMax H3 community licence, so commercial use and distribution must follow its terms; pixel-output quality and stability should be checked on the actual use case.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://demos.specul.com/2027.html#demos-2027-pi-h3" rel="noopener" target="_blank"><span data-zh="">2027 演示增补</span><span data-en="">2027 Playground additions</span></a> · <a href="https://demos.specul.com/works/pi-h3-demo.html" rel="noopener" target="_blank"><span data-zh="">演示站作品页</span><span data-en="">Playground work page</span></a></p></div></section>
+<p class="u26-src"><a href="https://huggingface.co/spaces/Lakonik/pi-H3" rel="noopener" target="_blank"><span data-zh="">pi-H3 官方 Space</span><span data-en="">pi-H3 official Space</span></a><span aria-hidden="true"> · </span><a href="https://demos.specul.com/2027.html#demos-2027-pi-h3" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
