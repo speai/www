@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),home=p==="/"||p==="/index.html";function ck(n){try{var m=new RegExp("(?:^|;\\s*)"+n+"=([^;]+)").exec(document.cookie);return m?decodeURIComponent(m[1]):null}catch(_){return null}}function ls(k){try{return localStorage.getItem(k)}catch(_){return null}}var l=ck("specul-lang"),t=ck("specul-theme");if(!/^(zh|en)$/.test(l||"")||!/^(light|dark)$/.test(t||"")){try{var m=/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie);if(m){if(!/^(zh|en)$/.test(l||""))l=m[1];if(!/^(light|dark)$/.test(t||""))t=m[2]}}catch(_){}}if(!/^(zh|en)$/.test(l||""))l=ls("specul-lang");if(!/^(light|dark)$/.test(t||""))t=ls("specul-theme");l=/^(zh|en)$/.test(l||"")?l:null;t=/^(light|dark)$/.test(t||"")?t:null;var q="";if(location.search){q=location.search.slice(1).split("&").filter(function(x){return x&&!/^(?:lang|theme)=/.test(x)}).join("&")}var b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";if(home&&!e&&(l?l==="en":b==="en")){location.replace("/en/"+(q?"?"+q:"")+location.hash);return}t=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.lang=e?"en":"zh-CN";r.dataset.lang=e?"en":"zh";r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;if(/[?&](lang|theme)=/.test(location.search)){try{history.replaceState(null,"",p+(q?"?"+q:"")+location.hash)}catch(_){}}})();</script>
+<script defer="" src="../brand.js?v=4d7fe45087a6"></script>
+<meta content="#FFF8EC" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#17100D" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>SkyCUA open weights: dual-speed computer-use agent, 27B, Apache-2.0 · Specul</title>
+<meta content="SkyCUA 提出双速 Computer-Use Agent 框架：冻结的主干上同时学习快速动作预测与显式推理，前者一次前向直接预测点击，困难步骤再交给慢速教师出计划。论文称平均模型时间加速 4.33 倍、WebArena-282 达 62.77%、OSWorld-50 达 65.62%；代码、权重" name="description"/>
+<link href="https://specul.com/news/skycua.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Specul" property="og:site_name"/>
+<meta content="https://specul.com/news/skycua.html" property="og:url"/>
+<meta content="SkyCUA 开放 27B 权重：双速架构把实时 Computer-Use 的前向次数压下来" property="og:title"/>
+<meta content="SkyCUA 提出双速 Computer-Use Agent 框架：冻结的主干上同时学习快速动作预测与显式推理，前者一次前向直接预测点击，困难步骤再交给慢速教师出计划。论文称平均模型时间加速 4.33 倍、WebArena-282 达 62.77%、OSWorld-50 达 65.62%；代码、权重与数据以 Apache-2.0 发布。" property="og:description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="../assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="../assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="../brand.css?v=4d7fe45087a6" rel="stylesheet"/>
+<link href="../home-news.css?v=efdba125e5f3" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "SkyCUA open weights: dual-speed computer-use agent, 27B, Apache-2.0 · Specul", "description": "SkyCUA 提出双速 Computer-Use Agent 框架：冻结的主干上同时学习快速动作预测与显式推理，前者一次前向直接预测点击，困难步骤再交给慢速教师出计划。论文称平均模型时间加速 4.33 倍、WebArena-282 达 62.77%、OSWorld-50 达 65.62%；代码、权重", "url": "https://specul.com/news/skycua.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "Specul", "url": "https://specul.com/"}}</script>
+<link href="https://specul.com/news/skycua.html" hreflang="zh-CN" rel="alternate"/><link href="https://specul.com/en/news/skycua.html" hreflang="en" rel="alternate"/><link href="https://specul.com/news/skycua.html" hreflang="x-default" rel="alternate"/><link rel="stylesheet" href="../brand-compat.css?v=e77f474b249f"/>
+</head>
+<body class="brand-ambient news-page has-tabbar"><a class="t-skip" href="#main"><span data-zh="">跳到主要内容</span><span data-en="">Skip to main content</span></a>
+<!-- SPECUL:HEADER:START -->
+<header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/" title="投机取巧">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">投机取巧</span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation" id="markSub">Speculative Speculation</span>
+</span>
+</a>
+<nav class="nav-links" aria-label="站点导航">
+        <a href="https://specul.com/" aria-current="page"><span data-zh>首页</span><span data-en>Home</span></a>
+        <a href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a>
+        <a href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a>
+        <a href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a>
+        <a href="https://demos.specul.com/"><span data-zh>作品演示</span><span data-en>Playground</span></a>
+        <a href="https://oss.specul.com/"><span data-zh>开源库</span><span data-en>OSS</span></a>
+        <a href="https://hardware.specul.com/"><span data-zh>硬件算力</span><span data-en>Compute</span></a>
+        <a href="https://nav.specul.com/"><span data-zh>AI 导航</span><span data-en>AI Directory</span></a>
+      </nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="搜索" class="icon-btn" data-ui-aria-label-en="Search" data-ui-aria-label-zh="搜索" data-ui-title-en="Search all sites" data-ui-title-zh="搜索全站" href="https://specul.com/search.html" title="搜索全站"><span aria-hidden="true">⌕</span></a>
+<button aria-label="切换明暗主题" class="icon-btn" id="themeBtn" title="切换明暗主题" type="button">☾</button>
+<a aria-label="Switch to English" class="icon-btn" href="/en/news/skycua.html" hreflang="en" id="langBtn" lang="en" title="Switch to English">EN</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="打开菜单" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header>
+<div class="nav-scrim"></div><aside aria-hidden="true" aria-label="站点导航" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name"><span data-zh="">投机取巧</span><span data-en="">Speculative Speculation</span></span>
+<span class="brand-sub" data-en-sub="" data-zh-sub="Speculative Speculation">Speculative Speculation</span>
+<button aria-label="关闭" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+      <a href="https://specul.com/" aria-current="page"><span><span data-zh>首页</span><span data-en>Home</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://learn.specul.com/"><span><span data-zh>学 AI</span><span data-en>Learn</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://tools.specul.com/"><span><span data-zh>工具</span><span data-en>Tools</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://models.specul.com/"><span><span data-zh>模型</span><span data-en>Models</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://demos.specul.com/"><span><span data-zh>作品演示</span><span data-en>Playground</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://oss.specul.com/"><span><span data-zh>开源库</span><span data-en>OSS</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://hardware.specul.com/" class="nav-group-start"><span><span data-zh>硬件算力</span><span data-en>Compute</span></span><span class="ar" aria-hidden="true">→</span></a>
+      <a href="https://nav.specul.com/" class="nav-group-start" data-nav-group="external"><span><span data-zh>AI 导航</span><span data-en>AI Directory</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    </nav>
+<div class="nav-drawer-foot">
+<p><span data-zh="">内容站覆盖学、用、选、跑；AI 导航是站外的 AI 网站目录，点出去看。</span><span data-en="">Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</span></p>
+<nav><a href="https://specul.com/legal.html"><span data-zh="">法律条款</span><span data-en="">Legal terms</span></a></nav>
+</div>
+</aside>
+<main id="main">
+<section class="news-hero news-hero-compact">
+<div class="container">
+<p class="news-kicker"><span class="news-date">12-31</span><span>·</span><span data-zh="模型">模型</span><span data-en="Models">Models</span></p>
+<h1><span data-zh="">SkyCUA 开放 27B 权重：双速架构把实时 Computer-Use 的前向次数压下来</span><span data-en="">SkyCUA releases 27B weights: a dual-speed architecture to cut forward passes in real-time computer use</span></h1>
+</div>
+</section>
+<section class="news-body">
+<div class="container">
+<a class="news-back" href="../updates.html"><span aria-hidden="true">←</span><span data-zh="">返回更新档案</span><span data-en="">Back to updates</span></a>
+<article class="u26-card news-card" id="skycua">
+<div class="u26-meta"><span class="u26-badge">2026-12-31</span><span class="u26-tag"><span data-zh="">模型</span><span data-en="">Models</span></span></div>
+<p class="u26-p news-lead"><span data-zh="">SkyCUA 提出双速 Computer-Use Agent 框架：冻结的主干上同时学习快速动作预测与显式推理，前者一次前向直接预测点击，困难步骤再交给慢速教师出计划。论文称平均模型时间加速 4.33 倍、WebArena-282 达 62.77%、OSWorld-50 达 65.62%；代码、权重与数据以 Apache-2.0 发布。</span><span data-en="">SkyCUA proposes a dual-speed computer-use agent framework: on one frozen backbone it learns fast direct action prediction alongside explicit reasoning, predicting clicks in one forward pass and routing hard steps to a slow teacher for a short plan. The paper reports a 4.33× average model-time speedup, 62.77% on WebArena-282 and 65.62% on OSWorld-50; code, weights and data are released under Apache-2.0.</span></p>
+<section class="news-sec news-facts"><h2 class="news-h2"><span data-zh="">关键数字</span><span data-en="">Key facts</span></h2><dl class="u26-dl"><dt><span data-zh="">架构</span><span data-en="">Architecture</span></dt><dd><span data-zh="">快慢双速共享冻结主干：快速策略单次前向预测点击，困难步骤路由给慢速教师并留下计划</span><span data-en="">Two-speed design on a shared frozen backbone: a fast policy predicts clicks in one forward pass; hard steps route to a slow teacher that leaves a plan</span></dd><dt><span data-zh="">效率与分数</span><span data-en="">Speed and scores</span></dt><dd><span data-zh="">论文称平均模型时间加速 4.33×；WebArena-282 62.77%、OSWorld-50 65.62%</span><span data-en="">Paper reports 4.33× average model-time speedup; 62.77% on WebArena-282 and 65.62% on OSWorld-50</span></dd><dt><span data-zh="">规模与开放</span><span data-en="">Size and release</span></dt><dd><span data-zh="">27B 权重已放出；代码、权重与数据采用 Apache-2.0</span><span data-en="">27B weights released; code, weights and data under Apache-2.0</span></dd><dt><span data-zh="">发布</span><span data-en="">Release</span></dt><dd><span data-zh="">论文 2026-12-30 提交，权重 2026-12-31 放出</span><span data-en="">Paper submitted 30 December 2026; weights released 31 December 2026</span></dd></dl></section>
+<section class="news-sec"><h2 class="news-h2"><span data-zh="">为什么值得看 · 影响谁</span><span data-en="">Why it matters</span></h2><div class="news-prose"><p><span data-zh="">Computer-Use Agent 的瓶颈常常不是不会点，而是每步都先写长推理链导致太慢；SkyCUA 用「简单步骤快速动作、困难步骤慢想」的路由，把延迟与推理能力拆开处理，对实时操作类 Agent 很有参考价值。</span><span data-en="">The bottleneck for computer-use agents is often not knowing where to click but writing a long reasoning trace before every action; SkyCUA routes easy steps to fast actions and hard steps to slow reasoning, separating latency from reasoning capacity — a useful pattern for real-time agents.</span></p></div></section>
+<section class="news-sec news-boundary"><h2 class="news-h2"><span data-zh="">边界 / 它没主张什么</span><span data-en="">Boundary / what it does not claim</span></h2><div class="news-prose"><p><span data-zh="">论文称 SkyCUA 在 WebArena-282 上超过 OpenAI Computer-Use v2.5（62.77% vs 62.57%）、OSWorld-50 为 65.62%，4.33× 为平均模型时间加速，均为作者口径，未见独立复现；权重为 27B 级，官方标注需 Linux x86-64 与 CUDA，演示与部署前应核对具体显存与依赖。</span><span data-en="">The paper reports SkyCUA edging OpenAI Computer-Use v2.5 on WebArena-282 (62.77% vs 62.57%) and 65.62% on OSWorld-50, with a 4.33× average model-time speedup; all are author-reported and not independently reproduced. The weights are 27B-class and the release lists Linux x86-64 with CUDA, so check VRAM and dependencies before deployment.</span></p></div></section>
+<section class="news-sec news-related"><h2 class="news-h2"><span data-zh="">关联分站</span><span data-en="">Related hubs</span></h2><div class="news-prose"><p><a href="https://models.specul.com/2027.html#skycua" rel="noopener" target="_blank"><span data-zh="">2027 模型增补</span><span data-en="">2027 models additions</span></a> · <a href="https://oss.specul.com/2027.html#skycua" rel="noopener" target="_blank"><span data-zh="">2027 开源增补</span><span data-en="">2027 OSS additions</span></a></p></div></section>
+<p class="u26-src"><a href="https://arxiv.org/abs/2612.48821" rel="noopener" target="_blank"><span data-zh="">SkyCUA arXiv 论文</span><span data-en="">SkyCUA arXiv paper</span></a><span aria-hidden="true"> · </span><a href="https://models.specul.com/2027.html#skycua" rel="noopener" target="_blank"><span data-zh="">查看原始入口</span><span data-en="">Open original entry</span></a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy"><span data-zh="">投机取巧 · specul.com</span><span data-en="">Specul · specul.com</span></span>
+</span><span aria-hidden="true" class="sep foot-brand-sep">·</span><span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt"><span data-zh="">内容 CC BY 4.0</span><span data-en="">Content CC BY 4.0</span></a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt"><span data-zh="">代码 MIT</span><span data-en="">Code MIT</span></a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speculcom/ai-handbook" rel="noopener" target="_blank"><span data-zh="">源码</span><span data-en="">Source</span></a></span>
+</div>
+<nav class="foot-sites" aria-label="Footer site links">
+        <a class="site-link" href="https://specul.com/"><span data-zh>首页</span><span data-en>Home</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://learn.specul.com/"><span data-zh>学 AI</span><span data-en>Learn</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://tools.specul.com/"><span data-zh>工具</span><span data-en>Tools</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://models.specul.com/"><span data-zh>模型</span><span data-en>Models</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://demos.specul.com/"><span data-zh>演示</span><span data-en>Demos</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://oss.specul.com/"><span data-zh>开源</span><span data-en>OSS</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://hardware.specul.com/"><span data-zh>算力</span><span data-en>Compute</span></a><span class="sep site-sep" aria-hidden="true">·</span>
+        <a class="site-link" href="https://nav.specul.com/"><span data-zh>导航</span><span data-en>Directory</span></a>
+      </nav>
+<nav aria-label="Legal and privacy" class="foot-legal">
+<a href="https://specul.com/legal.html"><span data-zh="">法律</span><span data-en="">Legal</span></a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/legal.html#s8"><span data-zh="">隐私</span><span data-en="">Privacy</span></a>
+</nav>
+</div>
+</footer>
+<nav class="nav-tabbar nav-tabbar-1row" aria-label="快捷导航">
+    <a href="https://specul.com/" aria-current="page"><span class="ti" aria-hidden="true">◎</span><span data-zh>首页</span><span data-en>Home</span></a>
+    <a href="https://learn.specul.com/"><span class="ti" aria-hidden="true">▤</span><span data-zh>学AI</span><span data-en>Learn</span></a>
+    <a href="https://tools.specul.com/"><span class="ti" aria-hidden="true">◈</span><span data-zh>工具</span><span data-en>Tools</span></a>
+    <a href="https://models.specul.com/"><span class="ti" aria-hidden="true">▦</span><span data-zh>模型</span><span data-en>Models</span></a>
+    <button type="button" id="tabMore" class="tab-more" aria-controls="navDrawer" aria-expanded="false" data-ui-aria-label-zh="更多" data-ui-aria-label-en="More"><span class="ti" aria-hidden="true">⋯</span><span data-zh>更多</span><span data-en>More</span></button>
+</nav>
+</body>
+</html>
