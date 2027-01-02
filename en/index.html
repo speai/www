@@ -104,13 +104,84 @@
 <p class="hm-news-lead">Latest AI news by update time: models, tools, open source, compute and demos.</p>
 <div class="hm-news-toolbar"><div aria-label="Filter news by category" class="hm-news-tabs" role="group">
 <button aria-pressed="true" class="hm-news-tab" data-news-filter="all" type="button">Latest news <span class="hm-news-tab-n">28</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="models" type="button">Models <span class="hm-news-tab-n">9</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="models" type="button">Models <span class="hm-news-tab-n">7</span></button>
 <button aria-pressed="false" class="hm-news-tab" data-news-filter="oss" type="button">OSS <span class="hm-news-tab-n">3</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="hardware" type="button">Compute <span class="hm-news-tab-n">3</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="tools" type="button">Tools <span class="hm-news-tab-n">4</span></button>
-<button aria-pressed="false" class="hm-news-tab" data-news-filter="papers" type="button">Papers <span class="hm-news-tab-n">4</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="hardware" type="button">Compute <span class="hm-news-tab-n">4</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="tools" type="button">Tools <span class="hm-news-tab-n">7</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="demos" type="button">Playground <span class="hm-news-tab-n">5</span></button>
+<button aria-pressed="false" class="hm-news-tab" data-news-filter="papers" type="button">Papers <span class="hm-news-tab-n">2</span></button>
 </div><a class="hm-news-all" href="/en/updates.html">All updates <span aria-hidden="true">→</span></a></div>
 <div class="hm-news-grid hm-news-grid--dense" data-news-grid="">
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/hermes-agent-catalog.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-02</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Hermes Marketplace adds 13 one-click agents: official and community picks, but not a security audit</b>
+<small>The Nous Research Hermes Marketplace added 13 ready-made one-click agents — nine from Nous and four written by a community author and adapted by Nous — covering tasks such as a decision coach, daily newspaper, refund tracker and study coach. Nous says every version is reviewed by a human but explicitly is not a security audit; a report found Decision Coach listed three tools while the installed agent could access 17, including terminal, files and browser, with per-agent tool disabling available.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="demos" href="/en/news/demos-2027-actionmesh.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-02</span><span class="hm-news-site hm-news-site-demos">Playground</span></span>
+<b>ActionMeshV2: turn a video into an animated 4D mesh</b>
+<small>Meta FAIR’s official ActionMeshV2 Space offers two routes — video plus a 3D mesh to 4D, or video alone to 4D. It animates a textured mesh to follow the video while keeping topology, UVs and textures, and outputs an animated GLB that opens in Blender or any glTF viewer.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="demos" href="/en/news/demos-2027-pi-h3.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-02</span><span class="hm-news-site hm-news-site-demos">Playground</span></span>
+<b>pi-H3: MiniMax H3 video in 2–4 steps without a video VAE decoder</b>
+<small>Researchers from Stanford and collaborators show decoder-free video generation in the official pi-H3 Space: pi-Flow V2 samples in two or four steps, then DWD predicts pixels directly from the diffusion transformer, skipping the video VAE decoder. Keyframes, duration, megapixels and aspect ratio are adjustable, with examples and prompts provided.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="demos" href="/en/news/demos-2027-tinyasr.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-02</span><span class="hm-news-site hm-news-site-demos">Playground</span></span>
+<b>TinyASR: 30–40MB 4-bit speech models transcribing 70+ languages in the browser</b>
+<small>TelegramMessenger’s TinyASR shrinks multilingual speech recognition to roughly 30–38MiB of INT4 Zipformer per model: the model card lists 75 languages, and the browser demo runs locally on CPU via WebAssembly with live recording, file upload, punctuation, word timestamps and automatic language detection, without uploading audio.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="demos" href="/en/news/demos-2027-minimax-h3-image.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-02</span><span class="hm-news-site hm-news-site-demos">Playground</span></span>
+<b>MiniMax H3 Image official demo: six-step generation and editing with up to eight reference images</b>
+<small>MiniMax’s official Space exposes H3 Image text-to-image and editing with 4MP, 8MP and 16MP options, up to eight reference images, six-step generation and optional MiniMax-H3-Image-PE prompt enhancement. It is a direct way to compare single-image generation with multi-image composition and editing.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/arcee-neo.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-01</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Arcee releases Neo-Flash and Neo-Lite: 426B and 206B looped MoE models with 512K context</b>
+<small>Arcee AI released Neo-Flash-Base (426B total, 7.04B active per pass) and Neo-Lite-Base (206B total, 4.07B active) as open-weight base models with 512K (524,288) context under OpenMDW-1.1. Flash loops 48 stored layers into 96 effective layers by passing its middle 24 layers three times; both ship as base checkpoints only, with instruct and post-trained versions not yet released.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/apodex-flash-1-0.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-01</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>Apodex Flash 1.0 launches: 200B MoE, million-token context, science-focused and API-only</b>
+<small>Apodex launched Flash 1.0 for scientific discovery: a 200B-parameter MoE activating about 7B per token at decode, with 1,048,576-token context and API access. It targets research workflows such as literature, hypotheses, code, data analysis and validation, and mentions a TRACES framework and a million-scale executable research environment. Weights are not released, and the published benchmark scores come from an older checkpoint before reinforcement learning.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/anthropic-sift-data-sharing.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-01</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Anthropic admits mistakenly sharing chat titles, web addresses and location with Sift</b>
+<small>Anthropic says it recently discovered it had mistakenly shared user data it did not need to send with anti-fraud provider Sift, including chat titles, web addresses and location, dating back to June 2024. Sift says it is deleting the data and will not use title data to train models; Anthropic asks mobile users to update to 1.260709 or later and web or Claude Desktop users to refresh tabs and restart the app.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/en/news/meta-infer.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">01-01</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
+<b>Meta-Stone open-sources Meta-Infer: an Apache-2.0 inference engine for long context on PCIe GPUs</b>
+<small>Meta-Stone open-sourced Meta-Infer, an inference engine for long-context workloads on PCIe-connected GPUs, focused on low-bit computation, quantised communication and tiered KV-cache offloading. The repository is Apache-2.0 and the company says it contains 559 production patches. Its “nearly 10×” comparison with SGLang v1.0.1 comes from throughput tests that did not meet all QoS targets and should not be read as an equal-quality speedup.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/skycua.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-31</span><span class="hm-news-site hm-news-site-models">Models</span></span>
+<b>SkyCUA releases 27B weights: a dual-speed architecture to cut forward passes in real-time computer use</b>
+<small>SkyCUA proposes a dual-speed computer-use agent framework: on one frozen backbone it learns fast direct action prediction alongside explicit reasoning, predicting clicks in one forward pass and routing hard steps to a slow teacher for a short plan. The paper reports a 4.33× average model-time speedup, 62.77% on WebArena-282 and 65.62% on OSWorld-50; code, weights and data are released under Apache-2.0.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/taskling.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-31</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Arcee releases Taskling beta: a multi-model desktop app that isolates parallel agents in separate Git worktrees</b>
+<small>Arcee AI released Taskling in public beta: a native desktop app that lets multiple agents work in parallel inside separate Git worktrees, run tests and previews, and collect questions and approvals in an Inbox. It supports Codex and Grok subscriptions plus Arcee’s inference service or self-hosted compatible models, and you can switch models inside a session. Initial support is macOS on Apple silicon (macOS 14+) and Ubuntu 24.04 x86-64.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/hf-ard-1-0-banyan.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-31</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
+<b>Hugging Face releases ARD 1.0 and Banyan: letting agents discover tools and data at runtime</b>
+<small>Hugging Face published the Agentic Resource Discovery (ARD) 1.0 specification and a reference implementation called Banyan: publishers place a /.well-known/ai-catalog.json catalogue and answer a basic POST /search request so agents can discover tools and data at runtime. Banyan builds on ARD and Open Knowledge Format, indexes more than 125,000 public variables, and offers a remote MCP endpoint with a search_datasets tool and no API key required.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/en/news/starcloud-fcc-constellation.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-31</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
+<b>FCC approves Starcloud’s 88,000-satellite orbital data centre constellation, with first node due by 2033</b>
+<small>The FCC Space Bureau approved Starcloud to operate up to 88,000 orbital data-centre satellites on 31 December, spread across five sun-synchronous shells from 600 to 850 kilometres. It is the second orbital data-centre constellation approved after SpaceX’s Starmind. The order requires a first satellite in orbit by 30 December 2033, 10% deployed by 2035, 50% by 2038 and the full 88,000 by 2040.</small>
+</a>
+<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/en/news/china-mobile-ppu-1-5-procurement.html">
+<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
+<b>China Mobile starts prequalification for 1,375 T-Head PPU 1.5 servers, about 11,000 accelerator cards</b>
+<small>China Mobile issued a prequalification notice on 30 December 2026 for its 2027–2028 AI-server procurement in the CUDA-like ecosystem: it plans to buy 1,375 servers carrying T-Head PPU 1.5 accelerators, eight cards each for about 11,000 cards — 375 servers with 144GB cards (3,000 cards) and 1,000 servers with 96GB cards (8,000 cards). Prequalification closes at 09:00 on 11 January 2027.</small>
+</a>
 <a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/grok-5-beta.html">
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-31</span><span class="hm-news-site hm-news-site-models">Models</span></span>
 <b>Grok 5 opens a limited beta: a 1.8T-parameter looped model with 576K context</b>
@@ -180,76 +251,6 @@
 <span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
 <b>AI agents built three planners from scratch, paper reports all beat the strongest published systems</b>
 <small>Augusto B. Corrêa, André G. Pereira and Jendrik Seipp used off-the-shelf AI agents to build and verify complete planners from scratch in three case studies: Hadar (HTN planning), Orion (cost-optimal classical planning) and Altair (agile classical planning), each taking 76–123 active hours. The paper reports all three beat the strongest published planners and the reference virtual best across nearly 9,000 benchmark tasks.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/en/news/youtu-vl-gui-paper.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
-<b>Tencent Youtu’s Youtu-VL-GUI controls macOS, Windows and Ubuntu using only screenshots, mouse and keyboard</b>
-<small>Youtu-VL-GUI from Tencent Youtu and co-authors is a compact open computer-use agent that observes only screenshots and controls macOS, Windows and Ubuntu with mouse and keyboard, without shell or APIs. The paper reports 75.0% on macOS MacAgentBench, 89.6% on MacArena, 56.1% on Ubuntu OSWorld2.1 and 67.5% on Windows Agent Arena.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="demos" href="/en/news/stem-fission-demo.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain">Demos</span></span>
-<b>Stem Fission community demo on Hugging Face: split a song into vocals, drums, bass and other in the browser</b>
-<small>The Hugging Face Space “stem-fission” turns Meta’s Stem Fission music-separation model into a browser demo, built by HF open-source team members multimodalart and Apolinario with agent assistance and running on ZeroGPU. Users can split a song into vocals, drums, bass and other; the web version has a roughly 60-second limit. It is a community demo, not Meta-hosted.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="chain" href="/en/news/agentpay402-mcp-multichain.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-28</span><span class="hm-news-site hm-news-site-chain">Chain</span></span>
-<b>AgentPay402 MCP alpha adds wallets and chains: five chains plus Lightning, with per-transaction approval</b>
-<small>Tokyo-based x402 Inc.’s AgentPay402 MCP alpha expands wallet and chain support: adding the Crossmint passkey wallet plus Avalanche and Kaia brings Base USDC, Solana USDC/USDT, Polygon USDC/USDT/JPYC, Avalanche USDC/JPYC, Kaia JPYC and Bitcoin Lightning together. Users confirm amount and provider per transaction in Claude or Muse and approve in their own wallet, distinct from the fully autonomous x402 Autonomous Agent alpha.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="papers" href="/en/news/ramulus-multi-agent-research.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-24</span><span class="hm-news-site hm-news-site-papers">Papers</span></span>
-<b>Ramulus multi-agent system sustains research across sessions and advances a nearly 40-year-old geometry open problem</b>
-<small>Ramulus by Guanlin Mo, Kangke Cheng and Hu Ding uses multiple agents plus ordinary programs to maintain a claim tree across sessions, supporting sustained research from first idea to closure. The paper reports solving a nearly 40-year-old open problem on the worst-case stretch factor of planar Delaunay triangulation: where previous bounds were 1.5932 and 1.5949, it proves an exact value of 1.5934986… with two different proofs and interval-arithmetic verification of numerical steps; it can also propose research questions from a topic description and assess impact, novelty and feasibility.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/qwen-image-3-5.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Qwen-Image-3.5 launches with up to 10 reference images, 100+ round edits and native RGBA output</b>
-<small>Alibaba Cloud Model Studio launched Qwen-Image-3.5 on 30 December, unifying text-to-image, image-to-image and multi-turn editing: up to 10 person/product/background/style references per request, box/mask/brush inputs, pixel-level consistency over 100+ edit rounds, native RGBA output and text rendering in dozens of languages.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/qwen-audio-4.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Qwen-Audio-4 family launches: Live full-duplex, TTS and 153-language ASR</b>
-<small>Alibaba launched Qwen-Audio-4 on 30 December: Live is a native full-duplex model that listens while speaking and decides when to interject from pauses, tone and task context; TTS targets multilingual synthesis and voice cloning; ASR covers 153 languages, real-time speaker diarisation and visual-context hints. All three APIs are live on the Qwen platform.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/xiaomi-robotics-2.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Xiaomi-Robotics-2: one weight set handles 200+ open tasks and adapts to new ones with little data</b>
-<small>Xiaomi Robotics released Xiaomi-Robotics-2 on 30 December: one weight set completes 200+ open tasks in unseen scenes without task-specific fine-tuning, covering deformable objects, articulated mechanisms and tool use. Across 96 trials on 48 tasks it reports 78.1% mean progress and 54.2% success; with under 2 hours of data per new task it more than doubles the same-data baselines, and drove 20-hour factory and 25-minute home runs.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/llada3-air-preview.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>Ant inclusionAI releases LLaDA3.0-Air-Preview: a 124B-A5.5B MoE vision-language model with Self-Spec decoding</b>
-<small>Ant Group inclusionAI released LLaDA3.0-Air-Preview on Hugging Face under MIT: a 124B-A5.5B hybrid-attention MoE vision-language model built on Ling-3.2-Air, trained with next-token prediction and masked block reconstruction. Self-Spec drafts in parallel with block diffusion and verifies in one AR pass, reporting 3.27× general, 2.44× agent and 2.58× vision-language end-to-end BF16 speedups.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="tools" href="/en/news/qwen-code-0-35-0.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-tools">Tools</span></span>
-<b>Qwen Code v0.35.0 adds opt-in Swarm multi-session orchestration, runtime cleanup and rollbackable skills</b>
-<small>Qwen Code v0.35.0 shipped on 30 December: daemon-first multi-session Swarm orchestration behind a default-off experimental.swarm flag plus a Web Shell panel; searchable/sortable local runtimes with idle cleanup; send-now for queued Managed Agent messages; controlled, auditable, reversible install/rollback for learned SKILL.md drafts; and a read-only daemon log viewer.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="oss" href="/en/news/vllm-omni-torchtpu.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-oss">OSS</span></span>
-<b>vLLM-Omni lands on Cloud TPU: Ironwood backend covers FLUX, Qwen-Image, Wan and LTX-2</b>
-<small>Google and Inferact released vllm-omni-torchtpu 0.34.0 on 30 December, bringing vLLM-Omni image/video pipelines to Cloud TPU v7x (Ironwood) without model-code changes. FLUX, Qwen-Image, Wan and LTX-2 are validated for the diffusion stage, accelerated by Pallas attention kernels, opt-in compilation and up to 8 TPU v7x devices per host via an out-of-tree platform plugin.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="hardware" href="/en/news/gigabyte-ai-top-atom-64gb.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-hardware">Compute</span></span>
-<b>GIGABYTE AI TOP ATOM 64GB goes on sale: DGX Spark platform with four-unit clustering</b>
-<small>GIGABYTE announced availability of the 64GB unified-memory AI TOP ATOM on 30 December, sharing the compact desktop chassis and NVIDIA DGX Spark platform with the existing 128GB model. The 64GB version offers 1TB/2TB M.2 NVMe PCIe 4.0 SSD options, built-in ConnectX-7 and NVIDIA Sync clustering of up to four units; AI TOP Utility handles model download, inference and local RAG.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="chain" href="/en/news/genius-act-final-rule.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-30</span><span class="hm-news-site hm-news-site-chain">Chain</span></span>
-<b>GENIUS Act state-supervision final rule takes effect 30 December: state path for issuers up to $10B, 12-month safe harbour</b>
-<small>The U.S. Treasury GENIUS Act final rule was published at 91 FR 88050–88117 and took effect on 30 December: it sets broad-based principles for whether a state stablecoin regime is substantially similar to the federal framework and provides up to a 12-month transitional safe harbour for certain existing state-licensed issuers. Issuers with up to $10 billion in consolidated outstanding issuance may use a state pathway, with the state later certifying substantial similarity to the Stablecoin Certification Review Committee.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="models" href="/en/news/seedworld-1-0-preview.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-models">Models</span></span>
-<b>ByteDance Seed launches SeedWorld 1.0 Preview: a programmable world model with 4D world, camera and event control</b>
-<small>ByteDance Seed launched SeedWorld on 29 December as a programmable world model: it builds interactive 4D worlds from images, video, sketches or 3D layouts; camera, object motion, event logic and audio are independently controllable via keyboard/mouse, natural language or a coding agent, including bullet-time freeze-and-orbit views. SeedWorld 1.0 Preview opens first to invited enterprise partners with a waitlist.</small>
-</a>
-<a class="hm-news-card hm-news-card--dense" data-site="demos" href="/en/news/seedworld-programmable-world-demo.html">
-<span class="hm-news-card-head"><span class="hm-news-card-date">12-29</span><span class="hm-news-site hm-news-site-chain">Demos</span></span>
-<b>SeedWorld official demos: keyboard roaming, dragged trajectories and bullet time</b>
-<small>The SeedWorld project page collects interactive samples from the 1.0 Preview: keyboard/mouse moves a character while natural language adds actions mid-run, objects can be dragged along paths, the camera can follow new trajectories, and bullet time freezes a moment for orbiting. All demos are official page videos; access remains invite-only.</small>
 </a>
 </div>
 </div>
